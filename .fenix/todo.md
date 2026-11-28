@@ -57,12 +57,14 @@
 
 ### 浪费
 - **回归契约缺失死循环再烧2个处置run共3.53美元**
+  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：待处理 · 删除：否
   - 影响：延续11-28既有条目（恶化）：窗口内死循环新增第3、4轮处置，2个Administrator（管理员处置）run合计3.53美元、70 turns、574秒API时长，产出仍是同一份「项目无测试体系、regression段合法省略」结论；同型信号累计4轮总代价6.33美元、133 turns、约21.4分钟API时长。复发敞口：守卫源码未改（.fenix/core/code_fix.py:5951 仍对 regression is None 一律 fail-closed、无「无测试体系」豁免口），code-fix 车道（评审发现的自动修复车道）下次被激活即再撞守卫重发信号，单轮代价1.13-2.40美元（本窗实测）。
   - 证据：fenixd.log 四次「已写回归契约缺失信号： verify_regression_missing（回归契约缺失信号）」（UTC 11-27 17:08:50、17:37:37、18:07:37、18:37:37），各唤起一个 admin run：1795799564（0.82美元/19 turns）、1795801064（1.98美元/44 turns）、1795803493（1.13美元/25 turns）、1795804694（2.40美元/45 turns，run_metrics 口径 text_turns=69/113 占比61.1%触发离群线）；第4轮处置自述「第4度复发（约30分钟周期），形成 Administrator 唤起死循环」。
   - 调查评估：在 fenixd-website 项目 code-fix 车道售后维护批派发时暴露。已核实事实：信号时间线、4轮 run 终态成本与 turns、处置记录（admin_alerts.json e46ff01f45c6、72e815baa563 等）四轮结论一致且均按手册正确执行——根因是框架层缺口（派批守卫无豁免口 + 信号在途去重门对已处置信号失效），不是处置失误。与存量工作关系：11-28 todo 失误节已立项此死循环，本窗为其恶化段（+2轮、+3.53美元）；框架运行副本源码已漂移（守卫行号5910迁移至5951）但守卫本体与豁免缺失未变，未闭环。新增未定项：18:37Z 后24小时以上无第5发信号、code-fix 车道 checkpoint（30分钟巡查点）日志完全消失，停发机制多假说并存（checkpoint 激活条件不再满足、blocked 态停止 re-arm、夜间静默窗），证据不足以裁决，故「已停发」不等于「已修复」。结论：升级单 9b0cbf8e7ebd、59a0dfb2818f、998ecf99ec7a 均未人工收口，人工裁决仍是唯一出口。
   - 建议：Administrator/人工对第4轮处置给出的三选一尽快裁决落地：A 停用本项目 code_review_fix 车道、B 以 SPEC 给项目补最小测试体系换 regression 段、C 框架给派批守卫加 no_test_system（无测试体系）豁免口；框架侧优先 C——与 core/dashboard/routes/regression_routes.py autodraft「无测试体系时维持原契约、输出 marker 结案」的既有口径对齐，消除三组件口径分裂。
 
 - **评审积压17条涨到30条只进不出且含1条critical**
+  - 自进化：问题成立 / 建议合理 / — 不需要
   - 影响：周期 code-review（只读代码审查）11-29 01:03 花1.69美元、462秒API产出新一轮30条 findings（评审发现项，含1条 critical：原型生成器 build_proto.py:146 md_to_html 返回语句三元表达式优先级错误、无 mermaid 的帮助页正文被整体丢弃；2条 major：内联代码 `<name>` 占位符未做 HTML 转义在产物中被吞），而修复消费方 code-fix 车道仍处于 blocked（phase=blocked，reason=regression_section_missing，total=17、done=0，进度文件自11-28 02:37 未再更新）——积压从17条涨到30条、0条被修复，critical 缺陷已滞留约25小时。复发敞口：审查按周期继续跑则每周期1.69美元持续产出无法消费的 findings。
   - 证据：run code-review-1795885412 终态 cost=1.688247美元；.fenix/code-review/items.jsonl 11-29 01:11 被重写为30条（critical 1、major 2、minor 22、info 5，其中17条指向未入库的 specs/website-home-primary-pages/prototype 目录）；fix-progress.json mtime 11-28 02:37 停在 blocked/17/0；critical 与 build_site.py:238 major 内容经 items.jsonl 原文核实。
   - 调查评估：在 code-fix 车道售后维护批（blocked 态）时暴露。已核实事实：审查 run 本身成功（11 turns，中途2次 API 停滞共384.5秒、单次最长289.2秒，未超车道阈值），浪费在产出侧无消费方。根因归属：上游死循环（同日 waste 第1条）的下游后果，非审查自身失误。与存量工作关系：11-28 todo 失误节已点名 build_site.py:238 major 至今未修，本窗新增的是积压翻倍与 critical 入列；评审积压的处置出口在既有死循环条目的三选一裁决之内，不另立新 SPEC。结论：裁决死循环出口时应把30条积压的分流作为同一动作收口，避免解锁后批次计划与积压清单错配。
@@ -70,6 +72,7 @@
 
 ### 失误
 - **CDN英文化SPEC目录未入库即灭失审计链断**
+  - 自进化：问题成立 / 建议部分合理 / — 不需要
   - 影响：一个与3个已合入提交（908b0b8 英文化+CDN预热、b05cf27 Pages 自定义域、cb2a60d README 对齐，均11-27）同主题的 SPEC，其交付物目录（proposal.md、request.md、.spec.yaml 共2563字节）从未 git 提交，11-28 14:53 被散件盘点提示后已从工作树物理消失，git 全历史零留痕——该需求的提案-评审-验收链路不可回溯，仅剩一条 info 级散件信号证明其存在过。
   - 证据：散件首现信号 e5e52a4692d8（11-28 14:53，目录集合 spec/changes/website-default-en-cdn，3 entries，自带「spec/ 交付物目录不应 ignore，应提交入库」注记）；`git log --all -- spec/changes/website-default-en-cdn` 为空（从未提交）；当前文件系统该目录不存在；对照正面样本 website-home-primary-pages 有 6b7611f、c0d8ed3 两次成文留痕提交。
   - 调查评估：在主树 untracked 散件周期盘点时暴露。已核实事实：目录曾存在（信号 evidence 文件清单）、从未入库（git log --all 为空）、现已消失（ls 与 git status 均无）。「谁删除的、为何删」未核实——多假说并存（人工清理未接管草稿、目录被误删），证据不足以裁决单因，故条目只写到「未入库即灭失」形态层。根因归属形态：SPEC 目录生成后未走入库提交即失去保护，属流程缺口而非一次性失误——散件盘点只发 info 提示、无入库强制点。与存量工作关系：website-home-primary-pages 的同类目录已入库（fcfaf45、8dae1a3），spec/changes/ 现仅剩该目录，无在飞 SPEC 与本条重叠。结论：审计链断裂已不可逆，补救只能是按现存提交重建最小存档或显式记废弃。
@@ -77,12 +80,14 @@
 
 ### 可改进
 - **已失效升级告警无自动替代收口机制滞留超24小时**
+  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：待处理 · 删除：否
   - 影响：两条升级告警（escalation，升级人工的告警）在台账分别滞留36.8小时与24.3小时：4d9d041fd54c（env_fix_receipt_unverified，处置回执落地校验失败）的诉求对象 SPEC website-home-primary-pages 已于11-27 12:08 端到端验收通过并合入（23f6b9e、cfbb998），其「预期 testing 态迁移」永久不可能满足，属确定性失效告警却无收口路径；59a0dfb2818f（孤儿处置收敛核查升级，处置组已终态但底层信号未收口）同样悬空。两条每日进日摘要「超24h未处理」，持续消耗人工注意力。
   - 证据：admin_alerts.json：4d9d041fd54c created 2026-11-27T05:17:41Z handled=false；59a0dfb2818f created 2026-11-27T18:23:13Z handled=false；git 23f6b9e（11-27 12:08 验收通过并勾选全部任务）、cfbb998（12:09 merge）、fcfaf45（verification-report 入库）证明诉求对象已终结；11-28 todo 可改进节已独立认定该告警为误报（重验22/22全绿直达 done、回执却被错标 receipt_landing=invalid）。
   - 调查评估：在验证契约 website-home-primary-pages 的售后台账上暴露。已核实事实：告警创建时点晚于 SPEC done 时点约1小时，滞留时长超台账24小时红线；11-28 条目已立项其误报机理与清理代价（复发敞口：每次快道直达 done 的复位重验都会复发，单次清理1个 administrator run）。本窗新增事实仅是滞留恶化进入每日重复提醒态，故标注延续恶化、不重复立项。框架缺口形态：AdminMonitor 已有孤儿处置收敛核查（59a0dfb2818f 即其产物），但对「告警诉求对象已 done 或 archived」无对账替代（supersede，诉求失效即自动收口）路径——失效告警只能靠人工逐条手动 handled。结论：加一条终态对账规则即可消除该类台账积压。
   - 建议：框架侧为 escalation 增加终态对账：告警 expected_status 指向的 SPEC 终态变为 done 或 archived 时自动 supersede 收口并留痕；存量两条人工核实后手动 handled——4d9d041fd54c 按11-28条目结论（已全绿交付）直接收口，59a0dfb2818f 随死循环三选一裁决一并收口。
 
 - **散件gitignore草案生成后无执行通道滞留一天以上**
+  - 自进化：问题部分成立 / 建议部分合理 / — 不需要
   - 影响：主树 untracked 散件盘点窗口内发3类提示信号，其中 .local/（gh CLI 运行时产物目录，36字节）与 articles/（4个文件约521KB）的 gitignore 草案已自动写进信号 evidence，但生成后超24小时无任何执行通道，仍滞留；当前 git status 长期挂4项 untracked（.STATE.md.lock、.local/、articles/、spec/changes/website-home-primary-pages/.tasks.md.lock），干扰人工与工具对主树状态的判读；另有34个 entry 约7.6MB 的 specs/ 原型目录归属未裁决。
   - 证据：信号 bbb74613a602（11-28 09:13，.local 1 entry，gitignore 草案行「.local/」）、e5e52a4692d8（14:53，specs 34 entries 7988859字节）、c5c50284327a（15:31，stale 滞留告警：8 entry 超过30分钟宽限，含两个 .lock 文件）；会话起始 git status 快照仍见4项 untracked；specs/ 内含评审 items.jsonl 中17条 findings 的指向对象（原型生成器 build_proto.py 等）。
   - 调查评估：在主树 untracked 散件周期盘点时暴露。已核实事实：三个信号均 info 级（只提示不处置、不唤起人工，属框架有意降噪设计），滞留主因不是框架不告警而是「草案到执行」无闭环——既无人工执行动作项，也不进 SPEC 流；两个 .lock 文件（.STATE.md.lock、.tasks.md.lock）残留另含框架小缺陷：进程终态后自有锁文件未清理，每轮盘点重复入清单。与存量工作关系：specs/ 目录的归属裁决与评审积压条目（同日 waste 第2条）部分耦合——17条 findings 指向该目录内文件，入库与否影响修复批次的合回路径；website-home-primary-pages 的 spec 侧文件已入库，与失误节 en-cdn 灭失条目互为正反样本。结论：补一次 .gitignore 与一次归属裁决即可清零，框架侧加锁文件终态清理可绝后患。
