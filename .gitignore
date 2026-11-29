@@ -35,3 +35,9 @@ warmup-urls.txt
 
 # npm（仅 CDN 刷新脚本依赖；站点本体零 npm 依赖）
 node_modules/
+
+# Agent/框架运行时散件（admin 认领·追加 ignore，处置 maintree_untracked_stray_escalated 2026-11-29）
+# gh CLI 运行时产物目录（device-id 等，运行时再生成）
+.local/
+# Fenix 框架状态/任务文件的 flock 编辑锁残留（.STATE.md.lock、.tasks.md.lock，瞬态运行时产物）
+*.md.lock
