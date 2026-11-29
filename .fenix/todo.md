@@ -92,3 +92,18 @@
   - 证据：信号 bbb74613a602（11-28 09:13，.local 1 entry，gitignore 草案行「.local/」）、e5e52a4692d8（14:53，specs 34 entries 7988859字节）、c5c50284327a（15:31，stale 滞留告警：8 entry 超过30分钟宽限，含两个 .lock 文件）；会话起始 git status 快照仍见4项 untracked；specs/ 内含评审 items.jsonl 中17条 findings 的指向对象（原型生成器 build_proto.py 等）。
   - 调查评估：在主树 untracked 散件周期盘点时暴露。已核实事实：三个信号均 info 级（只提示不处置、不唤起人工，属框架有意降噪设计），滞留主因不是框架不告警而是「草案到执行」无闭环——既无人工执行动作项，也不进 SPEC 流；两个 .lock 文件（.STATE.md.lock、.tasks.md.lock）残留另含框架小缺陷：进程终态后自有锁文件未清理，每轮盘点重复入清单。与存量工作关系：specs/ 目录的归属裁决与评审积压条目（同日 waste 第2条）部分耦合——17条 findings 指向该目录内文件，入库与否影响修复批次的合回路径；website-home-primary-pages 的 spec 侧文件已入库，与失误节 en-cdn 灭失条目互为正反样本。结论：补一次 .gitignore 与一次归属裁决即可清零，框架侧加锁文件终态清理可绝后患。
   - 建议：按信号 evidence 中已生成的 gitignore 草案一次性补 .gitignore（.local/ 等运行时产物），specs/ 与 articles/ 由人工裁决后入库或 ignore（specs/ 建议入库以承接17条评审 findings 的修复合回）；框架侧在 checkpoint 收尾清理自有 .lock 文件。
+
+## 2026-11-30
+
+### 浪费
+- （当日无）
+
+### 失误
+- （当日无）
+
+### 可改进
+- **升级人工告警滞留60.8小时，缺时效催办与裁决选项覆盖**
+  - 影响：4 条升级/信号类 admin 告警超 24 小时无人处理，最长一条（env_fix_receipt_unverified，处置回执落地校验失败的升级告警）已滞留 60.8 小时，问题第 3 天原样滚存；复发敞口：框架对「升级人工」后的条目无任何再催办/时效升级/一键裁决机制，今后每条升级告警都将重复此滞留——而同窗对照组证明同框架 7.8 分钟即可收口同类升级。
+  - 证据：告警 4d9d041fd54c（env_fix_receipt_unverified 升级，spec=website-home-primary-pages）11-27 13:17 本地时间登记至今 handled=false，而其宿主 spec 在 STATE.md 已终态 done（11-27 重验 22/22 全绿，11-28 回顾已源码级核实该告警为落地判定过窄的误报，本日复核 STATE 终态一致），纯待人工关闭；信号 87d44d0d0df5 与 521266aaa6fe（均为 verify_regression_missing 回归契约缺失重发信号，后者 spec 字段为空）分别滞留 48.3/47.7 小时；告警 59a0dfb2818f（AdminMonitor 孤儿处置生效核查未通过、升级人工的 critical 条目）滞留 47.7 小时。对照组：maintree_untracked_stray_escalated（主树 untracked 散件滞留升级）因带 choices 裁决选项 payload，11-29 15:01:40 发出 WARNING → run admin-fenixd-website-1795935887（terminal=success，338.5 秒/1.11 美元/43 turns，唯一停滞 64.9 秒）→ commit 5df208e（15:09:26）收口，全链约 7.8 分钟。源码核实：裁决注册表 .fenix/core/dashboard/data/adjudication_choices.py:519 ADJUDICATION_CHOICES 共 15 类信号（含 verify_env_blocked、maintree 散件等），全文 grep 无 env_fix_receipt_unverified、verify_regression_missing；「超 24 小时未处理提醒」仅进每日自省数据摘要这一被动文本通道。
+  - 调查评估：在每日台账对账与 maintree 散件升级处置（admin-fenixd-website-1795935887）对照中暴露。已核实事实：4 条滞留条目 handled=false 的时间线逐条回源 admin_alerts.json；对照组收口链（WARNING 15:01:40 → commit 15:09:26）与 run_metrics、commit 内容（.gitignore 追加 6 行，articles 1 md+4 png 共 568K 完整移入 .fenix/stray-archive/20261129T070933Z/ 带 _manifest.md，零删除）均经 git show 与日志原始汇总行核实。根因：系统性缺口而非处置失误——裁决选项机制（add-human-adjudication-choices 桶体系）与自动执行引擎（core/admin_auto_exec.py，仅自动执行 reversible-experiment 档）均已存在，但两类涉事信号类型恰未登记进注册表，且升级后无时效性跟进闭环，「超24h提醒」写入 todo.md 后无消费者。与存量工作关系：11-28 回顾已蒸馏 receipt 落地判定放宽+宿主终态自动失效（4d9d041fd54c 的根治）与无测试体系豁免通道（回归死循环的根治），本条不重复立项——补的是「根治落地前滞留告警如何被裁决消费」的通知/裁决层缺口；30 条评审积压（1 条 critical 已滞留约 49 小时、fix 车道自 11-28 02:37 blocked）的出口同卡在无人裁决，属同缺口波及面。结论：收口能力已被对照组实证存在，缺的仅是注册表覆盖与时效催办两块小改动，收益直接。残余风险一句：归档散件（articles 568K 内容资产）现存放于 ignored 目录、脱离版本库与盘点保护，属归档选项的既定代价，有 manifest 可寻回。
+  - 建议：SPEC 提案（框架侧）：① 在 adjudication_choices.py 注册表为 env_fix_receipt_unverified 登记「确认已修复→resolve 收口 / 环境仍阻塞→重派验证处置」二选、为 verify_regression_missing 登记第 4 轮处置已给出的三选一（停用车道/补最小测试体系/框架豁免），按 state-advance 档标注；② 升级告警超 24 小时未响应时在下一次任意 admin 唤起自动附上该告警与 choices（或 dashboard 置顶），超 72 小时升 severity；③ 落地第一批动作即消化存量 4 条——4d9d041fd54c 可径直关闭（宿主 spec 已 done 的已核实误报）。
