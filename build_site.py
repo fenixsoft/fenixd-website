@@ -493,6 +493,14 @@ def render_docs(tmp: Path) -> list[dict]:
     for md in sorted(help_src.glob("*.md")):
         (tmp / "help" / (md.stem + ".html")).write_text(
             md_to_html(md, md.name, known_stems), encoding="utf-8")
+    # help 文章引用的截图随文拷贝（16-prototype-annotation 起引用 images/*.png；
+    # verify 按 page.parent 解析相对路径，help 页目标为 help/images/）。
+    help_images = help_src / "images"
+    if help_images.is_dir():
+        (tmp / "help" / "images").mkdir()
+        for img in sorted(help_images.iterdir()):
+            if img.is_file():
+                shutil.copyfile(img, tmp / "help" / "images" / img.name)
     docs_file = tmp / "docs.html"
     html = docs_file.read_text(encoding="utf-8")
     html = update_i18n_docs(html, metas)
