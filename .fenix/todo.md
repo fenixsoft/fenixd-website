@@ -113,6 +113,7 @@
 
 ### 浪费
 - **周期评审第3日空烧1.38美元，积压涨至44条零消费**
+  - 自进化：问题成立 / 建议合理 / — 不需要
   - 影响：（恶化，延续 11-29 评审积压条目）周期 code-review（自动代码评审）在修复车道持续阻塞下第 3 次产出无人消费的发现清单：本窗再花 1.38 美元、213.3 秒墙钟，评审发现（findings）积压从上窗 30 条涨到 44 条、仍为零修复，最重的 critical 缺陷（build_proto.py md_to_html 三元表达式优先级错误致无 mermaid 帮助页正文整体丢弃）自 11-29 01:03 发现至本窗末已滞留约 49 小时。
   - 证据：run code-review-1796058294（11-30 17:04Z＝本地 12-01 01:04 起跑）run_metrics 实测：28 turns、213.3 秒、1.3777 美元，内含 1 次 API 停滞 131.8 秒占墙钟 61.8%（bigmodel.cn 腿，transcript 首行 provider_marker chain_index=0）；评审发现清单 .fenix/code-review/items.jsonl 于本地 12-01 01:08 被该 run 重写为 44 条（critical 1、major 4、minor 28、info 11），major 较上窗新增 2 条（build_site.py 冒烟步骤后置于产物 rename、build_proto.py 转义缺陷变体）；修复车道进度快照 fix-progress.json mtime 停在 11-28 02:37 本地，total=17、done=0、phase=blocked，快照与 44 条实况错配较上窗进一步扩大。
   - 调查评估：在 fenixd-website 项目级 code-fix 车道（评审发现自动修复车道）售后维护时暴露。只读核实：run_metrics、items.jsonl 重写时刻与 mtime、fix-progress.json 字段均当晚回源，非转引。根因未变：上游回归契约死循环未裁决（verify_regression_missing，回归契约缺失信号的三选一仍无人收口）致 fix 车道自 11-28 02:37 blocked，评审侧按周期继续产出即持续失血——上窗条目预言的复发敞口「每周期约 1.69 美元」本窗以 1.38 美元兑现。与存量工作关系：11-29 waste 第 2 条已立项同一问题并给出随死循环出口分流积压的建议，本条为该条目的恶化重述（+14 条、+2 major、再耗 1.38 美元），非重复立项，不另设出口。结论：评审 run 本身成功无过错，浪费在产出侧零消费方；新增一点独立事实——fix-progress 快照（17）与积压实况（44）错配扩大，任何解锁方案都不能沿用旧快照排批。
@@ -120,6 +121,7 @@
 
 ### 失误
 - **散件WIP处置双重执行，台账留下自相矛盾失败记录**
+  - 自进化：问题成立 / 建议合理 / — 不需要
   - 影响：窗内唯一一条 ERROR 日志与一条 failed 处置记录均为误报：主树散件 WIP 处置实际已成功（提交 37afcbd 已落库），但 choice（裁决选项）执行器在 45 秒后复跑同一动作、以「清单陈旧」为名记 ERROR 与「choice 执行未生效」，台账同一处置同时存在 resolved 与 failed/error 两套结论——本次核查初读该 ERROR 即被误导为「文件凭空消失」，审计链路已被实际污染。
   - 证据：commit 37afcbd（散件 WIP 保真提交，7 文件 +14/-6）创建于 11-30 04:39:17Z；fenixd.log 04:40:02.187413Z ERROR「处置 choice 执行失败 choice_id=commit_stray_wip……信号清单内文件已全部不在当刻工作区改动中（同指纹一次性告警，清单陈旧），不产生空提交」；台账 admin_alerts.json 同一信号落三条处置：1679cf91cc10（pending 占位）、efb19a4d8d21（result=failed，错误文案同上）、930d3be527bf（result=resolved 但 error 字段记「choice 执行未生效（commit_stray_wip）」）；run admin-fenixd-website-1796013432（管理员处置 run，169.2 秒/26 turns/0.83 美元）处置摘要自述「执行裁决选项 commit_stray_wip：git add 7 文件 → git commit → 提交 37afcbd」。
   - 调查评估：在 maintree_stray_wip_stale（主树已跟踪散件改动滞留告警）处置时暴露。只读核实：git show 37afcbd 时间戳（+0800 12:39:17＝04:39:17Z）早于 ERROR 整 45 秒，故「清单陈旧」措辞失实——清单并未陈旧，动作刚被本处置自行落地；空提交守卫（不产生空提交）本身行为正确。根因归属证据不足、多假说并存：假说 A 为 admin agent 违反契约（自行 git 执行后又声明 choice_id，致框架执行器复跑）；假说 B 为契约本就允许自行执行加声明，而执行器缺「已由本次处置落地」的幂等对账。现有证据（处置摘要自述、执行器错误文案、无手册原文在手）不足以在两假说间裁决，故只下形态层结论：声明与执行两个环节各跑了一次同一动作，执行器无法区分「已被自己人执行」与「清单陈旧」。与存量工作关系：spec/changes/ 仅 website-home-primary-pages（已 done）、archive 为空，无在飞 SPEC 覆盖此机制；处置业务结果本身无损（提交在库、可 revert）。结论：单次误报、零直接资源损耗，但污染窗内唯一 ERROR 通道与台账语义，且同型双执行若发生在非幂等 choice（如 untrack_stray_wip，散件出库改写 .gitignore）上将不仅是误报。
@@ -127,6 +129,7 @@
 
 ### 可改进
 - **内容草稿型散件三日再生信号，归档失效白名单闲置**
+  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：待处理 · 删除：否
   - 影响：复发敞口：articles/（文章草稿目录，含 md 正文与 4 张配图）作为人类在主树进行中的内容创作，每次内容改动都重置散件盘点指纹再发一轮信号——本窗单日已发 3 条 info 级信号，且 11-28 起连续 3 日再生；一旦滞留累计 24 小时将升级（escalation，升级人工告警）并唤起 admin run（管理员处置 run），11-29 同型处置实测单 run 1.11 美元/338.5 秒，而归档与 ignore 两条既有出路对内容草稿一个已被证明无效、一个方向性错误（会把正被创作的内容资产脱库）。
   - 证据：本窗 3 条信号：4bb7ee4073db（maintree_untracked_stray_first_sight，主树未跟踪散件首现提示，11-30 06:48Z，articles/ 4 entry）、53de0981916e（stale 滞留提示，07:18Z，5 entry——新增 md）、b24b0c618c1f（stale，10:46Z，6 entry——新增 html，证明创作在进行中）；stray_untracked_registry.json（untracked 散件登记表）现存新旧两个指纹条目，whitelist 字段为空 {}；11-29 admin run admin-fenixd-website-1795935887 已把同路径 1 md+4 png 共 568K 归档入 .fenix/stray-archive/20261129T070933Z/，次日同路径散件再现且增长；首现提示自动起草的 gitignore 草案把 articles/ 标注为「运行时产物目录」并建议预防性 ignore——分类与实情相反。同窗另有 51d3457ac0c6、947532558ee8（site/.tmp-build 构建产物首现提示，03:46/03:50Z，每次构建再生 13-15 entry）属该 ignore 而 ignore 掉的另一类。
   - 调查评估：在主树 untracked 散件周期盘点时暴露。只读核实：3 条信号 evidence 与登记表、归档目录、当前 articles/ 实况（md+html+4 png 在盘）逐项回源。已核实事实：归档路径对持续创作无效（11-29 归档后次日再现且内容增长）；ignore 路径对内容资产方向错误（草案成因注释误标「运行时产物目录」）；登记表 whitelist 机制存在但为空置、无登记入口。根因归属：系统性缺口——tracked 型散件归因已有 maintree-interactive-session（主树活交互会话探测）补充，untracked 型盘点无对应归因，人类内容创作会话在主树必然被判为无主散件并进入信号循环。与存量工作关系：与 11-29 既有条目（散件 gitignore 草案生成后无执行通道）互补而非重复——该条解决「构建产物类该 ignore 而没人执行」的缺口（site/.tmp-build 即此条新证），本条解决「内容草稿类不该 ignore 也没人认领」的分类缺口；11-30 处置摘要的建议（2）已预告「同路径反复出现时约定策略」，本窗即其兑现条件。结论：缺口小、证据足，可支撑框架侧 SPEC 提案。
