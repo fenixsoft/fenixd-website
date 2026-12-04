@@ -33,7 +33,7 @@
 
 ### 可改进
 - **API 停滞无换道机制，单次空转最长 534 秒**
-  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：待处理 · 删除：否
+  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：待处理 · 删除：是
   - 影响：复发敞口：bigmodel 腿停滞形态复现时，同等规模（14 run）的一日将再损失约 50 分钟墙钟（本窗实测 3007.2 秒），且单次空转可长达 534.2 秒（≈8.9 分钟）无任何换道或止损动作。
   - 证据：对照实验已在本窗自然发生：code-review-1795798963 在 bigmodel 腿 187.3 秒停滞后遇 429（限流硬错误），escalation chain（车道候选换道环）立即切换 deepseek@deepseek-flash（fenixd.log 2026-11-27T17:06:16Z [provider switched] 记录，chain_index=1，attempt 2/2），后腿 41 turns 零停滞完成——429 有换道、长停滞没有，机制不对称；停滞样本见 waste 条目 run_metrics 回源数字。
   - 调查评估：暴露于 website-home-primary-pages 全链。已核实：run_metrics 双腿对照与 provider_marker（换道标记）记录均在 transcript 内。根因归属：机制缺口——停滞（无错误返回的慢流）不在换道触发条件内，与 429 共用同一换道路径却缺触发；停滞本身的根因未定（服务端降级 vs 本地网络，见 waste 条目），但本提案不依赖根因裁决——无论停滞源于何端，换道均对称有效。与存量关系：escalation chain 换道机制已存在，本条是同路径新增触发条件，非新建机制，非重复立项。结论：证据充分、可立项，新 agent 可据此直接起草 SPEC。
@@ -47,7 +47,7 @@
   - 建议：SPEC 提案：env_fix_receipt_landed 增加「entry.status==done 视为有效落地（强于预期终态）」分支，并把 in-process 重验的产物指纹（verification-report 轮次指纹）纳入通道②证据；同批给升级告警加宿主终态自动失效（spec done 时未决升级自动闭环留痕）；先人工关闭挂起的 4d9d041fd54c。
 
 - **回归契约三处口径不一，缺无测试体系豁免通道**
-  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：待处理 · 删除：否
+  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：待处理 · 删除：是
   - 影响：复发敞口：不做豁免通道，code-fix 车道对无测试体系项目持续 fail-closed，每约 30 分钟重发一次信号、每发消耗 1 个 administrator run（本窗实测单 run $0.82-$1.98）；本仓 17 条 code-review findings 修复链持续受阻。
   - 证据：同一情形（verify.yaml 有意省略 regression 段，头注 2026-11-27 已记载「项目无测试体系，不臆造命令」理由）在框架三处组件三种口径：code_fix.py:5910 fail-closed 拒派并发信号；dashboard regression_routes.py:353 autodraft 官方口径「项目无可用测试体系时维持原契约不变并输出 no_test_system marker 结案」；周期回归巡逻 admin_monitor.py:5126 仅 INFO 级「缺段跳过周期回归」（fenixd.log 18:02:45Z 实测该日志）。
   - 调查评估：暴露于 fenixd-website 项目级 code-fix 车道。已核实：三处源码/日志行逐处读核，契约头注在位。根因：框架组件间政策不一致，缺共享的「无测试体系」声明位（如 verify.yaml 契约内 skipped 标记），使各组件各自推断且互不认账。与存量工作关系：administrator 第二轮处置（记录 48e8f3a15ef4）已给出人工二选一（两选项均含停用 code-fix 车道），本条与之互补而非重复——契约内豁免通道保住车道不整体停用，可并行呈报人工。结论：框架侧提案（本车道铁律不改框架代码），落地后 mistakes 条目所述重发环与车道误伤同步消解。
