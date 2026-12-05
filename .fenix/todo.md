@@ -80,7 +80,7 @@
 
 ### 可改进
 - **已失效升级告警无自动替代收口机制滞留超24小时**
-  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：待处理 · 删除：否
+  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：接受 · 删除：否
   - 影响：两条升级告警（escalation，升级人工的告警）在台账分别滞留36.8小时与24.3小时：4d9d041fd54c（env_fix_receipt_unverified，处置回执落地校验失败）的诉求对象 SPEC website-home-primary-pages 已于11-27 12:08 端到端验收通过并合入（23f6b9e、cfbb998），其「预期 testing 态迁移」永久不可能满足，属确定性失效告警却无收口路径；59a0dfb2818f（孤儿处置收敛核查升级，处置组已终态但底层信号未收口）同样悬空。两条每日进日摘要「超24h未处理」，持续消耗人工注意力。
   - 证据：admin_alerts.json：4d9d041fd54c created 2026-11-27T05:17:41Z handled=false；59a0dfb2818f created 2026-11-27T18:23:13Z handled=false；git 23f6b9e（11-27 12:08 验收通过并勾选全部任务）、cfbb998（12:09 merge）、fcfaf45（verification-report 入库）证明诉求对象已终结；11-28 todo 可改进节已独立认定该告警为误报（重验22/22全绿直达 done、回执却被错标 receipt_landing=invalid）。
   - 调查评估：在验证契约 website-home-primary-pages 的售后台账上暴露。已核实事实：告警创建时点晚于 SPEC done 时点约1小时，滞留时长超台账24小时红线；11-28 条目已立项其误报机理与清理代价（复发敞口：每次快道直达 done 的复位重验都会复发，单次清理1个 administrator run）。本窗新增事实仅是滞留恶化进入每日重复提醒态，故标注延续恶化、不重复立项。框架缺口形态：AdminMonitor 已有孤儿处置收敛核查（59a0dfb2818f 即其产物），但对「告警诉求对象已 done 或 archived」无对账替代（supersede，诉求失效即自动收口）路径——失效告警只能靠人工逐条手动 handled。结论：加一条终态对账规则即可消除该类台账积压。
