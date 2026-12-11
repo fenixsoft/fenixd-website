@@ -49,16 +49,17 @@ GITHUB_BLOB_BASE = "https://github.com/fenixsoft/fenixd/blob/main"
 
 PAGES = ["index.html", "why.html", "capabilities.html", "docs.html", "community.html"]
 STATIC_FILES = ["logo-64.png", "mermaid.min.js"]
-EXPECTED_HELP = [
-    "01-quick-start.html", "02-concepts.html", "03-lifecycle.html", "04-cli.html",
-    "05-verification.html", "06-governance.html", "07-safeguards.html", "08-dashboard.html",
-    "09-config.html", "10-artifacts.html", "11-logs.html", "12-faq.html",
-    "13-self-update.html", "14-knowledge-atlas.html", "15-dsh-harness-runbook.html",
-    "README.html",
-]
+# help 文档集随上游 fenixd 仓库演进（2026-12 起为 getting-started/guides/reference/runbooks
+# 四目录树，编号有增删），不再硬编码清单：preflight 只校验真相源侧的净化标记，
+# 实际文档集在 render_docs 阶段按克隆到的 docs/help/**/*.md 递归发现并扁平输出到 help/。
+# 保留一份最低基线用于发现异常（上游仓库文档被清空时构建应失败而非静默发布空文档中心）。
+EXPECTED_HELP_MIN = 12
 EXPECTED_ASSETS = [
     "dash-activities.png", "dash-command.png", "dash-knowledge.png",
     "dash-overview.png", "dash-project-specs.png", "dash-spec-detail.png",
+    # BMAD 风格重绘新增截图（产物区三图 / 观测区）：
+    # 项目首页（文件即状态）、项目知识（按能力域累积）、代码审查已修复问题台账
+    "dash-project-home.png", "dash-project-knowledge.png", "dash-codereview-resolved.png",
 ]
 
 # docs.html 文档卡片分组与标签口径（与原型 generator/build_proto.py page_docs() 一致）；
@@ -89,9 +90,6 @@ def preflight() -> None:
     for name in PAGES:
         if not (PROTO / name).is_file():
             missing.append(name)
-    for name in EXPECTED_HELP:
-        if not (PROTO / "help" / name).is_file():
-            missing.append(f"help/{name}")
     for name in EXPECTED_ASSETS:
         if not (PROTO / "assets" / name).is_file():
             missing.append(f"assets/{name}")
@@ -181,19 +179,35 @@ def sanitize(html: str, page: str) -> str:
 # 无 localStorage 偏好的访客首屏英文；手动切换 zh 后仍记忆（localStorage 机制不变）。
 # help/*.html 渲染页不参与：文档本体是中文内容，lang="zh" 语义正确。
 def set_default_lang(html: str, page: str) -> str:
+    # 两代原型锚并存（旧版 var saved / 新版 var cur），按页实际形态择一替换；
+    # 任一形态命中即通过，两者皆缺失才算真相源漂移。
+    legacy = "var saved = 'zh';"
+    modern = "var cur='zh';"
+    if html.count(legacy) + html.count(modern) == 0:
+        raise BuildError("sanitize", f"{page}: 默认语言锚缺失（var saved / var cur 皆未命中）")
     subs = [
         ('<html lang="zh-CN"', '<html lang="en"', 1),
-        ("var saved = 'zh';", "var saved = 'en';", 1),
+        ("var saved = 'zh';", "var saved = 'en';", html.count(legacy)),
+        ("var cur='zh';", "var cur='en';", html.count(modern)),
         ("localStorage.getItem('fenixd-proto-lang') || 'zh'",
-         "localStorage.getItem('fenixd-proto-lang') || 'en'", 1),
+         "localStorage.getItem('fenixd-proto-lang') || 'en'",
+         html.count("localStorage.getItem('fenixd-proto-lang') || 'zh'")),
+        ("localStorage.getItem(KEY)||'zh'", "localStorage.getItem(KEY)||'en'",
+         html.count("localStorage.getItem(KEY)||'zh'")),
     ]
+    if subs[3][2] + subs[4][2] == 0:
+        raise BuildError("sanitize", f"{page}: localStorage 语言回退锚缺失（两代形态皆未命中）")
+    # 运行时缺省回退（首帧防闪烁脚本 / Copy 反馈 / 灯箱题注）：与首屏默认同向改写为 en，
+    # 避免存储缺失时局部组件回落中文与首屏英文不一致。
+    html = html.replace("localStorage.getItem('fenixd-proto-lang')||'zh'", "localStorage.getItem('fenixd-proto-lang')||'en'")
+    html = html.replace("window.__lang||'zh'", "window.__lang||'en'")
     for old, new, expect in subs:
         n = html.count(old)
         if n != expect:
             raise BuildError("sanitize",
                              f"{page}: 默认语言替换锚「{old[:48]}」匹配 {n} 处（预期 {expect}）")
         html = html.replace(old, new)
-    if "|| 'zh'" in html:
+    if "|| 'zh'" in html or "||'zh'" in html:
         raise BuildError("sanitize", f"{page}: 默认语言替换后仍有 'zh' 回退残留")
     return html
 
@@ -247,16 +261,29 @@ def _md_inline(t: str, known_stems: frozenset[str]) -> str:
         href = m.group(2)
         if not href.startswith(("http://", "https://", "mailto:", "#")):
             base, sep, frag = href.partition("#")
+            # 上游文档位于子目录（guides/ 等），站内输出为扁平 help/，故跨目录相对前缀
+            # （../guides/、./）一律剥离，仅按目标文件名 stem 解析到同目录 help/<stem>.html。
             if base.endswith(".md"):
                 stem = base.rstrip("/").rsplit("/", 1)[-1][:-3]
                 if stem in known_stems:
-                    # 原型管线仅改写裸 .md；站点构建补齐 .md#锚点 互链改写，保证内链完整性（task 2.4）
-                    href = base[:-3] + ".html" + ("#" + frag if sep else "")
+                    # 站内 help/ 为扁平目录：无论上游位于哪个子目录，一律输出 help/<stem>.html
+                    # （跨目录 ../guides/xx.md 与同目录 xx.md 同构处理，保证内链完整性）
+                    href = stem + ".html" + ("#" + frag if sep else "")
                 else:
                     # 帮助文档集之外的 .md（如 ../install.md）指向源仓库原文
                     repo_path = posixpath.normpath("docs/help/" + base)
                     if not repo_path.startswith(".."):
                         href = f"{GITHUB_BLOB_BASE}/{repo_path}" + ("#" + frag if sep else "")
+            elif base and not base.startswith(("http", "//")):
+                # 非 md 的站内相对资源：站内 help/ 为扁平目录（文档），随文资源保持其在
+                # docs/help/ 下的相对布局（images/xx.png、llms.txt），故仅剥离上游文档
+                # 子目录带来的回溯前缀（../），保留资源自身的子路径。
+                stripped = base
+                while stripped.startswith("../"):
+                    stripped = stripped[3:]
+                if stripped.startswith("./"):
+                    stripped = stripped[2:]
+                href = stripped + ("#" + frag if sep else "")
         return f'<a href="{href}">{m.group(1)}</a>'
 
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link, t)
@@ -375,10 +402,23 @@ def help_meta(path: Path) -> tuple[str, str]:
     return title, digest
 
 
-def build_doc_metas(help_src: Path) -> list[dict]:
-    mds = sorted(help_src.glob("*.md"))
+def discover_help_mds(help_src: Path) -> list[Path]:
+    """递归发现 docs/help/**/*.md（上游 2026-12 起分 getting-started/guides/reference/runbooks 四目录）。
+    同名文件跨目录冲突时后者覆盖前者并告警——输出为扁平 help/<stem>.html，不允许重名。"""
+    mds = sorted(p for p in help_src.rglob("*.md") if p.is_file())
+    if len(mds) < EXPECTED_HELP_MIN:
+        raise BuildError("render", f"源仓库 docs/help/ 仅发现 {len(mds)} 篇文档（低于基线 {EXPECTED_HELP_MIN}，疑似上游结构变更）")
+    seen: dict[str, Path] = {}
+    for p in mds:
+        if p.stem in seen and seen[p.stem].parent != p.parent:
+            raise BuildError("render", f"help 文档跨目录重名：{seen[p.stem]} 与 {p}（扁平输出会互相覆盖）")
+        seen[p.stem] = p
+    return mds
+
+
+def build_doc_metas(mds: list[Path]) -> list[dict]:
     if not mds:
-        raise BuildError("render", f"源仓库 docs/help/ 无 markdown 文档（{help_src}）")
+        raise BuildError("render", "源仓库 docs/help/ 无 markdown 文档")
     metas = []
     for md in mds:
         stem = md.stem
@@ -488,11 +528,15 @@ def render_docs(tmp: Path) -> list[dict]:
     help_src = CACHE / "docs" / "help"
     if not help_src.is_dir():
         raise BuildError("clone", f"源仓库缺少 docs/help/（{help_src}）")
-    metas = build_doc_metas(help_src)
+    mds = discover_help_mds(help_src)
+    metas = build_doc_metas(mds)
     known_stems = frozenset(m["href"][:-5] for m in metas)  # help 集内 stem（.html 去后缀）
-    for md in sorted(help_src.glob("*.md")):
+    for md in mds:
         (tmp / "help" / (md.stem + ".html")).write_text(
             md_to_html(md, md.name, known_stems), encoding="utf-8")
+    # 上游随文资源：images/ 截图 + agent 可读索引 llms.txt（CHANGELOG 等文内链接引用）
+    for extra in sorted(help_src.glob("*.txt")):
+        shutil.copyfile(extra, tmp / "help" / extra.name)
     # help 文章引用的截图随文拷贝（16-prototype-annotation 起引用 images/*.png；
     # verify 按 page.parent 解析相对路径，help 页目标为 help/images/）。
     help_images = help_src / "images"
