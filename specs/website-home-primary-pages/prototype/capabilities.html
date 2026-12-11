@@ -38,7 +38,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font-sans);font-size:1rem;line-height:1.5;color:var(--color-ink);background:var(--color-ink);font-kerning:normal}
+body{font-family:var(--font-sans);font-size:1rem;line-height:1.5;color:var(--color-ink);background:#ddd;font-kerning:normal}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
@@ -272,7 +272,7 @@ html:not(.i18n-pending) body{visibility:visible}
 
 /* ============ CJK typography (aligned with deepseek.com/harness) ============ */
 /* Windows 优先的中文系统字体栈：拉丁字形仍由 Archivo / IBM Plex Mono / Instrument Serif 承担，
-   中文字形按「微软雅黑 → 苹方 → 思源黑体」顺序回落（DeepSeek --ds-font-body 同序思路，
+   中文字形按 微软雅黑 → 苹方 → 思源黑体 顺序回落（DeepSeek --ds-font-body 同序思路，
    按用户 Windows 环境把雅黑提到最前，避免 -apple-system/Helvetica 在中文上抢回落）。 */
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 body,input,button,textarea,select{font-family:var(--font-sans)}
@@ -474,6 +474,12 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
 .gh-stats .k{font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:0;text-transform:uppercase;color:var(--color-muted-ink-2);margin-top:.3rem}
 @media (max-width:1080px){.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.doc-grid{grid-template-columns:1fr}.gh-stats{grid-template-columns:1fr}}
+/* header: glassmorphism per fenixd dashboard title bar (rgba(249,250,251,.4) + blur 8px) */
+header.site{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--color-line)}
+.shead{gap:0}
+.shead .lbl{margin-right:clamp(0rem,1vw,.6rem)}
+/* EN: state diagram shows state names only (gloss labels duplicate the names) */
+html[lang="en"] .statediagram text.zh-only{display:none}
 </style>
 
 <a class="skip" href="#main" data-i18n="a11y.skip">跳到主内容</a>
@@ -481,7 +487,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
   <span class="pal-cap">配色</span>
   <button type="button" class="pal-dot p-orchid-aurora on" data-pal="orchid-aurora" aria-label="品红极光"></button>
 </div>
-<div class="proto-banner" data-proto-id="proto-banner"><b data-i18n="build.marker.mock">仿样原型 · 视觉参照、无约束力</b><span data-i18n="build.marker.note"> · BMAD 风格重绘提案 · 未批准前不构成 UI 真相源</span></div>
+<div class="proto-banner" data-proto-id="proto-banner"><b data-i18n="banner.mock">仿样原型 · 视觉参照、无约束力</b><span data-i18n="banner.note"> · BMAD 风格重绘提案 · 未批准前不构成 UI 真相源</span></div>
 
 <header class="site" data-proto-id="capabilities-header">
   <div class="wrap bar">
@@ -523,58 +529,61 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
         <h1 class="t-hero" data-proto-id="cap-hero-title" data-i18n="hero.h1">能力全景</h1>
         <p class="lead" data-i18n="hero.lede">从一句自然语言的需求到可上线生产产品的全程。</p>
       </div>
-      <div class="capdiag rv" data-proto-id="cap-hero-matrix">
-        <svg viewBox="0 0 560 400" role="img" aria-label="能力象限环：四组能力首尾相接构成一个受控循环">
-            <g font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1" fill="#5F6B7C">
-              <text x="0" y="14">CAPABILITY MAP · 四组能力 · 一个受控循环</text>
+      <div <div <div <div class="capdiag rv" data-proto-id="cap-hero-matrix">
+        <svg viewBox="0 0 560 430" role="img" aria-label="能力象限环：四组能力首尾相接构成一个受控循环">
+            <g font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1" fill="#5F6B7C">
+              <text x="0" y="14" data-i18n="cap.k">CAPABILITY MAP · 四组能力 · 一个受控循环</text>
             </g>
             <g fill="#FFFFFF" stroke="#1C2127" stroke-width="1.25">
-              <rect x="30" y="46" width="220" height="92"></rect>
-              <rect x="310" y="46" width="220" height="92"></rect>
-              <rect x="310" y="262" width="220" height="92"></rect>
-              <rect x="30" y="262" width="220" height="92"></rect>
+              <rect x="24" y="44" width="228" height="112"></rect>
+              <rect x="308" y="44" width="228" height="112"></rect>
+              <rect x="308" y="274" width="228" height="112"></rect>
+              <rect x="24" y="274" width="228" height="112"></rect>
             </g>
-            <g font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2" fill="#0F35E0">
-              <text x="44" y="70">04</text><text x="324" y="70">04</text>
-              <text x="324" y="286">05</text><text x="44" y="286">04</text>
+            <g font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".8" fill="#0F35E0">
+              <text x="40" y="68">04</text><text x="324" y="68">04</text>
+              <text x="324" y="298">05</text><text x="40" y="298">04</text>
             </g>
-            <g font-family="Archivo, sans-serif" font-size="15" font-weight="600" fill="#000">
-              <text x="44" y="94" data-i18n="grp.1.t">需求与治理</text>
+            <g font-family="Archivo, sans-serif" font-size="14" font-weight="600" fill="#000">
+              <text x="40" y="94" data-i18n="grp.1.t">需求与治理</text>
               <text x="324" y="94" data-i18n="grp.2.t">实现与验证</text>
-              <text x="324" y="310" data-i18n="grp.3.t">调度与运维</text>
-              <text x="44" y="310" data-i18n="grp.4.t">观测与协作</text>
+              <text x="324" y="324" data-i18n="grp.3.t">调度与运维</text>
+              <text x="40" y="324" data-i18n="grp.4.t">观测与协作</text>
             </g>
-            <g font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing=".4" fill="#7C8797">
-              <text x="44" y="118" data-i18n="grp.1.d">把话说清楚，把口子守住</text>
-              <text x="324" y="118" data-i18n="grp.2.d">干活的是 Agent，验收的是证据</text>
-              <text x="324" y="342" data-i18n="grp.3.d">看不见的手，看得见的兜底</text>
-              <text x="44" y="342" data-i18n="grp.4.d">全过程可视，全状态可查</text>
+            <g font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".8" fill="#7C8797">
+              <text x="40" y="120" data-i18n="grp.1.d" data-i18n-wrap="40|120|198|17">把话说清楚，把口子守住</text>
+              <text x="324" y="120" data-i18n="grp.2.d" data-i18n-wrap="324|120|198|17">干活的是 Agent，验收的是证据</text>
+              <text x="324" y="350" data-i18n="grp.3.d" data-i18n-wrap="324|350|198|17">看不见的手，看得见的兜底</text>
+              <text x="40" y="350" data-i18n="grp.4.d" data-i18n-wrap="40|350|198|17">全过程可视，全状态可查</text>
             </g>
             <g stroke="#1C2127" stroke-width="1.25" fill="none">
-              <path d="M250 92 H296"></path>
-              <path d="M420 138 V254"></path>
-              <path d="M310 308 H264"></path>
-              <path d="M140 262 V146"></path>
+              <path d="M252 100 H294"></path>
+              <path d="M422 156 V268"></path>
+              <path d="M308 330 H266"></path>
+              <path d="M138 274 V162"></path>
             </g>
             <g fill="#1C2127">
-              <path d="M304 92 l-8 -4 v8 z"></path>
-              <path d="M420 262 l-4 -8 h8 z"></path>
-              <path d="M256 308 l8 -4 v8 z"></path>
-              <path d="M140 138 l-4 8 h8 z"></path>
+              <path d="M302 100 l-8 -4 v8 z"></path>
+              <path d="M422 276 l-4 -8 h8 z"></path>
+              <path d="M258 330 l8 -4 v8 z"></path>
+              <path d="M138 154 l-4 8 h8 z"></path>
             </g>
-            <g font-family="Archivo, sans-serif" font-size="17" font-weight="600" fill="#000" text-anchor="middle">
-              <text x="280" y="192">13</text>
+            <g font-family="Archivo, sans-serif" font-size="14" font-weight="600" fill="#000" text-anchor="middle">
+              <text x="280" y="204">13</text>
             </g>
-            <g font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing=".8" fill="#7C8797" text-anchor="middle">
-              <text x="280" y="210" data-i18n="cap.c1">项能力</text>
-              <text x="280" y="228" data-i18n="cap.c2">一个受控循环</text>
+            <g font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".8" fill="#7C8797" text-anchor="middle">
+              <text x="280" y="222" data-i18n="cap.c1">项能力</text>
+              <text x="280" y="240" data-i18n="cap.c2">一个受控循环</text>
             </g>
-            <g stroke="#D3D8DE"><path d="M0 380 H560"></path></g>
-            <g font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7C8797">
-              <text x="0" y="396" data-i18n="cap.c3">CAPABILITIES · 全景图</text>
-              <text x="560" y="396" text-anchor="end">DEV.ICYFENIX.CN</text>
+            <g stroke="#D3D8DE"><path d="M0 410 H560"></path></g>
+            <g font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".8" fill="#7C8797">
+              <text x="0" y="426" data-i18n="cap.c3">CAPABILITIES · 全景图</text>
+              <text x="560" y="426" text-anchor="end">DEV.ICYFENIX.CN</text>
             </g>
           </svg>
+      </div>
+      </div>
+      </div>
       </div>
     </div>
   </section>
@@ -749,7 +758,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
       </div>
       <div class="statediagram rv" data-proto-id="cap-states"><svg viewBox="0 0 960 262" role="img" aria-label="11 态状态机转移图：主链九态顺流，验证打回 bug-found，评审与实现受阻 blocked，人工恢复回环">
             <g font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing=".5" fill="#7C8797" text-anchor="middle">
-              <text x="0" y="12">STATE MACHINE · 唯一真源 .fenix/STATE.md</text>
+              <text x="0" y="12" data-i18n="lc.k">STATE MACHINE · 唯一真源 .fenix/STATE.md</text>
             </g>
             <g stroke="#1C2127" stroke-width="1.25" fill="none">
               <path d="M49 60 H135"></path><path d="M154 60 H240"></path><path d="M259 60 H345"></path><path d="M364 60 H450"></path><path d="M469 60 H555"></path><path d="M574 60 H660"></path><path d="M679 60 H765"></path><path d="M784 60 H870"></path>
@@ -768,25 +777,25 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <text x="250" y="212">blocked</text>
             </g>
             <g font-family="Archivo, sans-serif" font-size="11" fill="#7C8797" text-anchor="middle">
-              <text x="40" y="98" data-i18n="lc.s1">-</text><text x="145" y="98" data-i18n="lc.s2">-</text><text x="250" y="98" data-i18n="lc.s3">-</text><text x="355" y="98" data-i18n="lc.s4">-</text><text x="460" y="98" data-i18n="lc.s5">-</text><text x="565" y="98" data-i18n="lc.s6">-</text><text x="670" y="98" data-i18n="lc.s7">-</text><text x="775" y="98" data-i18n="lc.s8">-</text><text x="880" y="98" data-i18n="lc.s9">-</text>
-              <text x="565" y="226" data-i18n="lc.s10">缺陷打回</text>
-              <text x="250" y="226" data-i18n="lc.s11">受阻</text>
+              <text x="40" y="98" data-i18n="lc.s1" class="zh-only">-</text><text x="145" y="98" data-i18n="lc.s2" class="zh-only">-</text><text x="250" y="98" data-i18n="lc.s3" class="zh-only">-</text><text x="355" y="98" data-i18n="lc.s4" class="zh-only">-</text><text x="460" y="98" data-i18n="lc.s5" class="zh-only">-</text><text x="565" y="98" data-i18n="lc.s6" class="zh-only">-</text><text x="670" y="98" data-i18n="lc.s7" class="zh-only">-</text><text x="775" y="98" data-i18n="lc.s8" class="zh-only">-</text><text x="880" y="98" data-i18n="lc.s9" class="zh-only">-</text>
+              <text x="565" y="226" data-i18n="lc.s10" class="zh-only">缺陷打回</text>
+              <text x="250" y="226" data-i18n="lc.s11" class="zh-only">受阻</text>
             </g>
             <path d="M565 68 V176" stroke="#0F35E0" stroke-width="1.25" stroke-dasharray="3 4" fill="none"></path>
             <path d="M561.5 169 h7 l-3.5 8 z" fill="#0F35E0"></path>
             <path d="M552 181 L468 84" stroke="#0F35E0" stroke-width="1.25" stroke-dasharray="3 4" fill="none"></path>
             <path d="M-4,-3.5 L4,0 L-4,3.5 Z" transform="translate(472,88) rotate(-131)" fill="#0F35E0"></path>
             <g font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing=".5" fill="#0F35E0" text-anchor="middle">
-              <text x="565" y="150" data-i18n="lc.re">打回修复</text>
-              <text x="530" y="145" data-i18n="lc.re2">修复重派</text>
+              <text x="578" y="152" data-i18n="lc.re" class="zh-only" text-anchor="start">打回修复</text>
+              <text x="505" y="126" data-i18n="lc.re2" class="zh-only" text-anchor="end">修复重派</text>
             </g>
             <path d="M154 70 C190 120 215 150 245 180" stroke="#B6BDC7" stroke-width="1" stroke-dasharray="2 3" fill="none"></path>
             <path d="M-4,-3 L3,0 L-4,3 Z" transform="translate(245,180) rotate(52)" fill="#B6BDC7"></path>
             <path d="M250 178 V76" stroke="#B6BDC7" stroke-width="1" stroke-dasharray="2 3" fill="none"></path>
             <path d="M-4,-3 L3,0 L-4,3 Z" transform="translate(250,78) rotate(-90)" fill="#B6BDC7"></path>
             <g font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing=".5" fill="#7C8797" text-anchor="middle">
-              <text x="262" y="130" data-i18n="lc.rh">人工恢复</text>
-              <text x="196" y="140" data-i18n="lc.bl">受阻停靠</text>
+              <text x="264" y="122" data-i18n="lc.rh" class="zh-only" text-anchor="start">人工恢复</text>
+              <text x="176" y="152" data-i18n="lc.bl" class="zh-only" text-anchor="end">受阻停靠</text>
             </g>
             <g stroke="#D3D8DE"><path d="M0 246 H960"></path></g>
             <g font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7C8797">
@@ -904,7 +913,7 @@ window.PROTO_I18N = {
     "nav.docs": "文档",
     "nav.community": "社区",
     "nav.cta": "快速开始",
-    "footer.brand": "Fenix Loop Engineering Framework，把「写软件」编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
+    "footer.brand": "Fenix Loop Engineering Framework，把“写软件”编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
     "footer.product": "产品",
     "footer.p1": "为什么是 Fenixd",
     "footer.p2": "能力全景",
@@ -938,13 +947,13 @@ window.PROTO_I18N = {
     "hv.2.t": "实现与验证",
     "hv.3.t": "调度与运维",
     "hv.4.t": "观测与协作",
-    "hero.lede": "从一句自然语言的需求到可上线生产产品的全程。按「需求 / 交付 / 运维 / 观测」四组展开，共 13 项能力。",
+    "hero.lede": "从一句自然语言的需求到可上线生产产品的全程。按“需求 / 交付 / 运维 / 观测”四组展开，共 13 项能力。",
     "grp.1.t": "需求与治理",
-    "grp.1.d": "把话说清楚，把口子守住",
+    "grp.1.d": "澄清意图，把控质量",
     "grp.2.t": "实现与验证",
-    "grp.2.d": "干活的是 Agent，验收的是证据",
+    "grp.2.d": "编码的是 AI，验收的是 0-LLM 的机械证据",
     "grp.3.t": "调度与运维",
-    "grp.3.d": "看不见的手，看得见的兜底",
+    "grp.3.d": "无法预测的问题，具有预案的工程兜底策略",
     "grp.4.t": "观测与协作",
     "grp.4.d": "全过程可视，全状态可查",
     "cap.more": "文档详解 ",
@@ -965,7 +974,7 @@ window.PROTO_I18N = {
     "c2.d": "SPEC 完成后并不直接开工：评审 Agent 以只读方式从目的适配性、漏洞、回归风险三个维度做单轮评审，可行放行、方向性风险转人工裁决、轻量 SPEC 走白名单直通。评审意见与裁决记录留档可溯。评审不是仪式：它是意图与实现之间的第一道人工门禁。",
     "c3.t": "晋升与产物守卫",
     "c3.tag": "gates",
-    "c3.d": "声明与产物逐条机械对账：规格 lint 预检拦截草案缺陷，晋升门禁校验状态转移合法性，交付物硬门与收工守卫核对「说过的都做到」。对账零 LLM 参与，规则是确定性的，产物不许说谎，说谎即拦下。",
+    "c3.d": "声明与产物逐条机械对账：规格 lint 预检拦截草案缺陷，晋升门禁校验状态转移合法性，交付物硬门与收工守卫核对“说过的都做到”。对账零 LLM 参与，规则是确定性的，产物不许说谎，说谎即拦下。",
     "c4.t": "实现者",
     "c4.tag": "implementer",
     "c4.d": "实现 Agent 在独立 git worktree 里按 tasks.md 逐条实现并自测，收工受交付物守卫对账，禁止越界改动。简单需求走 fast-track 单 Agent 直达；复杂变更由多 Agent 分段实现，每一段都留下可审查的提交轨迹。",
@@ -974,7 +983,7 @@ window.PROTO_I18N = {
     "c5.d": "规划器按 SPEC 生成验收场景，零 LLM 引擎逐条执行：web 用 Playwright 驱动真实浏览器、api 发真实 HTTP 请求断言、cli 校验进程输出与退出码。验证结果以计数呈现（截图中 Verify 15/15），连同耗时一并落在 SPEC 列表与详情里，机械正确性不靠模型自觉，靠断言跑出来。",
     "c6.t": "裁决器",
     "c6.tag": "adjudicator",
-    "c6.d": "验证引擎只产出数据，裁决器给出带证据的 verdict：通过、打回或升级。裁决绝不信任实现 Agent 的自我汇报，「说我做完了」不算数，断言通过才算数。缺陷带着证据进入打回修复循环，而不是消失在聊天记录里。",
+    "c6.d": "验证引擎只产出数据，裁决器给出带证据的 verdict：通过、打回或升级。裁决绝不信任实现 Agent 的自我汇报，“说我做完了”不算数，断言通过才算数。缺陷带着证据进入打回修复循环，而不是消失在聊天记录里。",
     "c7.t": "PM 引擎",
     "c7.tag": "scheduler",
     "c7.d": "PM 引擎按优先级、依赖与并发上限调度全项目 SPEC：预算闸门控制单 SPEC 成本，失败退避与自动恢复处理运行期故障。Command Center 把 12 类 Agent 的实例数、成功率与今日活动聚合为编排视图（截图），调度决策有依据，资源水位可观察。",
@@ -997,11 +1006,11 @@ window.PROTO_I18N = {
     "c13.tag": "/fenix-*",
     "c13.d": "立项、原型、评审、审批、归档、状态查询全部走 /fenix-* skill：人为代理提供标准入口，daemon 自动拾取文件变化驱动流转。人只在门禁处出手，批准推送、裁决升级、评审原型；其余时间，循环自己转。",
     "lc.eyebrow": "LIFECYCLE",
-    "lc.title": "11 态状态机，全程合法转移",
+    "lc.title": "11 态状态机，全程自动驱动转移",
     "lc.lede": "状态唯一真源是仓库里的 .fenix/STATE.md，文件锁 + 原子写；非法转移直接拒绝。",
     "lc.note": "状态全景图, 依据 fenixd 帮助文档《生命周期与状态机》绘制；唯一状态真源为 .fenix/STATE.md。",
     "arch.eyebrow": "ARCHITECTURE",
-    "arch.title": "薄内核，文件即状态",
+    "arch.title": "薄内核设计，文件即状态",
     "arch.lede": "没有数据库、没有服务集群；读一遍文件就能重建全部现场，从上次中断处继续。",
     "arch.1.t": "编排核心 · daemon 单进程",
     "arch.2.t": "状态与文件 · .fenix/",
@@ -1055,8 +1064,6 @@ window.PROTO_I18N = {
     "cap.f1c": "FIG. 1 / 跨项目总览 · SPEC 总量、任务进度与 Token",
     "cap.f2c": "FIG. 2 / 指挥中心 · Agent 实例、成功率与今日活动",
     "cap.f3c": "FIG. 3 / 知识真相源 · 验收断言与能力规则回沉",
-    "build.marker.mock": "",
-    "build.marker.note": "",
     "fig.zoom": "点击放大",
     "fig.close": "关闭 ESC",
     "cap.w1c": "SPEC 生成器 · 任务逐条带验收口径，实现进度以任务完成度量化",
@@ -1072,7 +1079,9 @@ window.PROTO_I18N = {
     "cap.c1": "项能力",
     "cap.c2": "一个受控循环",
     "cap.c3": "CAPABILITIES · 全景图",
-    "lc.cap": "FIG. 1 / 11 态状态机 · 非法转移直接拒绝"
+    "lc.cap": "FIG. 1 / 11 态状态机 · 非法转移直接拒绝",
+    "lc.k": "STATE MACHINE · 唯一真源 .fenix/STATE.md",
+    "cap.k": "CAPABILITY MAP · 四组能力 · 一个受控循环"
   },
   "en": {
     "a11y.skip": "Skip to content",
@@ -1119,13 +1128,13 @@ window.PROTO_I18N = {
     "hv.4.t": "Observability & Collaboration",
     "hero.lede": "The full journey from one natural-language requirement to production-ready software, in four groups: requirements / delivery / operations / observability. 13 capabilities.",
     "grp.1.t": "Requirements &amp; Governance",
-    "grp.1.d": "Say it clearly, guard the gates",
+    "grp.1.d": "Clarify intent, control quality",
     "grp.2.t": "Delivery &amp; Verification",
-    "grp.2.d": "Agents do the work; evidence does the acceptance",
+    "grp.2.d": "AI writes the code; 0-LLM mechanical evidence accepts it",
     "grp.3.t": "Scheduling &amp; Operations",
-    "grp.3.d": "Invisible hands, visible safety nets",
+    "grp.3.d": "Unpredictable problems, engineered fallback strategies",
     "grp.4.t": "Observability &amp; Collaboration",
-    "grp.4.d": "Everything visible, every state queryable",
+    "grp.4.d": "All visible, all queryable",
     "cap.more": "Docs ",
     "c14.t": "Knowledge Distillation · Constraints Compound",
     "c14.tag": "knowledge",
@@ -1176,11 +1185,11 @@ window.PROTO_I18N = {
     "c13.tag": "/fenix-*",
     "c13.d": "Intake, prototyping, review, approval, archiving and status all run through /fenix-* skills: humans get a standard entry point, and the daemon auto-picks up file changes to drive transitions. People act only at gates, approving pushes, adjudicating escalations, reviewing prototypes. The rest of the time, the loop runs itself.",
     "lc.eyebrow": "LIFECYCLE",
-    "lc.title": "11 states, legal transitions only",
+    "lc.title": "An 11-state machine, transitions driven automatically",
     "lc.lede": "The single source of state is .fenix/STATE.md in the repo, file-locked, atomically written; illegal transitions are rejected outright.",
     "lc.note": "State panorama, drawn from the fenixd lifecycle docs; the single source of truth is .fenix/STATE.md.",
     "arch.eyebrow": "ARCHITECTURE",
-    "arch.title": "Thin kernel, state as files",
+    "arch.title": "Thin-kernel design, files are the state",
     "arch.lede": "No database, no service cluster; reading the files once rebuilds the entire scene and resumes where it left off.",
     "arch.1.t": "Orchestration core · single-process daemon",
     "arch.2.t": "State &amp; files · .fenix/",
@@ -1234,8 +1243,6 @@ window.PROTO_I18N = {
     "cap.f1c": "FIG. 1 / OVERVIEW · SPEC VOLUME, TASK PROGRESS, TOKENS",
     "cap.f2c": "FIG. 2 / COMMAND CENTER · AGENT INSTANCES, SUCCESS RATES",
     "cap.f3c": "FIG. 3 / KNOWLEDGE · ASSERTIONS AND RULES SETTLE BACK",
-    "build.marker.mock": "",
-    "build.marker.note": "",
     "fig.zoom": "Click to enlarge",
     "fig.close": "Close ESC",
     "cap.w1c": "SPEC GENERATOR · EVERY TASK CARRIES ITS ACCEPTANCE CRITERION",
@@ -1244,29 +1251,72 @@ window.PROTO_I18N = {
     "cap.w9c": "SELF-HEALING · OPS DISPOSAL CHAIN AND ALERT LEDGER",
     "cap.w11c": "DASHBOARD · CROSS-PROJECT SPEC VOLUME, TASKS, TOKENS",
     "cap.w14c": "DISTILLATION · DOMAIN-ORGANIZED KNOWLEDGE COMPOUNDING",
-    "lc.re": "BOUNCE BACK",
-    "lc.re2": "RE-DISPATCH",
-    "lc.rh": "HUMAN RESTORE",
-    "lc.bl": "PARKED",
+    "lc.re": "bounce back",
+    "lc.re2": "re-dispatch",
+    "lc.rh": "human restore",
+    "lc.bl": "parked",
     "cap.c1": "capabilities",
     "cap.c2": "ONE CONTROLLED LOOP",
     "cap.c3": "CAPABILITIES · THE MAP",
-    "lc.cap": "FIG. 1 / THE 11-STATE MACHINE · ILLEGAL TRANSITIONS REJECTED"
+    "lc.cap": "FIG. 1 / THE 11-STATE MACHINE · ILLEGAL TRANSITIONS REJECTED",
+    "lc.k": "STATE MACHINE · single source of truth .fenix/STATE.md",
+    "cap.k": "CAPABILITY MAP · FOUR GROUPS · ONE LOOP"
   }
 };
 (function(){
   var KEY='fenixd-proto-lang';
+    // 字典值内的 HTML 实体（&amp; 等）按文本解码：原站字典沿用 innerHTML 语义，
+    // 本原型以 textContent 写入，需显式解码避免字面量泄漏到界面。
+    var decodeEntities=(function(){var t=document.createElement('textarea');return function(s){t.innerHTML=s;return t.value}})();
+    function pickText(lang,k){
+      var dict=window.PROTO_I18N||{};
+      var src=(dict[lang]&&k in dict[lang])?dict[lang]:((dict[lang==='en'?'zh':'en']||{})&&k in (dict[lang==='en'?'zh':'en']||{})?dict[lang==='en'?'zh':'en']:null);
+      return src?decodeEntities(String(src[k])):null;
+    }
+  var wrapCanvas=null;
   function apply(lang){
     var d=(window.PROTO_I18N||{})[lang]||{};
     document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var k=el.getAttribute('data-i18n');
-      if(k in d) el.textContent=d[k];
-      else if((window.PROTO_I18N||{})[lang==='en'?'zh':'en'] && k in window.PROTO_I18N[lang==='en'?'zh':'en']) el.textContent=window.PROTO_I18N[lang==='en'?'zh':'en'][k];
+      var v=pickText(lang,el.getAttribute('data-i18n'));
+      if(v===null) return;
+      var wrap=el.getAttribute('data-i18n-wrap');
+      if(wrap && el.namespaceURI==='http://www.w3.org/2000/svg'){
+        // SVG 文本按像素宽度折行（字体度量用 canvas 实测），保持字号不变
+        var p=wrap.split('|'),x=+p[0],y=+p[1],maxW=+p[2],lh=+p[3];
+        var cs=getComputedStyle(el);
+        var cv=wrapCanvas||(wrapCanvas=document.createElement('canvas').getContext('2d'));
+        cv.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+        var lines=[],cur='';
+        // 逐字符折行：兼容中英文混排（英文按词优先断开）
+        // 统一逐字符折行（中文无空格；英文遇空格优先断词）：
+        // 先按字符累积，断点优先落在最近的空白处
+        for(var k=0;k<v.length;k++){
+          var ch=v[k];
+          if(cv.measureText(cur+ch).width<=maxW||!cur){cur+=ch;continue;}
+          // 当前行满：尝试在行内最后一个空白处断开，英文词不被切开
+          var cut=-1;
+          if(/[A-Za-z0-9]/.test(ch)){cut=cur.lastIndexOf(' ');}
+          if(cut>0){lines.push(cur.slice(0,cut));cur=cur.slice(cut+1)+ch;}
+          else{lines.push(cur.replace(/\s+$/,''));cur=ch.replace(/^\s+/,'');}
+        }
+        if(cur.trim())lines.push(cur);
+        el.textContent='';
+        lines.slice(0,2).forEach(function(ln,li){
+          var ts=document.createElementNS('http://www.w3.org/2000/svg','tspan');
+          ts.setAttribute('x',x);ts.setAttribute('y',y+li*lh);ts.textContent=ln;
+          el.appendChild(ts);
+        });
+        return;
+      }
+      el.textContent=v;
     });
     document.querySelectorAll('[data-i18n-html]').forEach(function(el){
       var k=el.getAttribute('data-i18n-html');
       if(k in d) el.innerHTML=d[k];
     });
+    var titleKey=document.documentElement.getAttribute('data-title-key')||'title';
+    var tv=pickText(lang,titleKey);
+    if(tv!==null) document.title=tv;
     window.__lang=lang;document.documentElement.lang = lang==='en'?'en':'zh-CN';
     document.getElementById('lang-zh').classList.toggle('on',lang==='zh');
     document.getElementById('lang-en').classList.toggle('on',lang==='en');

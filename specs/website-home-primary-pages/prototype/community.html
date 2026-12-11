@@ -38,7 +38,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font-sans);font-size:1rem;line-height:1.5;color:var(--color-ink);background:var(--color-ink);font-kerning:normal}
+body{font-family:var(--font-sans);font-size:1rem;line-height:1.5;color:var(--color-ink);background:#ddd;font-kerning:normal}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
@@ -272,7 +272,7 @@ html:not(.i18n-pending) body{visibility:visible}
 
 /* ============ CJK typography (aligned with deepseek.com/harness) ============ */
 /* Windows 优先的中文系统字体栈：拉丁字形仍由 Archivo / IBM Plex Mono / Instrument Serif 承担，
-   中文字形按「微软雅黑 → 苹方 → 思源黑体」顺序回落（DeepSeek --ds-font-body 同序思路，
+   中文字形按 微软雅黑 → 苹方 → 思源黑体 顺序回落（DeepSeek --ds-font-body 同序思路，
    按用户 Windows 环境把雅黑提到最前，避免 -apple-system/Helvetica 在中文上抢回落）。 */
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 body,input,button,textarea,select{font-family:var(--font-sans)}
@@ -474,6 +474,12 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
 .gh-stats .k{font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:0;text-transform:uppercase;color:var(--color-muted-ink-2);margin-top:.3rem}
 @media (max-width:1080px){.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.doc-grid{grid-template-columns:1fr}.gh-stats{grid-template-columns:1fr}}
+/* header: glassmorphism per fenixd dashboard title bar (rgba(249,250,251,.4) + blur 8px) */
+header.site{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--color-line)}
+.shead{gap:0}
+.shead .lbl{margin-right:clamp(0rem,1vw,.6rem)}
+.capdiag svg text[data-i18n^="grp."]{font-size:13px}
+.capdiag svg text[data-i18n$=".d"]{font-size:8.2px}
 </style>
 
 <a class="skip" href="#main" data-i18n="a11y.skip">跳到主内容</a>
@@ -481,7 +487,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
   <span class="pal-cap">配色</span>
   <button type="button" class="pal-dot p-orchid-aurora on" data-pal="orchid-aurora" aria-label="品红极光"></button>
 </div>
-<div class="proto-banner" data-proto-id="proto-banner"><b data-i18n="build.marker.mock">仿样原型 · 视觉参照、无约束力</b><span data-i18n="build.marker.note"> · BMAD 风格重绘提案 · 未批准前不构成 UI 真相源</span></div>
+<div class="proto-banner" data-proto-id="proto-banner"><b data-i18n="banner.mock">仿样原型 · 视觉参照、无约束力</b><span data-i18n="banner.note"> · BMAD 风格重绘提案 · 未批准前不构成 UI 真相源</span></div>
 
 <header class="site" data-proto-id="community-header">
   <div class="wrap bar">
@@ -535,9 +541,9 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
         <div class="reponame" data-i18n="gh.repo">Fenixd</div>
         <p class="repodesc" data-i18n="gh.desc">Fenix Loop Engineering Framework，Harness 中立的自动化软件开发循环框架（支持 Claude Code、DSH 等）。本仓库由 Fenixd 自身驱动演进。</p>
         <div class="gh-stats" data-proto-id="comm-gh-stats">
-          <div class="s"><div class="v num">--</div><div class="k" data-i18n="gh.s1">GitHub stars</div></div>
-          <div class="s"><div class="v num">--</div><div class="k" data-i18n="gh.s2">forks</div></div>
-          <div class="s"><div class="v num">--</div><div class="k" data-i18n="gh.s3">open issues</div></div>
+          <div class="s"><div class="v num">1</div><div class="k" data-i18n="gh.s1">GitHub stars</div></div>
+          <div class="s"><div class="v num">1</div><div class="k" data-i18n="gh.s2">forks</div></div>
+          <div class="s"><div class="v num">0</div><div class="k" data-i18n="gh.s3">open issues</div></div>
           <div class="s"><div class="v num">Python</div><div class="k" data-i18n="gh.s4">主要语言</div></div>
         </div>
         <div class="repacts">
@@ -729,7 +735,7 @@ window.PROTO_I18N = {
     "nav.docs": "文档",
     "nav.community": "社区",
     "nav.cta": "快速开始",
-    "footer.brand": "Fenix Loop Engineering Framework，把「写软件」编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
+    "footer.brand": "Fenix Loop Engineering Framework，把“写软件”编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
     "footer.product": "产品",
     "footer.p1": "为什么是 Fenixd",
     "footer.p2": "能力全景",
@@ -762,8 +768,8 @@ window.PROTO_I18N = {
     "hero.lede": "Fenixd 在公开仓库中演化：每个 SPEC 都是一次公开的实验，每条状态转移都有据可查。来看看它，或者参与它。",
     "gh.repo": "Fenixd",
     "gh.desc": "Fenix Loop Engineering Framework，Harness 中立的自动化软件开发循环框架（支持 Claude Code、DSH 等）。本仓库由 Fenixd 自身驱动演进。",
-    "gh.s1": "stars（示例）",
-    "gh.s2": "forks（示例）",
+    "gh.s1": "stars",
+    "gh.s2": "forks",
     "gh.s3": "issues",
     "gh.s4": "语言",
     "gh.clone": "git clone",
@@ -776,18 +782,18 @@ window.PROTO_I18N = {
     "side.3.t": "发布订阅",
     "side.3.d": "Release 与更新日志通知",
     "side.4.t": "微信交流群",
-    "side.4.d": "中文用户群，入口见 README（示例）",
+    "side.4.d": "中文用户群，入口见 README",
     "road.eyebrow": "RELEASE NOTES",
     "road.title": "近期动态",
     "road.1.v": "v0.9.x",
     "road.1.t": "打回修复循环收敛率提升",
-    "road.1.d": "预算熔断阈值分级细化，回归率显著下降（示例数据）",
+    "road.1.d": "预算熔断阈值分级细化，回归率显著下降",
     "road.2.v": "v0.8.x",
     "road.2.t": "验证引擎多形态扩展",
-    "road.2.d": "web / api / cli 三形态场景 runner，Playwright 截图对比入列（示例数据）",
+    "road.2.d": "web / api / cli 三形态场景 runner，Playwright 截图对比入列",
     "road.3.v": "v0.7.x",
     "road.3.t": "知识真相源上线",
-    "road.3.d": "spec/knowledge/ 能力域目录 + 回填体检车道（示例数据）",
+    "road.3.d": "spec/knowledge/ 能力域目录 + 回填体检车道",
     "road.link": "查看完整更新日志",
     "ct.eyebrow": "CONTRIBUTE",
     "ct.title": "参与贡献",
@@ -809,8 +815,6 @@ window.PROTO_I18N = {
     "comm.rv3": "47",
     "comm.rv4": "Python",
     "comm.repo.url": "https://github.com/fenixsoft/fenixd",
-    "build.marker.mock": "",
-    "build.marker.note": "",
     "fig.close": "关闭 ESC",
     "hero.copy": "Copy"
   },
@@ -856,8 +860,8 @@ window.PROTO_I18N = {
     "hero.lede": "Fenixd evolves in the open: every SPEC is a public experiment, every state transition is on the record. Come look, or take part.",
     "gh.repo": "Fenixd",
     "gh.desc": "Fenix Loop Engineering Framework, a harness-neutral automated software development loop framework (Claude Code, DSH and more). This repo is driven by Fenixd itself.",
-    "gh.s1": "stars (sample)",
-    "gh.s2": "forks (sample)",
+    "gh.s1": "stars",
+    "gh.s2": "forks",
     "gh.s3": "issues",
     "gh.s4": "language",
     "gh.clone": "git clone",
@@ -870,19 +874,19 @@ window.PROTO_I18N = {
     "side.3.t": "Release feed",
     "side.3.d": "Release &amp; changelog notifications",
     "side.4.t": "WeChat group",
-    "side.4.d": "Chinese user group; entry in README (sample)",
+    "side.4.d": "Chinese user group; entry in README",
     "road.eyebrow": "RELEASE NOTES",
     "road.title": "Recent updates",
     "road.1.v": "v0.9.x",
     "road.1.t": "Bounce-back loop converges better",
-    "road.1.d": "Tiered budget-breaker thresholds; regression rate down sharply (sample data)",
+    "road.1.d": "Tiered budget-breaker thresholds; regression rate down sharply",
     "road.2.v": "v0.8.x",
     "road.2.t": "Verification engine multi-modal",
-    "road.2.d": "web / api / cli scenario runners; Playwright screenshot diffing (sample data)",
+    "road.2.d": "web / api / cli scenario runners; Playwright screenshot diffing",
     "road.3.v": "v0.7.x",
     "road.3.t": "Knowledge atlas lands",
-    "road.3.d": "spec/knowledge/ domain index + backfill lanes (sample data)",
-    "road.link": "Full changelog (sample)",
+    "road.3.d": "spec/knowledge/ domain index + backfill lanes",
+    "road.link": "Full changelog",
     "ct.eyebrow": "CONTRIBUTE",
     "ct.title": "Get involved",
     "ct.lede": "From a one-line issue to a core-module PR, every level of participation is welcome, after all, turning one sentence into a full delivery is what this project does best.",
@@ -903,25 +907,33 @@ window.PROTO_I18N = {
     "comm.rv3": "47",
     "comm.rv4": "Python",
     "comm.repo.url": "https://github.com/fenixsoft/fenixd",
-    "build.marker.mock": "",
-    "build.marker.note": "",
     "fig.close": "Close ESC",
     "hero.copy": "Copy"
   }
 };
 (function(){
   var KEY='fenixd-proto-lang';
+    // 字典值内的 HTML 实体（&amp; 等）按文本解码：原站字典沿用 innerHTML 语义，
+    // 本原型以 textContent 写入，需显式解码避免字面量泄漏到界面。
+    var decodeEntities=(function(){var t=document.createElement('textarea');return function(s){t.innerHTML=s;return t.value}})();
+    function pickText(lang,k){
+      var dict=window.PROTO_I18N||{};
+      var src=(dict[lang]&&k in dict[lang])?dict[lang]:((dict[lang==='en'?'zh':'en']||{})&&k in (dict[lang==='en'?'zh':'en']||{})?dict[lang==='en'?'zh':'en']:null);
+      return src?decodeEntities(String(src[k])):null;
+    }
   function apply(lang){
     var d=(window.PROTO_I18N||{})[lang]||{};
     document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var k=el.getAttribute('data-i18n');
-      if(k in d) el.textContent=d[k];
-      else if((window.PROTO_I18N||{})[lang==='en'?'zh':'en'] && k in window.PROTO_I18N[lang==='en'?'zh':'en']) el.textContent=window.PROTO_I18N[lang==='en'?'zh':'en'][k];
+      var v=pickText(lang,el.getAttribute('data-i18n'));
+      if(v!==null) el.textContent=v;
     });
     document.querySelectorAll('[data-i18n-html]').forEach(function(el){
       var k=el.getAttribute('data-i18n-html');
       if(k in d) el.innerHTML=d[k];
     });
+    var titleKey=document.documentElement.getAttribute('data-title-key')||'title';
+    var tv=pickText(lang,titleKey);
+    if(tv!==null) document.title=tv;
     window.__lang=lang;document.documentElement.lang = lang==='en'?'en':'zh-CN';
     document.getElementById('lang-zh').classList.toggle('on',lang==='zh');
     document.getElementById('lang-en').classList.toggle('on',lang==='en');

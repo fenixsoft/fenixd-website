@@ -38,7 +38,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font-sans);font-size:1rem;line-height:1.5;color:var(--color-ink);background:var(--color-ink);font-kerning:normal}
+body{font-family:var(--font-sans);font-size:1rem;line-height:1.5;color:var(--color-ink);background:#ddd;font-kerning:normal}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
@@ -272,7 +272,7 @@ html:not(.i18n-pending) body{visibility:visible}
 
 /* ============ CJK typography (aligned with deepseek.com/harness) ============ */
 /* Windows 优先的中文系统字体栈：拉丁字形仍由 Archivo / IBM Plex Mono / Instrument Serif 承担，
-   中文字形按「微软雅黑 → 苹方 → 思源黑体」顺序回落（DeepSeek --ds-font-body 同序思路，
+   中文字形按 微软雅黑 → 苹方 → 思源黑体 顺序回落（DeepSeek --ds-font-body 同序思路，
    按用户 Windows 环境把雅黑提到最前，避免 -apple-system/Helvetica 在中文上抢回落）。 */
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 body,input,button,textarea,select{font-family:var(--font-sans)}
@@ -474,6 +474,14 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
 .gh-stats .k{font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:0;text-transform:uppercase;color:var(--color-muted-ink-2);margin-top:.3rem}
 @media (max-width:1080px){.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.doc-grid{grid-template-columns:1fr}.gh-stats{grid-template-columns:1fr}}
+/* header: glassmorphism per fenixd dashboard title bar (rgba(249,250,251,.4) + blur 8px) */
+header.site{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--color-line)}
+.shead{gap:0}
+.shead .lbl{margin-right:clamp(0rem,1vw,.6rem)}
+.capdiag svg text[data-i18n^="grp."]{font-size:13px}
+.capdiag svg text[data-i18n$=".d"]{font-size:8.2px}
+.why-art svg{width:100%;height:auto;display:block}
+.cell .chips{display:flex;flex-wrap:wrap;row-gap:8px}
 </style>
 
 <a class="skip" href="#main" data-i18n="a11y.skip">跳到主内容</a>
@@ -481,7 +489,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
   <span class="pal-cap">配色</span>
   <button type="button" class="pal-dot p-orchid-aurora on" data-pal="orchid-aurora" aria-label="品红极光"></button>
 </div>
-<div class="proto-banner" data-proto-id="proto-banner"><b data-i18n="build.marker.mock">仿样原型 · 视觉参照、无约束力</b><span data-i18n="build.marker.note"> · BMAD 风格重绘提案 · 未批准前不构成 UI 真相源</span></div>
+<div class="proto-banner" data-proto-id="proto-banner"><b data-i18n="banner.mock">仿样原型 · 视觉参照、无约束力</b><span data-i18n="banner.note"> · BMAD 风格重绘提案 · 未批准前不构成 UI 真相源</span></div>
 
 <header class="site" data-proto-id="why-header">
   <div class="wrap bar">
@@ -517,13 +525,69 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
   <!-- ================= HERO ================= -->
   <section class="hero" data-proto-id="why-hero">
     <canvas class="mesh" id="mesh" aria-hidden="true"></canvas>
-    <div class="wrap-n">
-      <p class="eyebrow" data-i18n="hero.eyebrow">WHY FENIXD</p>
-      <h1 class="t-hero" data-proto-id="why-hero-title" data-i18n="hero.h1">为什么是 Fenixd</h1>
-      <p class="lead" data-i18n="hero.lede">AI 把写代码变快了十倍，也让软件的混乱积累快了十倍。</p>
-      <div class="acts">
-        <a class="btn big" href="index.html#quickstart" data-i18n="cta.b1">快速开始</a>
-        <a class="btn big ghost" href="docs.html" data-i18n="cta.b2">先读文档</a>
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow" data-i18n="hero.eyebrow">WHY FENIXD</p>
+        <h1 class="t-hero" data-proto-id="why-hero-title" data-i18n="hero.h1">为什么是 Fenixd</h1>
+        <p class="lead" data-i18n="hero.lede">AI 把写代码变快了十倍，也让软件的混乱积累快了十倍。</p>
+        <div class="acts">
+          <a class="btn big" href="index.html#quickstart" data-i18n="cta.b1">快速开始</a>
+          <a class="btn big ghost" href="docs.html" data-i18n="cta.b2">先读文档</a>
+        </div>
+      </div>
+      <div class="why-art rv" data-proto-id="why-hero-art">
+        <svg viewBox="0 0 560 420" role="img" aria-label="未写下来的约束：系统平面中有一条被遗漏的约束">
+          <g font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1" fill="#5F6B7C">
+            <text x="0" y="14" data-i18n="why.fig.k">THE UNSTATED CONSTRAINT · 没写下来的约束</text>
+          </g>
+          <g fill="#FFFFFF" stroke="#B6BDC7" stroke-width="1">
+            <path d="M60 150 L230 96 L400 150 L230 204 Z" opacity=".9"></path>
+            <path d="M96 226 L266 172 L436 226 L266 280 Z" opacity=".65"></path>
+            <path d="M60 306 L230 252 L400 306 L230 360 Z" opacity=".4"></path>
+          </g>
+          <g stroke="#1C2127" stroke-width="1.25" fill="none">
+            <path d="M60 150 L230 96 L400 150"></path>
+            <path d="M230 96 L230 204 L60 150"></path>
+          </g>
+          <g stroke="#1C2127" stroke-width="1.25" fill="none" stroke-dasharray="3 4">
+            <path d="M96 226 L266 172 L436 226"></path>
+            <path d="M266 172 L266 280 L96 226"></path>
+          </g>
+          <g stroke="#0F35E0" stroke-width="1.5" fill="none">
+            <path d="M60 306 L230 252 L400 306"></path>
+            <path d="M230 252 L230 360 L60 306 L400 306"></path>
+          </g>
+          <g fill="#0F35E0">
+            <circle cx="230" cy="252" r="4.5"></circle>
+            <circle cx="230" cy="360" r="4.5"></circle>
+            <circle cx="60" cy="306" r="4.5"></circle>
+            <circle cx="400" cy="306" r="4.5"></circle>
+          </g>
+          <g fill="#1C2127">
+            <circle cx="230" cy="96" r="3.5"></circle><circle cx="400" cy="150" r="3.5"></circle>
+            <circle cx="60" cy="150" r="3.5"></circle><circle cx="230" cy="204" r="3.5"></circle>
+          </g>
+          <g stroke="#0F35E0" stroke-width="1" fill="none">
+            <path d="M266 316 L318 352 L360 352"></path>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".8" fill="#0F35E0">
+            <text x="366" y="355" data-i18n="why.fig.c1">the constraint nobody wrote down</text>
+          </g>
+          <g stroke="#1C2127" stroke-width="1" fill="none">
+            <path d="M290 196 L318 168 L360 168"></path>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".8" fill="#7C8797">
+            <text x="366" y="171" data-i18n="why.fig.c2">what the AI shipped</text>
+          </g>
+          <g stroke="#D3D8DE"><path d="M0 396 H560"></path></g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".8" fill="#7C8797">
+            <text x="0" y="412" data-i18n="why.fig.cap">FIG. 1 / 局部正确，整体漂移</text>
+            <text x="560" y="412" text-anchor="end">DEV.ICYFENIX.CN</text>
+          </g>
+          <circle r="3" fill="#0F35E0" opacity=".85">
+            <animateMotion dur="8s" repeatCount="indefinite" path="M230,252 L230,360 L60,306 L400,306 L230,252"></animateMotion>
+          </circle>
+        </svg>
       </div>
     </div>
   </section>
@@ -543,6 +607,8 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
           <p data-i18n="story.p1">p1</p>
           <p data-i18n="story.p2">p2</p>
           <p data-i18n="story.p3">p3</p>
+
+          <a class="more" href="https://dev.to/luistak/the-software-entropy-in-the-ai-era-1ok7" target="_blank" rel="noopener" style="margin-top:1.1rem"><span data-i18n="story.link">阅读完整复盘</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         </div>
         <figure class="fig rv" data-proto-id="why-story-fig">
           <div class="imgwrap"><img src="assets/dash-overview.png" alt="跨项目总览" loading="lazy" data-lb="story.f1c"></div>
@@ -628,28 +694,28 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
           <div class="k"><span class="kn">01</span></div>
           <h3 data-i18n="pillar.1.t">机制</h3>
           <p data-i18n="pillar.1.d"></p>
-          <div class="chips"><span class="chip hot">提案</span><span class="chip">设计</span><span class="chip">需求规格</span><span class="chip">任务清单</span></div>
+          <div class="chips"><span class="chip hot" data-i18n="pillar.1.b0">提案</span><span class="chip" data-i18n="pillar.1.b1">设计</span><span class="chip" data-i18n="pillar.1.b2">需求规格</span><span class="chip" data-i18n="pillar.1.b3">任务清单</span></div>
         </div>
         <div class="cell">
           <span class="deco" data-deco="dots"></span>
           <div class="k"><span class="kn">02</span></div>
           <h3 data-i18n="pillar.2.t">机制</h3>
           <p data-i18n="pillar.2.d"></p>
-          <div class="chips"><span class="chip ok">受控闭环</span><span class="chip">预算熔断</span><span class="chip">真实测试</span></div>
+          <div class="chips"><span class="chip ok" data-i18n="pillar.2.b0">受控闭环</span><span class="chip" data-i18n="pillar.2.b1">预算熔断</span><span class="chip" data-i18n="pillar.2.b2">真实测试</span></div>
         </div>
         <div class="cell">
           <span class="deco" data-deco="circuit"></span>
           <div class="k"><span class="kn">03</span></div>
           <h3 data-i18n="pillar.3.t">机制</h3>
           <p data-i18n="pillar.3.d"></p>
-          <div class="chips"><span class="chip hot">零 LLM</span><span class="chip">web · api · cli</span><span class="chip">二元裁决</span></div>
+          <div class="chips"><span class="chip hot" data-i18n="pillar.3.b0">零 LLM</span><span class="chip" data-i18n="pillar.3.b1">web · api · cli</span><span class="chip" data-i18n="pillar.3.b2">二元裁决</span></div>
         </div>
         <div class="cell">
           <span class="deco drift" data-deco="rings"></span>
           <div class="k"><span class="kn">04</span></div>
           <h3 data-i18n="pillar.4.t">机制</h3>
           <p data-i18n="pillar.4.d"></p>
-          <div class="chips"><span class="chip hot">断言入库</span><span class="chip">规则增强</span><span class="chip">专家在环</span></div>
+          <div class="chips"><span class="chip hot" data-i18n="pillar.4.b0">断言入库</span><span class="chip" data-i18n="pillar.4.b1">规则增强</span><span class="chip" data-i18n="pillar.4.b2">专家在环</span></div>
         </div>
       </div>
     </div>
@@ -834,7 +900,7 @@ window.PROTO_I18N = {
     "nav.docs": "文档",
     "nav.community": "社区",
     "nav.cta": "快速开始",
-    "footer.brand": "Fenix Loop Engineering Framework，把「写软件」编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
+    "footer.brand": "Fenix Loop Engineering Framework，把“写软件”编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
     "footer.product": "产品",
     "footer.p1": "为什么是 Fenixd",
     "footer.p2": "能力全景",
@@ -892,22 +958,22 @@ window.PROTO_I18N = {
     "pain.lede": "快只是开始。当生成速度超过理解与验证的速度，失控会沿着这六条路径蔓延。<br>速度幻觉 · 代理债务 · 漂移不可见 · 验证缺位 · 知识流失 · 反馈迟滞<br><strong>Fenixd 的回答：</strong>对抗熵增靠机制，不靠自觉。SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越强。",
     "pain.1.t": "速度幻觉，先快后崩",
     "pain.1.d": "前两周势如破竹，随后每个新功能平均破坏三个旧功能，速度断崖式下跌。熵增不是缺陷，而是成长中系统的必然属性，AI 只是把时间尺度压缩了十倍。",
-    "pain.2.t": "瓶颈从「写」转移到「懂」",
-    "pain.2.d": "代码产出快了十倍，人的理解速度没有变。代码库很快变成谁也不敢乱动的黑盒，「写它的是 AI，能解释它的也只有 AI」。",
+    "pain.2.t": "瓶颈从“写”转移到“懂”",
+    "pain.2.d": "代码产出快了十倍，人的理解速度没有变。代码库很快变成谁也不敢乱动的黑盒，“写它的是 AI，能解释它的也只有 AI”。",
     "pain.3.t": "审查瓶颈，人工失守",
     "pain.3.d": "PR 体积膨胀 154%、审查耗时上涨 91%，人工逐行审查在规模化生成面前彻底失效，资深工程师被 PR 淹没，把关形同虚设。",
     "pain.4.t": "修一个，带三个",
-    "pain.4.d": "出 Bug 只能继续让 AI 修，修一个带出新的。有客服 Agent 系统上线后结构混乱到连开发自己都解释不清内部逻辑，陷入「AI 修 AI」的循环。",
+    "pain.4.d": "出 Bug 只能继续让 AI 修，修一个带出新的。有客服 Agent 系统上线后结构混乱到连开发自己都解释不清内部逻辑，陷入“AI 修 AI”的循环。",
     "pain.5.t": "代理熵，漂移不可见",
-    "pain.5.d": "模型持续生成「局部正确」的代码，架构意图却在跨提交漂移。diff 式审查只看局部变更，功能测试通过反而掩盖系统性退化。",
+    "pain.5.d": "模型持续生成“局部正确”的代码，架构意图却在跨提交漂移。diff 式审查只看局部变更，功能测试通过反而掩盖系统性退化。",
     "pain.6.t": "只写代码，重写胜过修复",
-    "pain.6.d": "AI 代码过于密集难以阅读，沦为「只写（write-only）」，连作者也无法完全理解；调试不如丢弃重写，意图与实现彻底脱钩。",
+    "pain.6.d": "AI 代码过于密集难以阅读，沦为“只写（write-only）”，连作者也无法完全理解；调试不如丢弃重写，意图与实现彻底脱钩。",
     "answer.strip": "<strong>Fenixd 的回答：</strong>对抗熵增靠机制，不靠自觉，SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越强。",
     "pillar.eyebrow": "FOUR MECHANISMS",
     "pillar.title": "对抗熵增的四类机制",
     "pillar.lede": "熵增的修复没有单点方案，Fenixd 把四层手段工程化为四个相互咬合的机制。",
     "map.eyebrow": "THE ANSWER MAP",
-    "map.title": "逐一化解失控点",
+    "map.title": "管理住每一个项目失控点",
     "map.lede": "每一个失控点都对应 Fenixd 的一项机制，不是提示词技巧，而是机器执行的工程约束。",
     "map.h1": "失控点",
     "map.h2": "Fenixd 的对策",
@@ -916,7 +982,7 @@ window.PROTO_I18N = {
     "map.2.p": "瓶颈从写转移到懂",
     "map.2.d": "<strong>知识蒸馏留档</strong>，架构决策、接口契约、验收场景全部入库可检索：人读 SPEC，不必逐行读代码。",
     "map.3.p": "审查瓶颈，人工失守",
-    "map.3.d": "<strong>零 LLM 验证引擎</strong>，机械正确性交给确定性断言（web/api/cli），人只审意图与最终批准：把关从「逐行读」变为「审契约」。",
+    "map.3.d": "<strong>零 LLM 验证引擎</strong>，机械正确性交给确定性断言（web/api/cli），人只审意图与最终批准：把关从“逐行读”变为“审契约”。",
     "map.4.p": "修一个，带三个",
     "map.4.d": "<strong>循环验证全量回归</strong>，每次修改跑全量验收断言，改坏即打回，永不进主干。",
     "map.5.p": "代理熵，漂移不可见",
@@ -930,23 +996,23 @@ window.PROTO_I18N = {
     "pillar.1.b2": "需求规格",
     "pillar.1.b3": "任务清单",
     "pillar.2.t": "循环验证 · 拉回漂移",
-    "pillar.2.d": "「实现 → 独立验证 → 打回修复」的受控闭环：真实浏览器级测试代替主观自评，预算与熔断约束轮次。偏差在环内被拉回，而非跨提交累积成代理熵。",
+    "pillar.2.d": "“实现 → 独立验证 → 打回修复”的受控闭环：真实浏览器级测试代替主观自评，预算与熔断约束轮次。偏差在环内被拉回，而非跨提交累积成代理熵。",
     "pillar.2.b0": "受控闭环",
     "pillar.2.b1": "预算熔断",
     "pillar.2.b2": "真实测试",
     "pillar.3.t": "质量门禁 · 确定性闸门",
-    "pillar.3.d": "零 LLM 验证引擎逐断言执行 web / api / cli 断言，二元裁决「通过 / 不通过」。在概率性的模型约束之上再叠一层确定性硬闸门，架构违规不靠「提醒」，靠「拦截」。",
+    "pillar.3.d": "零 LLM 验证引擎逐断言执行 web / api / cli 断言，二元裁决“通过 / 不通过”。在概率性的模型约束之上再叠一层确定性硬闸门，架构违规不靠“提醒”，靠“拦截”。",
     "pillar.3.b0": "零 LLM",
     "pillar.3.b1": "web · api · cli",
     "pillar.3.b2": "二元裁决",
     "pillar.4.t": "知识蒸馏 · 约束增强",
-    "pillar.4.d": "每个 SPEC 的验收断言与架构决策回沉为仓库知识与规则库，约束随每个迭代增强；专家从「全程盯梢」转向「构建约束」，经验蒸馏为机器可执行的资产。",
+    "pillar.4.d": "每个 SPEC 的验收断言与架构决策回沉为仓库知识与规则库，约束随每个迭代增强；专家从“全程盯梢”转向“构建约束”，经验蒸馏为机器可执行的资产。",
     "pillar.4.b0": "断言入库",
     "pillar.4.b1": "规则增强",
     "pillar.4.b2": "专家在环",
     "loop.eyebrow": "THE LOOP",
-    "loop.title": "一个 SPEC 的受控一生",
-    "loop.lede": "每一次转移都必须符合状态机的合法转移表，「不顺利」被建模为正常路径。漂移不会累积，因为每一圈都会把它拉回来。",
+    "loop.title": "SPEC 的受控生命周期",
+    "loop.lede": "每一次转移都必须符合状态机的合法转移表，“不顺利”被建模为正常路径。漂移不会累积，因为每一圈都会把它拉回来。",
     "loop.n1.t": "需求",
     "loop.n1.d": "/fenix-new",
     "loop.n2.t": "SPEC",
@@ -963,7 +1029,7 @@ window.PROTO_I18N = {
     "loop.n7.d": "human gate",
     "loop.back": "验证不过 → 打回修复（预算与熔断约束循环次数）",
     "cmp.eyebrow": "COMPARISON",
-    "cmp.title": "与「人工 Prompt 流」的差别",
+    "cmp.title": "与“人工 Prompt 开发工作流”的差别",
     "cmp.lede": "同样的模型，不同的工作组织方式，交付质量天差地别。",
     "cmp.h1": "维度",
     "cmp.h2": "人工 Prompt 流",
@@ -984,7 +1050,7 @@ window.PROTO_I18N = {
     "cmp.r5.a": "经验留在人脑与聊天记录",
     "cmp.r5.b": "断言与决策每次迭代蒸馏进仓库",
     "ev.eyebrow": "EVIDENCE",
-    "ev.title": "最直接的验证：它开发它自己",
+    "ev.title": "最直接的验证：RSI 自进化的开发框架，使用 Fenixd 持续改进 Fenixd",
     "ev.lede": "Fenixd 自身的演进完全由 Fenixd 驱动，本仓库 500+ 个 SPEC 全自动推进，包括功能开发、缺陷修复与文档演进。",
     "ev.1.v": "500+",
     "ev.1.k": "SPEC 全自动推进",
@@ -995,7 +1061,7 @@ window.PROTO_I18N = {
     "ev.4.v": "24/7",
     "ev.4.k": "daemon 常驻调度",
     "ev.note": "（数字为原型示例数据）",
-    "cta.t": "把你的下一次「口述需求」交给循环",
+    "cta.t": "把你的下一个需求或设计意图交给循环",
     "cta.d": "五分钟装好 daemon，第一句话就是你的第一个 SPEC。",
     "cta.b1": "快速开始",
     "cta.b2": "先读文档",
@@ -1004,8 +1070,11 @@ window.PROTO_I18N = {
     "story.f1c": "FIG. 1 / 跨项目实时总览 · 500+ SPEC 全自动推进",
     "fig.zoom": "点击放大",
     "fig.close": "关闭 ESC",
-    "build.marker.mock": "",
-    "build.marker.note": ""
+    "why.fig.k": "THE UNSTATED CONSTRAINT · 没写下来的约束",
+    "why.fig.c1": "没人写下来的那条约束",
+    "why.fig.c2": "AI 实际交付的",
+    "why.fig.cap": "FIG. 1 / 局部正确，整体漂移",
+    "story.link": "阅读完整复盘：The Software Entropy in the AI Era"
   },
   "en": {
     "a11y.skip": "Skip to content",
@@ -1089,7 +1158,7 @@ window.PROTO_I18N = {
     "pillar.title": "Four mechanisms against entropy",
     "pillar.lede": "There is no single-point fix for entropy, Fenixd engineers four layers into four interlocking mechanisms.",
     "map.eyebrow": "THE ANSWER MAP",
-    "map.title": "Resolving failure modes one by one",
+    "map.title": "Keep every project failure mode under control",
     "map.lede": "Every failure path maps to a Fenixd mechanism, not prompt tricks, but machine-enforced engineering constraints.",
     "map.h1": "Failure path",
     "map.h2": "Fenixd's answer",
@@ -1127,7 +1196,7 @@ window.PROTO_I18N = {
     "pillar.4.b1": "Rules compound",
     "pillar.4.b2": "Experts in loop",
     "loop.eyebrow": "THE LOOP",
-    "loop.title": "The controlled life of a SPEC",
+    "loop.title": "The controlled lifecycle of a SPEC",
     "loop.lede": "Every transition must be legal in the state machine, \"going wrong\" is a modeled normal path. Drift never accumulates, because every lap pulls it back.",
     "loop.n1.t": "Requirement",
     "loop.n1.d": "/fenix-new",
@@ -1145,7 +1214,7 @@ window.PROTO_I18N = {
     "loop.n7.d": "human gate",
     "loop.back": "verification fails → bounce back &amp; fix (budgets bound the iterations)",
     "cmp.eyebrow": "COMPARISON",
-    "cmp.title": "Versus the manual prompt flow",
+    "cmp.title": "Versus a manual prompt-driven workflow",
     "cmp.lede": "Same models, different organization of work, radically different delivery quality.",
     "cmp.h1": "Dimension",
     "cmp.h2": "Manual prompting",
@@ -1166,7 +1235,7 @@ window.PROTO_I18N = {
     "cmp.r5.a": "Lives in brains and chat logs",
     "cmp.r5.b": "Assertions and decisions distilled into the repo every iteration",
     "ev.eyebrow": "EVIDENCE",
-    "ev.title": "The most direct validation: it develops itself",
+    "ev.title": "The most direct proof: an RSI self-improving framework, Fenixd improving Fenixd",
     "ev.lede": "Fenixd's own evolution is driven entirely by Fenixd, 500+ SPECs pushed fully automatically in this repository, spanning features, bug fixes and docs.",
     "ev.1.v": "500+",
     "ev.1.k": "SPECs auto-driven",
@@ -1177,7 +1246,7 @@ window.PROTO_I18N = {
     "ev.4.v": "24/7",
     "ev.4.k": "resident daemon scheduling",
     "ev.note": "(sample data for the prototype)",
-    "cta.t": "Hand your next spoken requirement to the loop",
+    "cta.t": "Hand your next requirement or design intent to the loop",
     "cta.d": "Install the daemon in five minutes; your first sentence becomes your first SPEC.",
     "cta.b1": "Get Started",
     "cta.b2": "Read the docs first",
@@ -1186,23 +1255,36 @@ window.PROTO_I18N = {
     "story.f1c": "FIG. 1 / LIVE CROSS-PROJECT OVERVIEW · 500+ SPECS FULLY AUTOMATED",
     "fig.zoom": "Click to enlarge",
     "fig.close": "Close ESC",
-    "build.marker.mock": "",
-    "build.marker.note": ""
+    "why.fig.k": "THE UNSTATED CONSTRAINT",
+    "why.fig.c1": "the constraint nobody wrote down",
+    "why.fig.c2": "what the AI shipped",
+    "why.fig.cap": "FIG. 1 / LOCALLY CORRECT, GLOBALLY DRIFTING",
+    "story.link": "Read the full retrospective: The Software Entropy in the AI Era"
   }
 };
 (function(){
   var KEY='fenixd-proto-lang';
+    // 字典值内的 HTML 实体（&amp; 等）按文本解码：原站字典沿用 innerHTML 语义，
+    // 本原型以 textContent 写入，需显式解码避免字面量泄漏到界面。
+    var decodeEntities=(function(){var t=document.createElement('textarea');return function(s){t.innerHTML=s;return t.value}})();
+    function pickText(lang,k){
+      var dict=window.PROTO_I18N||{};
+      var src=(dict[lang]&&k in dict[lang])?dict[lang]:((dict[lang==='en'?'zh':'en']||{})&&k in (dict[lang==='en'?'zh':'en']||{})?dict[lang==='en'?'zh':'en']:null);
+      return src?decodeEntities(String(src[k])):null;
+    }
   function apply(lang){
     var d=(window.PROTO_I18N||{})[lang]||{};
     document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var k=el.getAttribute('data-i18n');
-      if(k in d) el.textContent=d[k];
-      else if((window.PROTO_I18N||{})[lang==='en'?'zh':'en'] && k in window.PROTO_I18N[lang==='en'?'zh':'en']) el.textContent=window.PROTO_I18N[lang==='en'?'zh':'en'][k];
+      var v=pickText(lang,el.getAttribute('data-i18n'));
+      if(v!==null) el.textContent=v;
     });
     document.querySelectorAll('[data-i18n-html]').forEach(function(el){
       var k=el.getAttribute('data-i18n-html');
       if(k in d) el.innerHTML=d[k];
     });
+    var titleKey=document.documentElement.getAttribute('data-title-key')||'title';
+    var tv=pickText(lang,titleKey);
+    if(tv!==null) document.title=tv;
     window.__lang=lang;document.documentElement.lang = lang==='en'?'en':'zh-CN';
     document.getElementById('lang-zh').classList.toggle('on',lang==='zh');
     document.getElementById('lang-en').classList.toggle('on',lang==='en');

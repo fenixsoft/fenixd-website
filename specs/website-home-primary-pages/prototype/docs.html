@@ -38,7 +38,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font-sans);font-size:1rem;line-height:1.5;color:var(--color-ink);background:var(--color-ink);font-kerning:normal}
+body{font-family:var(--font-sans);font-size:1rem;line-height:1.5;color:var(--color-ink);background:#ddd;font-kerning:normal}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
@@ -272,7 +272,7 @@ html:not(.i18n-pending) body{visibility:visible}
 
 /* ============ CJK typography (aligned with deepseek.com/harness) ============ */
 /* Windows 优先的中文系统字体栈：拉丁字形仍由 Archivo / IBM Plex Mono / Instrument Serif 承担，
-   中文字形按「微软雅黑 → 苹方 → 思源黑体」顺序回落（DeepSeek --ds-font-body 同序思路，
+   中文字形按 微软雅黑 → 苹方 → 思源黑体 顺序回落（DeepSeek --ds-font-body 同序思路，
    按用户 Windows 环境把雅黑提到最前，避免 -apple-system/Helvetica 在中文上抢回落）。 */
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 body,input,button,textarea,select{font-family:var(--font-sans)}
@@ -474,6 +474,12 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
 .gh-stats .k{font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:0;text-transform:uppercase;color:var(--color-muted-ink-2);margin-top:.3rem}
 @media (max-width:1080px){.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.doc-grid{grid-template-columns:1fr}.gh-stats{grid-template-columns:1fr}}
+/* header: glassmorphism per fenixd dashboard title bar (rgba(249,250,251,.4) + blur 8px) */
+header.site{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--color-line)}
+.shead{gap:0}
+.shead .lbl{margin-right:clamp(0rem,1vw,.6rem)}
+.capdiag svg text[data-i18n^="grp."]{font-size:13px}
+.capdiag svg text[data-i18n$=".d"]{font-size:8.2px}
 </style>
 
 <a class="skip" href="#main" data-i18n="a11y.skip">跳到主内容</a>
@@ -481,7 +487,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
   <span class="pal-cap">配色</span>
   <button type="button" class="pal-dot p-orchid-aurora on" data-pal="orchid-aurora" aria-label="品红极光"></button>
 </div>
-<div class="proto-banner" data-proto-id="proto-banner"><b data-i18n="build.marker.mock">仿样原型 · 视觉参照、无约束力</b><span data-i18n="build.marker.note"> · BMAD 风格重绘提案 · 未批准前不构成 UI 真相源</span></div>
+<div class="proto-banner" data-proto-id="proto-banner"><b data-i18n="banner.mock">仿样原型 · 视觉参照、无约束力</b><span data-i18n="banner.note"> · BMAD 风格重绘提案 · 未批准前不构成 UI 真相源</span></div>
 
 <header class="site" data-proto-id="docs-header">
   <div class="wrap bar">
@@ -728,7 +734,7 @@ window.PROTO_I18N = {
     "nav.docs": "文档",
     "nav.community": "社区",
     "nav.cta": "快速开始",
-    "footer.brand": "Fenix Loop Engineering Framework，把「写软件」编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
+    "footer.brand": "Fenix Loop Engineering Framework，把“写软件”编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
     "footer.product": "产品",
     "footer.p1": "为什么是 Fenixd",
     "footer.p2": "能力全景",
@@ -758,8 +764,8 @@ window.PROTO_I18N = {
     "title": "文档中心 · Fenixd",
     "hero.eyebrow": "DOCS",
     "hero.h1": "文档中心",
-    "hero.lede": "12 篇专题 + 3 篇手册构成的帮助文档体系，与 Dashboard「帮助」菜单同源。从第一行安装命令到预算熔断调参，都在这里。",
-    "search.ph": "搜索文档：试试「状态机」「预算熔断」「Playwright」…",
+    "hero.lede": "12 篇专题 + 3 篇手册构成的帮助文档体系，与 Dashboard“帮助”菜单同源。从第一行安装命令到预算熔断调参，都在这里。",
+    "search.ph": "搜索文档：试试“状态机”“预算熔断”“Playwright”…",
     "search.kbd": "Ctrl K",
     "path.eyebrow": "LEARNING PATH",
     "path.title": "按你的角色选路径",
@@ -789,17 +795,17 @@ window.PROTO_I18N = {
     "d09.t": "配置参考",
     "d09.d": "Fenix 配置分两级合并，大部分键支持 30 秒热更新，少数需重启 daemon 生效。本章给出全键参考、合并规则与已知的模板漂移…",
     "d05.t": "验证体系",
-    "d05.d": "Fenix 的验证不是「跑一遍测试」，而是一套三步流水线加门禁判定。理解这套体系，你才能读懂验证报告、定位伪失败、避免修复循环空转。",
+    "d05.d": "Fenix 的验证不是“跑一遍测试”，而是一套三步流水线加门禁判定。理解这套体系，你才能读懂验证报告、定位伪失败、避免修复循环空转。",
     "d06.t": "调度与治理规则",
     "d06.d": "Fenix daemon 自动调度 SPEC 时受一组预算、重试与熔断规则约束，目的是防止三类失控：无限烧钱、无限重试、状态空转。理…",
     "d07.t": "保障机制",
     "d07.d": "框架不可能永远正常运行：模型可能写错文件路径、验证场景可能被环境问题污染、实现 Agent 可能陷入无效重试。Fenix 为此构建了…",
     "d10.t": "文件与数据地图",
-    "d10.d": "排查问题时，第一步是知道各种状态、记录、日志分别存在哪里。本章给出 Fenix 项目的完整文件地图，以及一张「出问题去哪查」的对照表…",
+    "d10.d": "排查问题时，第一步是知道各种状态、记录、日志分别存在哪里。本章给出 Fenix 项目的完整文件地图，以及一张“出问题去哪查”的对照表…",
     "d11.t": "日志体系",
     "d11.d": "Fenix 是一个基于日志运作的框架：daemon 的每次决策、Agent 的每轮对话、每条告警与处置、每次 hook 执行都落成文…",
     "d12.t": "FAQ 与故障排查",
-    "d12.d": "本章按「现象 → 根因 → 处置」整理 Fenix 常见问题。每条都来自真实运行中可能遇到的场景，并在结尾交叉链接到对应的专题篇。",
+    "d12.d": "本章按“现象 → 根因 → 处置”整理 Fenix 常见问题。每条都来自真实运行中可能遇到的场景，并在结尾交叉链接到对应的专题篇。",
     "d14.t": "知识真相源",
     "d14.d": "知识真相源是 Fenix 的长期记忆层：把已归档 SPEC 里仍然现行的规则、决策与约束蒸馏成一组人可读、可校验、可追溯的 Mark…",
     "d15.t": "dsh 通道切换与回切运行手册",
@@ -824,8 +830,6 @@ window.PROTO_I18N = {
     "docs.st3s": "通道切换与排障",
     "docs.st4t": "分钟跑通",
     "docs.st4s": "新手第一单全程",
-    "build.marker.mock": "",
-    "build.marker.note": "",
     "fig.close": "关闭 ESC"
   },
   "en": {
@@ -898,23 +902,23 @@ window.PROTO_I18N = {
     "d09.t": "配置参考",
     "d09.d": "Fenix 配置分两级合并，大部分键支持 30 秒热更新，少数需重启 daemon 生效。本章给出全键参考、合并规则与已知的模板漂移…",
     "d05.t": "验证体系",
-    "d05.d": "Fenix 的验证不是「跑一遍测试」，而是一套三步流水线加门禁判定。理解这套体系，你才能读懂验证报告、定位伪失败、避免修复循环空转。",
+    "d05.d": "Fenix 的验证不是“跑一遍测试”，而是一套三步流水线加门禁判定。理解这套体系，你才能读懂验证报告、定位伪失败、避免修复循环空转。",
     "d06.t": "调度与治理规则",
     "d06.d": "Fenix daemon 自动调度 SPEC 时受一组预算、重试与熔断规则约束，目的是防止三类失控：无限烧钱、无限重试、状态空转。理…",
     "d07.t": "保障机制",
     "d07.d": "框架不可能永远正常运行：模型可能写错文件路径、验证场景可能被环境问题污染、实现 Agent 可能陷入无效重试。Fenix 为此构建了…",
     "d10.t": "文件与数据地图",
-    "d10.d": "排查问题时，第一步是知道各种状态、记录、日志分别存在哪里。本章给出 Fenix 项目的完整文件地图，以及一张「出问题去哪查」的对照表…",
+    "d10.d": "排查问题时，第一步是知道各种状态、记录、日志分别存在哪里。本章给出 Fenix 项目的完整文件地图，以及一张“出问题去哪查”的对照表…",
     "d11.t": "日志体系",
     "d11.d": "Fenix 是一个基于日志运作的框架：daemon 的每次决策、Agent 的每轮对话、每条告警与处置、每次 hook 执行都落成文…",
     "d12.t": "FAQ 与故障排查",
-    "d12.d": "本章按「现象 → 根因 → 处置」整理 Fenix 常见问题。每条都来自真实运行中可能遇到的场景，并在结尾交叉链接到对应的专题篇。",
+    "d12.d": "本章按“现象 → 根因 → 处置”整理 Fenix 常见问题。每条都来自真实运行中可能遇到的场景，并在结尾交叉链接到对应的专题篇。",
     "d14.t": "知识真相源",
     "d14.d": "知识真相源是 Fenix 的长期记忆层：把已归档 SPEC 里仍然现行的规则、决策与约束蒸馏成一组人可读、可校验、可追溯的 Mark…",
     "d15.t": "dsh 通道切换与回切运行手册",
     "d15.d": "本手册覆盖把 agent 执行通道从 claude 切换到 dsh（DeepSeek 官方 CLI）的完整运维路径：切换步骤、回切步…",
-    "dinst.t": "Fenix 帮助中心",
-    "dinst.d": "欢迎来到 Fenix Loop Engineering Framework 帮助文档。Fenix 是一个通用的 AI 辅助开发框架，…",
+    "dinst.t": "Fenix Help Hub",
+    "dinst.d": "Welcome to the Fenix Loop Engineering Framework help docs.",
     "tag.topic": "Topic",
     "tag.manual": "Handbook",
     "tag.install": "Deploy",
@@ -925,32 +929,40 @@ window.PROTO_I18N = {
     "docs.lib.lbl": "THE LIBRARY",
     "docs.lib.t": "12 topics + 3 manuals, same source as the Dashboard help menu",
     "docs.read": "Read on",
-    "docs.st1t": "documents",
+    "docs.st1t": "Documents",
     "docs.st1s": "same source as help menu",
-    "docs.st2t": "topics",
+    "docs.st2t": "Topics",
     "docs.st2s": "concepts to governance",
-    "docs.st3t": "manuals",
+    "docs.st3t": "Handbooks",
     "docs.st3s": "channel switch & runbooks",
-    "docs.st4t": "minutes to first run",
+    "docs.st4t": "Minutes",
     "docs.st4s": "the newcomer path",
-    "build.marker.mock": "",
-    "build.marker.note": "",
     "fig.close": "Close ESC"
   }
 };
 (function(){
   var KEY='fenixd-proto-lang';
+    // 字典值内的 HTML 实体（&amp; 等）按文本解码：原站字典沿用 innerHTML 语义，
+    // 本原型以 textContent 写入，需显式解码避免字面量泄漏到界面。
+    var decodeEntities=(function(){var t=document.createElement('textarea');return function(s){t.innerHTML=s;return t.value}})();
+    function pickText(lang,k){
+      var dict=window.PROTO_I18N||{};
+      var src=(dict[lang]&&k in dict[lang])?dict[lang]:((dict[lang==='en'?'zh':'en']||{})&&k in (dict[lang==='en'?'zh':'en']||{})?dict[lang==='en'?'zh':'en']:null);
+      return src?decodeEntities(String(src[k])):null;
+    }
   function apply(lang){
     var d=(window.PROTO_I18N||{})[lang]||{};
     document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var k=el.getAttribute('data-i18n');
-      if(k in d) el.textContent=d[k];
-      else if((window.PROTO_I18N||{})[lang==='en'?'zh':'en'] && k in window.PROTO_I18N[lang==='en'?'zh':'en']) el.textContent=window.PROTO_I18N[lang==='en'?'zh':'en'][k];
+      var v=pickText(lang,el.getAttribute('data-i18n'));
+      if(v!==null) el.textContent=v;
     });
     document.querySelectorAll('[data-i18n-html]').forEach(function(el){
       var k=el.getAttribute('data-i18n-html');
       if(k in d) el.innerHTML=d[k];
     });
+    var titleKey=document.documentElement.getAttribute('data-title-key')||'title';
+    var tv=pickText(lang,titleKey);
+    if(tv!==null) document.title=tv;
     window.__lang=lang;document.documentElement.lang = lang==='en'?'en':'zh-CN';
     document.getElementById('lang-zh').classList.toggle('on',lang==='zh');
     document.getElementById('lang-en').classList.toggle('on',lang==='en');

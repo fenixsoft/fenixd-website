@@ -38,7 +38,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font-sans);font-size:1rem;line-height:1.5;color:var(--color-ink);background:var(--color-ink);font-kerning:normal}
+body{font-family:var(--font-sans);font-size:1rem;line-height:1.5;color:var(--color-ink);background:#ddd;font-kerning:normal}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
@@ -234,6 +234,8 @@ figure.fig .figcap{font-family:var(--font-mono);letter-spacing:.06em;color:var(-
 .steps .cell .k{justify-content:flex-start;gap:.7rem}
 .steps .cell{display:flex;flex-direction:column}
 .steps .cell .code{margin-top:auto}
+.steps .cell p+.code,.steps .cell .code{padding-top:.6rem}
+.steps .cell p{margin-bottom:16px}
 .steps .code{display:block;margin-top:1.2rem;font-family:var(--font-mono);font-size:.75rem;border:1px solid var(--color-line);border-left:2px solid var(--color-blue);background:var(--color-paper);padding:.6rem .75rem;color:var(--color-ink-2);white-space:pre-wrap;word-break:break-all}
 .cta-final{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:2.2rem}
 .cta-final .cmdline.grow{flex:1 1 auto;min-width:0}
@@ -272,7 +274,7 @@ html:not(.i18n-pending) body{visibility:visible}
 
 /* ============ CJK typography (aligned with deepseek.com/harness) ============ */
 /* Windows 优先的中文系统字体栈：拉丁字形仍由 Archivo / IBM Plex Mono / Instrument Serif 承担，
-   中文字形按「微软雅黑 → 苹方 → 思源黑体」顺序回落（DeepSeek --ds-font-body 同序思路，
+   中文字形按 微软雅黑 → 苹方 → 思源黑体 顺序回落（DeepSeek --ds-font-body 同序思路，
    按用户 Windows 环境把雅黑提到最前，避免 -apple-system/Helvetica 在中文上抢回落）。 */
 html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 body,input,button,textarea,select{font-family:var(--font-sans)}
@@ -372,6 +374,12 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
 .gh-stats .k{font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:0;text-transform:uppercase;color:var(--color-muted-ink-2);margin-top:.3rem}
 @media (max-width:1080px){.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.doc-grid{grid-template-columns:1fr}.gh-stats{grid-template-columns:1fr}}
+/* header: glassmorphism per fenixd dashboard title bar (rgba(249,250,251,.4) + blur 8px) */
+header.site{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--color-line)}
+.shead{gap:0}
+.shead .lbl{margin-right:clamp(0rem,1vw,.6rem)}
+.capdiag svg text[data-i18n^="grp."]{font-size:13px}
+.capdiag svg text[data-i18n$=".d"]{font-size:8.2px}
 </style>
 </head>
 <body>
@@ -381,7 +389,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
   <span class="pal-cap">配色</span>
   <button type="button" class="pal-dot p-orchid-aurora on" data-pal="orchid-aurora" aria-label="品红极光"></button>
 </div>
-<div class="proto-banner" data-proto-id="proto-banner"><b data-i18n="build.marker.mock">仿样原型 · 视觉参照、无约束力</b><span data-i18n="build.marker.note"> · BMAD 风格重绘提案 · 未批准前不构成 UI 真相源</span></div>
+<div class="proto-banner" data-proto-id="proto-banner"><b data-i18n="banner.mock">仿样原型 · 视觉参照、无约束力</b><span data-i18n="banner.note"> · BMAD 风格重绘提案 · 未批准前不构成 UI 真相源</span></div>
 
 <header class="site" data-proto-id="home-header">
   <div class="wrap bar">
@@ -420,8 +428,8 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
       <div>
         <p class="eyebrow" data-i18n="hero.eyebrow">FENIX LOOP ENGINEERING FRAMEWORK</p>
         <h1 class="t-hero" data-proto-id="home-hero-title"><span data-i18n-html="hero.h1">AI Native 的软件开发<br>规格驱动。循环验证。自动交付。</span></h1>
-        <p class="lead" data-proto-id="home-hero-lede" data-i18n="hero.lede">Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经「实现 → 独立验证 → 打回修复」的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入，唯一的人工门禁是最终审批推送。</p>
-        <span class="tag" data-proto-id="home-hero-tag"><span class="dot"></span><span data-i18n="hero.tag">DOGFOODING · 500+ SPEC 全自动推进</span></span>
+        <p class="lead" data-proto-id="home-hero-lede" data-i18n="hero.lede">Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经“实现 → 独立验证 → 打回修复”的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入，唯一的人工门禁是最终审批推送。</p>
+        <span class="tag" data-proto-id="home-hero-tag"><span class="dot"></span><span data-i18n="hero.tag">RSI DEVELOPMENT · 500+ SPEC 全自动推进</span></span>
         <div class="acts" data-proto-id="home-hero-actions">
           <a class="btn big" href="#quickstart" data-i18n="hero.cta1">快速开始</a>
           <span class="cmdline" data-proto-id="home-hero-cmdline"><span class="cmd" data-i18n="hero.cmdtext">按照 https://dev.icyfenix.cn/install.md 指引安装 Fenixd Harness</span><button class="cmd-copy" type="button" data-copy data-i18n="hero.copy">Copy</button></span>
@@ -527,8 +535,9 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
         <div class="split">
           <div class="body" data-proto-id="home-problem-body">
             <h2 class="stmt"><span data-i18n-html="p1.stmt">没人拍板的决策，正在变成代码。</span></h2>
-            <p data-i18n="p1.p1">AI 助手擅长实现，却不擅长发现「没人做过的决定」：没写下来的合规约束、被默认的非目标、只存在于某个人脑中的接口契约。它们被悄悄写进代码，跨提交累积成系统性的「代理熵」。</p>
+            <p data-i18n="p1.p1">AI 助手擅长实现，却不擅长发现“没人做过的决定”：没写下来的合规约束、被默认的非目标、只存在于某个人脑中的接口契约。它们被悄悄写进代码，跨提交累积成系统性的“代理熵”。</p>
             <p data-i18n="p1.p2">Fenixd 在实现开始前把这些决策显式化为可审查的 SPEC，并作为持久上下文沉淀在仓库里，留给后续每一次工作继承。熵增不可怕，不可见才可怕。</p>
+            <a class="more" href="https://dev.to/luistak/the-software-entropy-in-the-ai-era-1ok7" target="_blank" rel="noopener" style="margin-top:1.1rem"><span data-i18n="p1.link">阅读完整复盘：The Software Entropy in the AI Era</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
           <figure class="fig rv" data-proto-id="home-problem-fig">
             <div class="imgwrap"><img src="assets/dash-overview.png" alt="Fenixd Dashboard 跨项目总览" loading="lazy" data-lb="p1.figcap"></div>
@@ -566,7 +575,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
           <span class="deco" data-deco="circuit"></span>
           <div class="k"><span data-i18n="p2.m3k">机制 03</span><span class="kn">GATE</span></div>
           <h3 data-i18n="p2.m3t">质量门禁</h3>
-          <p data-i18n="p2.m3d">零 LLM 验证引擎逐断言执行（web / api / cli），二元裁决「通过 / 不通过」。不依赖模型自觉，把架构违规挡在合并之前。</p>
+          <p data-i18n="p2.m3d">零 LLM 验证引擎逐断言执行（web / api / cli），二元裁决“通过 / 不通过”。不依赖模型自觉，把架构违规挡在合并之前。</p>
         </div>
         <div class="cell">
           <span class="deco drift" data-deco="rings"></span>
@@ -616,7 +625,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a1r">spec-review</span>
             </div>
           </div>
-          <p data-i18n="p3.a1d"></p>
+          <p data-i18n="p3.a1d">阅读 SPEC 三文档做方案级评审（goal-fit / hole / regression），结论 approved、repaired 或 rejected。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -627,7 +636,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a2r">implementer</span>
             </div>
           </div>
-          <p data-i18n="p3.a2d"></p>
+          <p data-i18n="p3.a2d">在独立 worktree 中编写代码，实现 SPEC 的全部任务。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -638,7 +647,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a3r">fast-track</span>
             </div>
           </div>
-          <p data-i18n="p3.a3d"></p>
+          <p data-i18n="p3.a3d">把实现与验证合并为单次调用，小改动更快更省。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -649,7 +658,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a4r">repair</span>
             </div>
           </div>
-          <p data-i18n="p3.a4d"></p>
+          <p data-i18n="p3.a4d">merge-back 冲突定向救回，修复冲突合并并完成验证。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -660,7 +669,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a5r">code-fix</span>
             </div>
           </div>
-          <p data-i18n="p3.a5d"></p>
+          <p data-i18n="p3.a5d">按批修复代码审查台账的 open 条目，全量回归通过才合回主树。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -671,7 +680,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a6r">verifier</span>
             </div>
           </div>
-          <p data-i18n="p3.a6d"></p>
+          <p data-i18n="p3.a6d">启动被测实例、执行验证场景、生成验证报告。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -682,7 +691,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a7r">planner-plan</span>
             </div>
           </div>
-          <p data-i18n="p3.a7d"></p>
+          <p data-i18n="p3.a7d">按 SPEC 生成验证场景与行动计划。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -693,7 +702,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a8r">planner-judge</span>
             </div>
           </div>
-          <p data-i18n="p3.a8d"></p>
+          <p data-i18n="p3.a8d">判定验证是否通过，决定 verified 或 bug-found。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -704,7 +713,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a9r">dispute-judge</span>
             </div>
           </div>
-          <p data-i18n="p3.a9d"></p>
+          <p data-i18n="p3.a9d">对实现者与验证者的声明争议做只读裁决。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -715,7 +724,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a10r">administrator</span>
             </div>
           </div>
-          <p data-i18n="p3.a10d"></p>
+          <p data-i18n="p3.a10d">检测困境信号、诊断根因、尝试自动修复。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -726,7 +735,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a11r">arbiter</span>
             </div>
           </div>
-          <p data-i18n="p3.a11d"></p>
+          <p data-i18n="p3.a11d">处置链第二级全局视野裁决，Admin 配额耗尽时接单。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -737,7 +746,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a12r">self-review</span>
             </div>
           </div>
-          <p data-i18n="p3.a12d"></p>
+          <p data-i18n="p3.a12d">每日自动审查实现质量与配置一致性。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -748,7 +757,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a13r">evolution</span>
             </div>
           </div>
-          <p data-i18n="p3.a13d"></p>
+          <p data-i18n="p3.a13d">从自省报告提炼需求，批量产出 evo-* SPEC。</p>
         </div>
         <div class="cell agent">
           <div class="ahead">
@@ -759,7 +768,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
               <span class="role" data-i18n="p3.a14r">code-review</span>
             </div>
           </div>
-          <p data-i18n="p3.a14d"></p>
+          <p data-i18n="p3.a14d">周期性仓库级审查，问题沉淀为可追踪台账。</p>
         </div>
       </div>
       <p class="agents-note rv" data-proto-id="home-agents-note"><span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="p3.note1">全部角色的实例数、成功率与今日活动聚合于 Command Center</span><a href="#"><span data-i18n="p3.note2">能力全景</span></a></p>
@@ -789,7 +798,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
           <span class="deco" data-deco="grid"></span>
           <div class="k"><span data-i18n="p4.c2k">账本 · Record</span><span class="kn">02</span></div>
           <h3 data-i18n="p4.c2t">11 态状态机</h3>
-          <p data-i18n="p4.c2d">.fenix/STATE.md 是唯一状态真源，文件锁 + 原子写，只允许合法转移、非法转移直接拒绝，任何时刻精确回答「走到哪、卡在哪」。</p>
+          <p data-i18n="p4.c2d">.fenix/STATE.md 是唯一状态真源，文件锁 + 原子写，只允许合法转移、非法转移直接拒绝，任何时刻精确回答“走到哪、卡在哪”。</p>
           <span class="chip">STATE.md</span>
         </div>
         <div class="cell">
@@ -808,7 +817,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
         </figure>
         <figure class="fig">
           <div class="imgwrap"><img src="assets/dash-project-knowledge.png" alt="项目知识" loading="lazy" data-lb="p4.f2c"></div>
-          <div class="figcap"><span data-i18n="p4.f2c">FIG. 5 / 项目知识 · 验收断言与能力规则回沉</span><span data-i18n="fig.zoom">点击放大</span></div>
+          <div class="figcap"><span data-i18n="p4.f2c">FIG. 5 / 项目知识 · 按能力域组织、随迭代增强</span><span data-i18n="fig.zoom">点击放大</span></div>
         </figure>
         <figure class="fig">
           <div class="imgwrap"><img src="assets/dash-codereview-resolved.png" alt="代码审查已修复问题" loading="lazy" data-lb="p4.f3c"></div>
@@ -824,7 +833,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
     <div class="wrap">
       <div class="creed">
         <div class="lbl" style="font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--color-dark-blue);font-size:.6875rem;padding-bottom:1.6rem" data-i18n="p5.lbl">05 · 治理与控制</div>
-        <p class="creed-stmt" data-proto-id="home-governance-headline" data-i18n="p5.creed">没有运行时服务。没有遥测。没有新的数据通路。</p>
+        <p class="creed-stmt" data-proto-id="home-governance-headline" data-i18n="p5.creed">无需运行时服务。没有遥测。没有新的数据通路。</p>
         <p class="lead" data-i18n="p5.lede">Fenixd 装进仓库的是 markdown、配置与 skill，执行它们的是你自己批准的 harness。没有任何 Fenixd 运行时接触你的代码、提示词或数据。</p>
       </div>
       <div class="grid-cells rv" data-proto-id="home-governance-grid">
@@ -843,7 +852,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
         <div class="cell">
           <div class="k"><span data-i18n="p5.c3k">控制点</span><span class="kn">03</span></div>
           <h3 data-i18n="p5.c3t">唯一人工门禁</h3>
-          <p data-i18n="p5.c3d">推送前只有一道门：/fenix-approve 审批。裁决带证据列出缺口与所在位置，PASS · CONCERNS · FAIL，而不是「看起来不错」。</p>
+          <p data-i18n="p5.c3d">推送前只有一道门：/fenix-approve 审批。裁决带证据列出缺口与所在位置，PASS · CONCERNS · FAIL，而不是“看起来不错”。</p>
           <span class="chip">PASS · CONCERNS · FAIL</span>
         </div>
         <div class="cell">
@@ -936,7 +945,7 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
           <span class="logo-mark"><img src="logo-64.png" alt=""></span>
           <svg class="logo-lockup" width="124" height="38" viewBox="0 0 124 38" role="img" aria-label="Fenix Harness, The AI-Native SDLC"><path d="M0.88 17V8.25H7.74V10.16H3.35V17ZM3.18 14V12.09H7.21V14Z M9.9 17V8.25H16.76V10.16H12.35V15.09H16.93V17ZM12.18 13.49V11.64H16.24V13.49Z M19.3 17V8.25H21.34L26.16 14.07H25.2V8.25H27.62V17H25.59L20.76 11.18H21.73V17Z M30.38 17V8.25H32.85V17Z M34.71 17 38.54 11.69 38.52 13.45 34.85 8.25H37.64L39.99 11.64L38.8 11.65L41.11 8.25H43.79L40.11 13.35V11.6L43.99 17H41.14L38.75 13.44H39.89L37.54 17Z" fill="#fff"></path><rect x="50.95" y="5.5" width="56" height="14" rx="4" fill="#fff"></rect><path d="M60.53 15.3V9.7H61.57V15.3ZM56.59 15.3V9.7H57.63V15.3ZM57.54 12.9V12.01H60.61V12.9Z M63.28 15.3 65.8 9.7H66.82L69.35 15.3H68.26L66.1 10.25H66.51L64.35 15.3ZM64.44 14 64.72 13.19H67.74L68.02 14Z M71.06 15.3V9.7H73.36Q74.48 9.7 75.12 10.23Q75.75 10.76 75.75 11.69Q75.75 12.31 75.46 12.75Q75.18 13.2 74.64 13.43Q74.11 13.67 73.37 13.67H71.64L72.1 13.2V15.3ZM74.73 15.3 73.31 13.27H74.42L75.85 15.3ZM72.1 13.31 71.64 12.81H73.32Q74.01 12.81 74.36 12.52Q74.7 12.22 74.7 11.69Q74.7 11.16 74.36 10.87Q74.01 10.58 73.32 10.58H71.64L72.1 10.07Z M77.91 15.3V9.7H78.77L82.28 14.01H81.86V9.7H82.89V15.3H82.03L78.52 10.99H78.94V15.3Z M85.39 15.3V9.7H89.48V10.57H86.43V14.43H89.59V15.3ZM86.35 12.88V12.03H89.14V12.88Z M93.49 15.38Q92.83 15.38 92.23 15.19Q91.63 15 91.28 14.71L91.64 13.9Q91.98 14.16 92.47 14.34Q92.97 14.52 93.49 14.52Q93.93 14.52 94.2 14.42Q94.47 14.32 94.6 14.16Q94.73 14 94.73 13.79Q94.73 13.53 94.54 13.38Q94.36 13.22 94.07 13.13Q93.78 13.04 93.42 12.96Q93.06 12.88 92.71 12.77Q92.35 12.66 92.06 12.49Q91.77 12.32 91.58 12.03Q91.4 11.74 91.4 11.29Q91.4 10.84 91.64 10.46Q91.89 10.08 92.39 9.85Q92.89 9.62 93.66 9.62Q94.16 9.62 94.66 9.75Q95.15 9.88 95.52 10.12L95.19 10.92Q94.82 10.7 94.42 10.59Q94.02 10.48 93.65 10.48Q93.22 10.48 92.95 10.59Q92.68 10.69 92.56 10.86Q92.43 11.03 92.43 11.24Q92.43 11.5 92.61 11.66Q92.79 11.81 93.08 11.9Q93.38 11.99 93.74 12.07Q94.1 12.16 94.45 12.26Q94.81 12.36 95.1 12.53Q95.39 12.7 95.57 12.99Q95.75 13.28 95.75 13.72Q95.75 14.16 95.51 14.54Q95.26 14.92 94.76 15.15Q94.26 15.38 93.49 15.38Z M99.52 15.38Q98.86 15.38 98.26 15.19Q97.66 15 97.31 14.71L97.67 13.9Q98.01 14.16 98.5 14.34Q99 14.52 99.52 14.52Q99.96 14.52 100.23 14.42Q100.5 14.32 100.63 14.16Q100.76 14 100.76 13.79Q100.76 13.53 100.58 13.38Q100.39 13.22 100.1 13.13Q99.81 13.04 99.45 12.96Q99.1 12.88 98.74 12.77Q98.38 12.66 98.09 12.49Q97.8 12.32 97.62 12.03Q97.43 11.74 97.43 11.29Q97.43 10.84 97.68 10.46Q97.92 10.08 98.42 9.85Q98.92 9.62 99.69 9.62Q100.19 9.62 100.69 9.75Q101.18 9.88 101.55 10.12L101.22 10.92Q100.85 10.7 100.45 10.59Q100.05 10.48 99.68 10.48Q99.25 10.48 98.98 10.59Q98.71 10.69 98.59 10.86Q98.46 11.03 98.46 11.24Q98.46 11.5 98.64 11.66Q98.82 11.81 99.12 11.9Q99.41 11.99 99.77 12.07Q100.13 12.16 100.48 12.26Q100.84 12.36 101.13 12.53Q101.42 12.7 101.6 12.99Q101.78 13.28 101.78 13.72Q101.78 14.16 101.54 14.54Q101.3 14.92 100.79 15.15Q100.29 15.38 99.52 15.38Z" fill="#111418"></path><path d="M2.2 29.5V23.98H0.04V23.2H5.25V23.98H3.09V29.5Z M11.46 29.5V23.2H12.36V29.5ZM6.95 29.5V23.2H7.84V29.5ZM7.75 26.69V25.91H11.54V26.69Z M14.95 29.5V23.2H19.39V23.98H15.84V28.72H19.52V29.5ZM15.76 26.68V25.92H19V26.68Z M23.99 29.5 26.84 23.2H27.73L30.6 29.5H29.65L27.11 23.7H27.46L24.92 29.5ZM25.21 27.93 25.45 27.2H28.99L29.26 27.93Z M31.95 29.5V23.2H32.84V29.5Z M34.51 27.4V26.66H36.93V27.4Z M38.95 29.5V23.2H39.68L43.85 28.38H43.46V23.2H44.36V29.5H43.62L39.46 24.32H39.84V29.5Z M45.99 29.5 48.84 23.2H49.73L52.6 29.5H51.65L49.1 23.7H49.47L46.92 29.5ZM47.21 27.93 47.45 27.2H50.99L51.26 27.93Z M56.2 29.5V23.98H54.04V23.2H59.25V23.98H57.09V29.5Z M60.95 29.5V23.2H61.84V29.5Z M65.76 29.5 62.99 23.2H63.96L66.51 29.01H65.95L68.52 23.2H69.42L66.65 29.5Z M70.94 29.5V23.2H75.39V23.98H71.84V28.72H75.52V29.5ZM71.76 26.68V25.92H75V26.68Z M82.78 29.57Q82.06 29.57 81.4 29.35Q80.75 29.13 80.37 28.78L80.7 28.08Q81.06 28.39 81.62 28.6Q82.18 28.81 82.78 28.81Q83.33 28.81 83.67 28.68Q84.01 28.55 84.18 28.33Q84.34 28.11 84.34 27.84Q84.34 27.51 84.13 27.31Q83.92 27.12 83.58 26.99Q83.24 26.87 82.84 26.78Q82.43 26.69 82.02 26.57Q81.61 26.45 81.27 26.26Q80.94 26.07 80.73 25.75Q80.52 25.43 80.52 24.93Q80.52 24.44 80.78 24.03Q81.03 23.62 81.57 23.38Q82.11 23.13 82.93 23.13Q83.48 23.13 84.02 23.27Q84.56 23.42 84.96 23.69L84.66 24.41Q84.26 24.14 83.81 24.01Q83.36 23.89 82.93 23.89Q82.4 23.89 82.06 24.03Q81.72 24.16 81.56 24.39Q81.4 24.61 81.4 24.89Q81.4 25.23 81.62 25.42Q81.83 25.62 82.16 25.74Q82.5 25.86 82.91 25.95Q83.31 26.04 83.72 26.16Q84.13 26.28 84.47 26.47Q84.81 26.66 85.01 26.97Q85.22 27.29 85.22 27.78Q85.22 28.26 84.96 28.67Q84.7 29.08 84.15 29.32Q83.61 29.57 82.78 29.57Z M86.94 29.5V23.2H89.6Q90.61 23.2 91.38 23.6Q92.15 23.99 92.57 24.7Q93 25.41 93 26.35Q93 27.29 92.57 28Q92.15 28.71 91.38 29.1Q90.61 29.5 89.6 29.5ZM87.84 28.72H89.55Q90.33 28.72 90.9 28.42Q91.47 28.12 91.79 27.59Q92.1 27.05 92.1 26.35Q92.1 25.64 91.79 25.11Q91.47 24.58 90.9 24.28Q90.33 23.98 89.55 23.98H87.84Z M94.94 29.5V23.2H95.84V28.72H99.26V29.5Z M103.76 29.57Q103.04 29.57 102.43 29.33Q101.83 29.09 101.38 28.66Q100.94 28.22 100.68 27.64Q100.43 27.05 100.43 26.35Q100.43 25.65 100.68 25.06Q100.94 24.48 101.39 24.04Q101.84 23.61 102.44 23.37Q103.05 23.13 103.77 23.13Q104.5 23.13 105.12 23.38Q105.73 23.62 106.16 24.11L105.58 24.68Q105.22 24.3 104.77 24.11Q104.32 23.93 103.81 23.93Q103.28 23.93 102.82 24.11Q102.37 24.29 102.03 24.61Q101.7 24.94 101.52 25.38Q101.33 25.83 101.33 26.35Q101.33 26.87 101.52 27.32Q101.7 27.76 102.03 28.09Q102.37 28.41 102.82 28.59Q103.28 28.77 103.81 28.77Q104.32 28.77 104.77 28.59Q105.22 28.4 105.58 28.02L106.16 28.58Q105.73 29.07 105.12 29.32Q104.5 29.57 103.76 29.57Z" fill="var(--color-dark-muted-2)"></path></svg>
         </a>
-        <p data-i18n="footer.brand">Fenix Loop Engineering Framework，把「写软件」编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。</p>
+        <p data-i18n="footer.brand">Fenix Loop Engineering Framework，把“写软件”编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。</p>
       </div>
       <div>
         <h4 data-i18n="footer.product">产品</h4>
@@ -991,225 +1000,479 @@ figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.
 /* ============ i18n ============ */
 window.PROTO_I18N = {
   "zh": {
-    "a11y.skip":"跳到主内容",
-    "build.marker.mock": "",
-    "build.marker.note": "",
-    "nav.home":"首页","nav.why":"使用场景","nav.quick":"快速开始","nav.capabilities":"能力全景","nav.docs":"文档","nav.community":"社区",
-    "hero.eyebrow":"FENIX LOOP ENGINEERING FRAMEWORK",
-    "hero.h1":"AI Native 的软件开发<br>规格驱动。循环验证。自动交付。",
-    "hero.lede":"Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经「实现 → 独立验证 → 打回修复」的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入，唯一的人工门禁是最终审批推送。",
-    "hero.tag":"RSI DEVELOPMENT · 500+ SPEC 全自动推进",
-    "hero.cta1":"快速开始","hero.cmdtext":"按照 https://dev.icyfenix.cn/install.md 指引安装 Fenixd Harness","hero.cmd":"https://dev.icyfenix.cn/install.md","hero.copy":"Copy","hero.copied":"已复制",
-    "fig1.top":"任意入口 · 规格驱动 · 循环收敛","fig1.live":"LIVE",
-    "fig1.kicker":"FENIX LOOP ENGINEERING FRAMEWORK",
-    "fig1.entry":"需求",
-    "fig1.p1":"立项","fig1.p2":"评审","fig1.p3":"实现","fig1.p4":"验证","fig1.p5":"推送",
-    "fig1.p2s":"spec-review","fig1.p3s":"worktree","fig1.p4s":"0-LLM",
-    "fig1.fb":"打回修复","fig1.gate":"唯一人工门禁",
-    "fig1.cap":"FIG. 1 / FENIX 循环 · 四道自动门 + 一道人工门",
-    "stats.snapshot":"仓库运转口径 · 来自 fenixd 自身仓库（dogfooding，口径见 SPEC 标注）",
-    "stats.s1c":"SPEC 全自动推进","stats.s1s":"实现 → 验证 → 打回 → 推送",
-    "stats.s2c":"类 Agent 运行时角色","stats.s2s":"立项到自愈全覆盖",
-    "stats.s3c":"态显式状态机","stats.s3s":"非法转移直接拒绝",
-    "stats.s4c":"数据库依赖","stats.s4s":"文件即状态",
-    
-    
-    
-    
-    "p1.lbl":"01 · 问题",
-    "p1.stmt":"没人拍板的决策，正在变成代码。",
-    "p1.p1":"AI 助手擅长实现，却不擅长发现「没人做过的决定」：没写下来的合规约束、被默认的非目标、只存在于某个人脑中的接口契约。它们被悄悄写进代码，跨提交累积成系统性的「代理熵」。",
-    "p1.p2":"Fenixd 在实现开始前把这些决策显式化为可审查的 SPEC，并作为持久上下文沉淀在仓库里，留给后续每一次工作继承。熵增不可怕，不可见才可怕。",
-    "p1.figtop":"看不见的熵增","p1.figsub":"每一次流转都可回放",
-    "p1.figcap":"FIG. 2 / 跨项目实时总览 · SPEC 总量、任务进度与 Agent 水位",
-    "p2.lbl":"02 · 机制",
-    "p2.stmt":"四类机制，把约束升级为机器执行的闸门。",
-    "p2.lede":"不依赖模型自觉。规格驱动流转，验证给出二元裁决，质量门禁把架构违规挡在合并之前，知识让框架越用越懂你的项目。",
-    "p2.m1k":"机制 01","p2.m1t":"SPEC 驱动","p2.m1d":"模糊的口头意图沉淀为结构化 SPEC（提案 / 设计 / 规格 / 任务），架构意图不再漂在聊天记录里，人与 AI 锚定同一份可审查契约。",
-    "p2.m2k":"机制 02","p2.m2t":"循环验证","p2.m2d":"实现 → 独立验证 → 打回修复的受控闭环，预算与熔断约束轮次。偏差在环内被拉回，而不是跨提交累积成代理熵。",
-    "p2.m3k":"机制 03","p2.m3t":"质量门禁","p2.m3d":"零 LLM 验证引擎逐断言执行（web / api / cli），二元裁决「通过 / 不通过」。不依赖模型自觉，把架构违规挡在合并之前。",
-    "p2.m4k":"机制 04","p2.m4t":"知识蒸馏","p2.m4d":"每个 SPEC 的验收断言与架构决策回沉为仓库知识，规则库随每个迭代增强，专家经验从人脑与聊天记录蒸馏为机器可执行的约束。",
-    "p2.termtitle":"FENIXD · /FENIX-NEW · 实时交互",
-    "p2.u1":"给用户中心加邮箱登录，要能禁用密码登录",
-    "p2.a1":"已澄清意图，完整 SPEC 已经生成：proposal、design、specs、tasks 四件套俱全，建议执行模式 <span class=\"hl\">full</span>（14 个任务、6 个验收场景）。",
-    "p2.a2":"评审通过 → daemon 拾取 → 独立 worktree 实现 14 个任务 → 循环验证 <span class=\"ok\">6/6 场景全部通过</span>（零 LLM）。",
-    "p2.a3":"状态 <span class=\"warn\">done</span>：自动交付只差最后一步，等你 <span class=\"hl\">/fenix-approve</span> 审批推送，这是全流程唯一的人工门禁。",
-    "p2.waiting":"等你审批推送","p2.prompt":"说出你的下一个需求…",
-    "p2.termcap":"FIG. 3 / 一次真实交互 · 一句话需求到审批推送",
-    "p3.lbl":"03 · Agent 阵容",
-    "p3.stmt":"十四类命名角色，各自锚定一个阶段。",
-    "p3.lede":"从方案评审到自愈仲裁，各就其位。Agent 之间通过文件交接工作，而不是聊天记录；角色清单随仓库演进持续扩展。",
-    "p3.note1":"全部角色的实例数、成功率与今日活动聚合于 Command Center","p3.note2":"能力全景",
-    "p3.a1p":"立项门禁","p3.a1t":"方案评审","p3.a1r":"spec-review","p3.a1d":"阅读 SPEC 三文档做方案级评审（goal-fit / hole / regression），结论 approved、repaired 或 rejected。",
-    "p3.a2p":"实现","p3.a2t":"实现者","p3.a2r":"implementer","p3.a2d":"在独立 worktree 中编写代码，实现 SPEC 的全部任务。",
-    "p3.a3p":"实现","p3.a3t":"轻量实现","p3.a3r":"fast-track","p3.a3d":"把实现与验证合并为单次调用，小改动更快更省。",
-    "p3.a4p":"实现","p3.a4t":"合回救回","p3.a4r":"repair","p3.a4d":"merge-back 冲突定向救回，修复冲突合并并完成验证。",
-    "p3.a5p":"实现","p3.a5t":"代码修复","p3.a5r":"code-fix","p3.a5d":"按批修复代码审查台账的 open 条目，全量回归通过才合回主树。",
-    "p3.a6p":"验证","p3.a6t":"验证者","p3.a6r":"verifier","p3.a6d":"启动被测实例、执行验证场景、生成验证报告。",
-    "p3.a7p":"验证","p3.a7t":"规划器","p3.a7r":"planner-plan","p3.a7d":"按 SPEC 生成验证场景与行动计划。",
-    "p3.a8p":"验证","p3.a8t":"门禁法官","p3.a8r":"planner-judge","p3.a8d":"判定验证是否通过，决定 verified 或 bug-found。",
-    "p3.a9p":"验证","p3.a9t":"争议法官","p3.a9r":"dispute-judge","p3.a9d":"对实现者与验证者的声明争议做只读裁决。",
-    "p3.a10p":"自愈","p3.a10t":"自愈运维","p3.a10r":"administrator","p3.a10d":"检测困境信号、诊断根因、尝试自动修复。",
-    "p3.a11p":"自愈","p3.a11t":"仲裁者","p3.a11r":"arbiter","p3.a11d":"处置链第二级全局视野裁决，Admin 配额耗尽时接单。",
-    "p3.a12p":"运维","p3.a12t":"自省","p3.a12r":"self-review","p3.a12d":"每日自动审查实现质量与配置一致性。",
-    "p3.a13p":"运维","p3.a13t":"自进化","p3.a13r":"evolution","p3.a13d":"从自省报告提炼需求，批量产出 evo-* SPEC。",
-    "p3.a14p":"运维","p3.a14t":"代码审查","p3.a14r":"code-review","p3.a14d":"周期性仓库级审查，问题沉淀为可追踪台账。",
-    "p4.lbl":"04 · 落地产物",
-    "p4.stmt":"决策变成仓库里的文件。",
-    "p4.lede":"全部产物都是纯文本、随代码版本管理、可在 pull request 里评审、可被下一个接手的人继承。没有任何 Fenixd 托管的存储，因为别处无物可存。",
-    "p4.c1k":"内核 · Kernel","p4.c1t":"一份四件套 SPEC","p4.c1d":"proposal / design / specs / tasks，从澄清中派生、逐任务带验收口径。计划产物只添加上下文，从不改变路径。",
-    "p4.c2k":"账本 · Record","p4.c2t":"11 态状态机","p4.c2d":".fenix/STATE.md 是唯一状态真源，文件锁 + 原子写，只允许合法转移、非法转移直接拒绝，任何时刻精确回答「走到哪、卡在哪」。",
-    "p4.c3k":"轨迹 · Trail","p4.c3t":"可回放的流转录","p4.c3d":"谁在何时读了什么、改了什么、为何决策，结构化落盘可回放；验收断言与能力规则回沉为知识域，双向可追溯。",
-    "p4.f1t":"项目首页","p4.f1s":"文件即状态","p4.f1c":"FIG. 4 / 项目首页 · .fenix/ 与全部产物就在仓库里",
-    "p4.f2t":"项目知识","p4.f2s":"按能力域累积","p4.f2c":"FIG. 5 / 项目知识 · 按能力域组织、随迭代增强",
-    "p4.f3t":"代码审查","p4.f3s":"已修复问题","p4.f3c":"FIG. 6 / 代码审查 · 已修复问题台账，critical 项全部 resolved",
-    "p5.lbl":"05 · 治理与控制",
-    "p5.creed":"没有运行时服务。没有遥测。没有新的数据通路。",
-    "p5.lede":"Fenixd 装进仓库的是 markdown、配置与 skill，执行它们的是你自己批准的 harness。没有任何 Fenixd 运行时接触你的代码、提示词或数据。",
-    "p5.c1k":"数据通路","p5.c1t":"无外联","p5.c1d":"不采集、不上报、无账号、无运行时服务。出站只发生在安装期：版本查询、Release 解析与你指定的 git 远端。","p5.c1c":"NOTHING PHONES HOME",
-    "p5.c2k":"驻留","p5.c2t":"文件即状态","p5.c2d":"产物、配置与 skill 全部随代码版本管理。零数据库、零常驻集群，读一遍文件就能重建全部现场，从上次中断处继续。","p5.c2c":"NO HOSTED STORAGE",
-    "p5.c3k":"控制点","p5.c3t":"唯一人工门禁","p5.c3d":"推送前只有一道门：/fenix-approve 审批。裁决带证据列出缺口与所在位置，PASS · CONCERNS · FAIL，而不是「看起来不错」。",
-    "p5.c4k":"可审计","p5.c4t":"运行前可评审","p5.c4d":"每个 skill 都是仓库里的 markdown 文件。Agent 将要做什么，可以在运行前被阅读、diff 与批准。验证零 LLM，规则确定性。","p5.c4c":"PLAIN TEXT, IN YOUR VCS",
-    "p6.lbl":"06 · 看得见",
-    "p6.stmt":"实时 Dashboard，跨项目聚合。",
-    "p6.lede":"代码由 daemon 自动交付、循环验证；每一个 SPEC 的流转、每一次 Agent 的动作都在 Dashboard 上实时可见。熵增不可怕，不可见才可怕。",
-    "p6.f1t":"SPEC 流转","p6.f1s":"状态一目了然","p6.f1c":"FIG. 7 / SPEC 列表 · Status / Verify / Duration",
-    "p6.f2t":"SPEC 详情","p6.f2s":"文档与任务清单","p6.f2c":"FIG. 8 / SPEC 详情 · 结构化信息、文档与任务清单",
-    "p6.f3t":"活动流","p6.f3s":"为何决策可回放","p6.f3c":"FIG. 9 / 谁在何时读了什么、改了什么、为何决策",
-    "p7.lbl":"07 · 开始",
-    "p7.stmt":"装进一个仓库，跑通第一个 SPEC。",
-    "p7.lede":"无需数据库、无需常驻服务集群，全部状态落在仓库的普通文件上。无需采购、无需开通、无需签字。",
-    "p7.s1k":"接入","p7.s1t":"接入 Fenixd","p7.s1d":"把安装手册的地址交给 harness（Claude Code / DeepSeek Harness），agent 读取后按说明完成框架与插件装配。",
-    "p7.s2k":"立项","p7.s2t":"一句话立项","p7.s2d":"/fenix-new 是 harness 中的 skill：在对话框输入它（而非 bash 终端），说出想法即完成立项。",
-    "p7.s3k":"交付","p7.s3t":"等代码交付","p7.s3d":"daemon 自动拾取 → 实现 → 验证 → done，你在唯一人工门禁处审批推送。","q.c2":"/fenix-new \"一句话需求\"","q.c3":"→ /fenix-approve 审批推送",
-    "p7.docs":"阅读文档","p7.source":"查看源码",
-    "footer.brand":"Fenix Loop Engineering Framework，把「写软件」编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
-    "footer.product":"产品","footer.p1":"为什么是 Fenixd","footer.p2":"能力全景","footer.p3":"更新日志","footer.p4":"路线图",
-    "footer.docs":"文档","footer.d1":"快速上手","footer.d2":"核心概念与架构","footer.d3":"CLI 操作手册","footer.d4":"FAQ 与故障排查",
-    "footer.community":"社区","footer.c1":"GitHub","footer.c2":"Discussions","footer.c3":"问题反馈","footer.c4":"贡献指南",
-    "footer.about":"关于","footer.a1":"博客","footer.a2":"联系",
-    "footer.legal":"© 2026 Fenixd · Fenix Loop Engineering Framework",
-    "footer.dogfood":"Fenixd 由 Fenixd 自动开发，本站亦然",
-    "fig.zoom":"点击放大","fig.close":"关闭 ESC"
+    "a11y.skip": "跳到主内容",
+    "nav.home": "首页",
+    "nav.why": "使用场景",
+    "nav.quick": "快速开始",
+    "nav.capabilities": "能力全景",
+    "nav.docs": "文档",
+    "nav.community": "社区",
+    "hero.eyebrow": "FENIX LOOP ENGINEERING FRAMEWORK",
+    "hero.h1": "AI Native 的软件开发<br>规格驱动、循环验证、自动交付。",
+    "hero.lede": "Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经“实现 → 独立验证 → 打回修复”的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入，唯一的人工门禁是最终审批推送。",
+    "hero.tag": "RSI DEVELOPMENT · 500+ SPEC 全自动推进",
+    "hero.cta1": "快速开始",
+    "hero.cmdtext": "按照 https://dev.icyfenix.cn/install.md 指引安装 Fenixd Harness",
+    "hero.cmd": "https://dev.icyfenix.cn/install.md",
+    "hero.copy": "Copy",
+    "hero.copied": "已复制",
+    "fig1.top": "任意入口 · 规格驱动 · 循环收敛",
+    "fig1.live": "LIVE",
+    "fig1.kicker": "FENIX LOOP ENGINEERING FRAMEWORK",
+    "fig1.entry": "需求",
+    "fig1.p1": "立项",
+    "fig1.p2": "评审",
+    "fig1.p3": "实现",
+    "fig1.p4": "验证",
+    "fig1.p5": "推送",
+    "fig1.p2s": "spec-review",
+    "fig1.p3s": "worktree",
+    "fig1.p4s": "0-LLM",
+    "fig1.fb": "打回修复",
+    "fig1.gate": "唯一人工门禁",
+    "fig1.cap": "FIG. 1 / FENIX 循环 · 四道自动门 + 一道人工门",
+    "stats.snapshot": "仓库运转口径 · 来自 fenixd 自身仓库（dogfooding，口径见 SPEC 标注）",
+    "stats.s1c": "SPEC 全自动推进",
+    "stats.s1s": "实现 → 验证 → 打回 → 推送",
+    "stats.s2c": "类 Agent 运行时角色",
+    "stats.s2s": "立项到自愈全覆盖",
+    "stats.s3c": "态显式状态机",
+    "stats.s3s": "非法转移直接拒绝",
+    "stats.s4c": "数据库依赖",
+    "stats.s4s": "文件即状态",
+    "p1.lbl": "01 · 问题",
+    "p1.stmt": "AI 时代的系统性熵增",
+    "p1.p1": "AI 助手擅长实现，却不擅长发现“没人做过的决定”：没写下来的合规约束、被默认的非目标、只存在于某个人脑中的接口契约。它们被悄悄写进代码，跨提交累积成系统性的“代理熵”。",
+    "p1.p2": "Fenixd 在实现开始前把这些决策显式化为可审查的 SPEC，并作为持久上下文沉淀在仓库里，留给后续每一次工作继承。熵增不可怕，不可见才可怕。",
+    "p1.figtop": "看不见的熵增",
+    "p1.figsub": "每一次流转都可回放",
+    "p1.figcap": "FIG. 2 / 跨项目实时总览 · SPEC 总量、任务进度与 Agent 水位",
+    "p2.lbl": "02 · 机制",
+    "p2.stmt": "四类机制，把约束固化为可被机器验证的门禁",
+    "p2.lede": "不依赖模型自觉。规格驱动流转，验证给出二元裁决，质量门禁把架构违规挡在合并之前，知识让框架越用越懂你的项目。",
+    "p2.m1k": "机制 01",
+    "p2.m1t": "SPEC 驱动",
+    "p2.m1d": "模糊的口头意图沉淀为结构化 SPEC（提案 / 设计 / 规格 / 任务），架构意图不再漂在聊天记录里，人与 AI 锚定同一份可审查契约。",
+    "p2.m2k": "机制 02",
+    "p2.m2t": "循环验证",
+    "p2.m2d": "实现 → 独立验证 → 打回修复的受控闭环，预算与熔断约束轮次。偏差在环内被拉回，而不是跨提交累积成代理熵。",
+    "p2.m3k": "机制 03",
+    "p2.m3t": "质量门禁",
+    "p2.m3d": "零 LLM 验证引擎逐断言执行（web / api / cli），二元裁决“通过 / 不通过”。不依赖模型自觉，把架构违规挡在合并之前。",
+    "p2.m4k": "机制 04",
+    "p2.m4t": "知识蒸馏",
+    "p2.m4d": "每个 SPEC 的验收断言与架构决策回沉为仓库知识，规则库随每个迭代增强，专家经验从人脑与聊天记录蒸馏为机器可执行的约束。",
+    "p2.termtitle": "FENIXD · /FENIX-NEW · 实时交互",
+    "p2.u1": "给用户中心加邮箱登录，要能禁用密码登录",
+    "p2.a1": "已澄清意图，完整 SPEC 已经生成：proposal、design、specs、tasks 四件套俱全，建议执行模式 <span class=\"hl\">full</span>（14 个任务、6 个验收场景）。",
+    "p2.a2": "评审通过 → daemon 拾取 → 独立 worktree 实现 14 个任务 → 循环验证 <span class=\"ok\">6/6 场景全部通过</span>（零 LLM）。",
+    "p2.a3": "状态 <span class=\"warn\">done</span>：自动交付只差最后一步，等你 <span class=\"hl\">/fenix-approve</span> 审批推送，这是全流程唯一的人工门禁。",
+    "p2.waiting": "等你审批推送",
+    "p2.prompt": "说出你的下一个需求…",
+    "p2.termcap": "FIG. 3 / 一次真实交互 · 一句话需求到审批推送",
+    "p3.lbl": "03 · Agent 阵容",
+    "p3.stmt": "十四类命名角色，各自锚定一个阶段。",
+    "p3.lede": "从方案评审到自愈仲裁，各就其位。Agent 之间通过文件交接工作，而不是聊天记录；角色清单随仓库演进持续扩展。",
+    "p3.note1": "全部角色的实例数、成功率与今日活动聚合于 Command Center",
+    "p3.note2": "能力全景",
+    "p3.a1p": "立项门禁",
+    "p3.a1t": "方案评审",
+    "p3.a1r": "spec-review",
+    "p3.a1d": "阅读 SPEC 三文档做方案级评审（goal-fit / hole / regression），结论 approved、repaired 或 rejected。",
+    "p3.a2p": "实现",
+    "p3.a2t": "实现者",
+    "p3.a2r": "implementer",
+    "p3.a2d": "在独立 worktree 中编写代码，实现 SPEC 的全部任务。",
+    "p3.a3p": "实现",
+    "p3.a3t": "轻量实现",
+    "p3.a3r": "fast-track",
+    "p3.a3d": "把实现与验证合并为单次调用，小改动更快更省。",
+    "p3.a4p": "实现",
+    "p3.a4t": "合回救回",
+    "p3.a4r": "repair",
+    "p3.a4d": "merge-back 冲突定向救回，修复冲突合并并完成验证。",
+    "p3.a5p": "实现",
+    "p3.a5t": "代码修复",
+    "p3.a5r": "code-fix",
+    "p3.a5d": "按批修复代码审查台账的 open 条目，全量回归通过才合回主树。",
+    "p3.a6p": "验证",
+    "p3.a6t": "验证者",
+    "p3.a6r": "verifier",
+    "p3.a6d": "启动被测实例、执行验证场景、生成验证报告。",
+    "p3.a7p": "验证",
+    "p3.a7t": "规划器",
+    "p3.a7r": "planner-plan",
+    "p3.a7d": "按 SPEC 生成验证场景与行动计划。",
+    "p3.a8p": "验证",
+    "p3.a8t": "门禁法官",
+    "p3.a8r": "planner-judge",
+    "p3.a8d": "判定验证是否通过，决定 verified 或 bug-found。",
+    "p3.a9p": "验证",
+    "p3.a9t": "争议法官",
+    "p3.a9r": "dispute-judge",
+    "p3.a9d": "对实现者与验证者的声明争议做只读裁决。",
+    "p3.a10p": "自愈",
+    "p3.a10t": "自愈运维",
+    "p3.a10r": "administrator",
+    "p3.a10d": "检测困境信号、诊断根因、尝试自动修复。",
+    "p3.a11p": "自愈",
+    "p3.a11t": "仲裁者",
+    "p3.a11r": "arbiter",
+    "p3.a11d": "处置链第二级全局视野裁决，Admin 配额耗尽时接单。",
+    "p3.a12p": "运维",
+    "p3.a12t": "自省",
+    "p3.a12r": "self-review",
+    "p3.a12d": "每日自动审查实现质量与配置一致性。",
+    "p3.a13p": "运维",
+    "p3.a13t": "自进化",
+    "p3.a13r": "evolution",
+    "p3.a13d": "从自省报告提炼需求，批量产出 evo-* SPEC。",
+    "p3.a14p": "运维",
+    "p3.a14t": "代码审查",
+    "p3.a14r": "code-review",
+    "p3.a14d": "周期性仓库级审查，问题沉淀为可追踪台账。",
+    "p4.lbl": "04 · 落地产物",
+    "p4.stmt": "决策即代码，将隐性信息转变为仓库里的文件",
+    "p4.lede": "全部产物都是纯文本、随代码版本管理、可在 pull request 里评审、可被下一个接手的人继承。没有任何 Fenixd 托管的存储，因为别处无物可存。",
+    "p4.c1k": "内核 · Kernel",
+    "p4.c1t": "一份四件套 SPEC",
+    "p4.c1d": "proposal / design / specs / tasks，从澄清中派生、逐任务带验收口径。计划产物只添加上下文，从不改变路径。",
+    "p4.c2k": "账本 · Record",
+    "p4.c2t": "11 态状态机",
+    "p4.c2d": ".fenix/STATE.md 是唯一状态真源，文件锁 + 原子写，只允许合法转移、非法转移直接拒绝，任何时刻精确回答“走到哪、卡在哪”。",
+    "p4.c3k": "轨迹 · Trail",
+    "p4.c3t": "可回放的流转录",
+    "p4.c3d": "谁在何时读了什么、改了什么、为何决策，结构化落盘可回放；验收断言与能力规则回沉为知识域，双向可追溯。",
+    "p4.f1t": "项目首页",
+    "p4.f1s": "文件即状态",
+    "p4.f1c": "FIG. 4 / 项目首页 · .fenix/ 与全部产物就在仓库里",
+    "p4.f2t": "项目知识",
+    "p4.f2s": "按能力域累积",
+    "p4.f2c": "FIG. 5 / 项目知识 · 按能力域组织、随迭代增强",
+    "p4.f3t": "代码审查",
+    "p4.f3s": "已修复问题",
+    "p4.f3c": "FIG. 6 / 代码审查 · 已修复问题台账，critical 项全部 resolved",
+    "p5.lbl": "05 · 治理与控制",
+    "p5.creed": "无需运行时服务。没有遥测。没有新的数据通路。",
+    "p5.lede": "Fenixd 装进仓库的是 markdown、配置与 skill，执行它们的是你自己批准的 harness。没有任何 Fenixd 运行时接触你的代码、提示词或数据。",
+    "p5.c1k": "数据通路",
+    "p5.c1t": "无外联",
+    "p5.c1d": "不采集、不上报、无账号、无运行时服务。出站只发生在安装期：版本查询、Release 解析与你指定的 git 远端。",
+    "p5.c1c": "NOTHING PHONES HOME",
+    "p5.c2k": "驻留",
+    "p5.c2t": "文件即状态",
+    "p5.c2d": "产物、配置与 skill 全部随代码版本管理。零数据库、零常驻集群，读一遍文件就能重建全部现场，从上次中断处继续。",
+    "p5.c2c": "NO HOSTED STORAGE",
+    "p5.c3k": "控制点",
+    "p5.c3t": "唯一人工门禁",
+    "p5.c3d": "推送前只有一道门：/fenix-approve 审批。裁决带证据列出缺口与所在位置，PASS · CONCERNS · FAIL，而不是“看起来不错”。",
+    "p5.c4k": "可审计",
+    "p5.c4t": "运行前可评审",
+    "p5.c4d": "每个 skill 都是仓库里的 markdown 文件。Agent 将要做什么，可以在运行前被阅读、diff 与批准。验证零 LLM，规则确定性。",
+    "p5.c4c": "PLAIN TEXT, IN YOUR VCS",
+    "p6.lbl": "06 · 看得见",
+    "p6.stmt": "实时 Dashboard，跨项目监控质量状态",
+    "p6.lede": "代码由 daemon 自动交付、循环验证；每一个 SPEC 的流转、每一次 Agent 的动作都在 Dashboard 上实时可见。熵增不可怕，不可见才可怕。",
+    "p6.f1t": "SPEC 流转",
+    "p6.f1s": "状态一目了然",
+    "p6.f1c": "FIG. 7 / SPEC 列表 · Status / Verify / Duration",
+    "p6.f2t": "SPEC 详情",
+    "p6.f2s": "文档与任务清单",
+    "p6.f2c": "FIG. 8 / SPEC 详情 · 结构化信息、文档与任务清单",
+    "p6.f3t": "活动流",
+    "p6.f3s": "为何决策可回放",
+    "p6.f3c": "FIG. 9 / 谁在何时读了什么、改了什么、为何决策",
+    "p7.lbl": "07 · 开始",
+    "p7.stmt": "选择一个代码仓库，跑通你第一个自动开发的 SPEC",
+    "p7.lede": "无需数据库、无需常驻服务集群，全部状态落在仓库的普通文件上。无需采购、无需开通、无需签字。",
+    "p7.s1k": "接入",
+    "p7.s1t": "接入 Fenixd",
+    "p7.s1d": "把安装手册的地址交给 harness（Claude Code / DeepSeek Harness），agent 读取后按说明完成框架与插件装配。",
+    "p7.s2k": "立项",
+    "p7.s2t": "一句话立项",
+    "p7.s2d": "/fenix-new 是 harness 中的 skill：在对话框输入它（而非 bash 终端），说出想法即完成立项。",
+    "p7.s3k": "交付",
+    "p7.s3t": "等代码交付",
+    "p7.s3d": "daemon 自动拾取 → 实现 → 验证 → done，你在唯一人工门禁处审批推送。",
+    "q.c2": "/fenix-new \"一句话需求\"",
+    "q.c3": "→ /fenix-approve 审批推送",
+    "p7.docs": "阅读文档",
+    "p7.source": "查看源码",
+    "footer.brand": "Fenix Loop Engineering Framework，把“写软件”编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
+    "footer.product": "产品",
+    "footer.p1": "为什么是 Fenixd",
+    "footer.p2": "能力全景",
+    "footer.p3": "更新日志",
+    "footer.p4": "路线图",
+    "footer.docs": "文档",
+    "footer.d1": "快速上手",
+    "footer.d2": "核心概念与架构",
+    "footer.d3": "CLI 操作手册",
+    "footer.d4": "FAQ 与故障排查",
+    "footer.community": "社区",
+    "footer.c1": "GitHub",
+    "footer.c2": "Discussions",
+    "footer.c3": "问题反馈",
+    "footer.c4": "贡献指南",
+    "footer.about": "关于",
+    "footer.a1": "博客",
+    "footer.a2": "联系",
+    "footer.legal": "© 2026 Fenixd · Fenix Loop Engineering Framework",
+    "footer.dogfood": "Fenixd 由 Fenixd 自动开发，本站亦然",
+    "fig.zoom": "点击放大",
+    "fig.close": "关闭 ESC",
+    "title": "Fenixd · AI Native 的软件开发 · 规格驱动 · 循环验证 · 自动交付",
+    "p1.link": "阅读完整复盘：The Software Entropy in the AI Era"
   },
   "en": {
-    "a11y.skip":"Skip to main content",
-    "build.marker.mock": "",
-    "build.marker.note": "",
-    "nav.home":"Home","nav.why":"Why Fenixd","nav.quick":"Quickstart","nav.capabilities":"Capabilities","nav.docs":"Docs","nav.community":"Community",
-    "hero.eyebrow":"FENIX LOOP ENGINEERING FRAMEWORK",
-    "hero.h1":"AI-native software development,<br>spec-driven. loop-verified. automated.",
-    "hero.lede":"Fenixd is a harness-neutral loop engineering framework for automated software development, running on Claude Code, DSH and other harnesses. It distills natural-language requirements into SPECs, then drives a controlled loop of implement → independent verify → bounce-back fix, delivering implemented, verified, deployable code with no human in the loop. The only human gate is the final push approval.",
-    "hero.tag":"RSI DEVELOPMENT · 500+ SPECS FULLY AUTOMATED",
-    "hero.cta1":"Get started","hero.cmdtext":"Install the Fenixd harness following https://dev.icyfenix.cn/install.md","hero.cmd":"https://dev.icyfenix.cn/install.md","hero.copy":"Copy","hero.copied":"Copied",
-    "fig1.top":"START ANYWHERE · SPEC-DRIVEN · CONVERGENT","fig1.live":"LIVE",
-    "fig1.kicker":"FENIX LOOP ENGINEERING FRAMEWORK",
-    "fig1.entry":"Intent",
-    "fig1.p1":"SPEC","fig1.p2":"Review","fig1.p3":"Implement","fig1.p4":"Verify","fig1.p5":"Push",
-    "fig1.p2s":"spec-review","fig1.p3s":"worktree","fig1.p4s":"0-LLM",
-    "fig1.fb":"BOUNCE-BACK","fig1.gate":"THE ONE HUMAN GATE",
-    "fig1.cap":"FIG. 1 / THE FENIX LOOP · FOUR AUTOMATED GATES + ONE HUMAN",
-    "stats.snapshot":"Repository-grounded numbers · from the fenixd repo itself (dogfooding, basis noted in SPEC)",
-    "stats.s1c":"SPECs fully automated","stats.s1s":"implement → verify → bounce → push",
-    "stats.s2c":"agent runtime roles","stats.s2s":"inception to self-healing",
-    "stats.s3c":"-state explicit machine","stats.s3s":"illegal transitions rejected",
-    "stats.s4c":"database dependency","stats.s4s":"files are the state",
-    
-    
-    
-    
-    "p1.lbl":"01 · The problem",
-    "p1.stmt":"Decisions nobody made are becoming code.",
-    "p1.p1":"AI assistants are effective at implementation. What they cannot do is notice the decision nobody made: the compliance constraint never written down, the non-goal that was assumed, the interface contract that lived in someone's head. They slip into the code and compound across commits as agent entropy.",
-    "p1.p2":"Fenixd makes those decisions explicit, reviewable SPECs before implementation starts, and preserves them as durable context in the repository for every work that follows. Entropy is not the scary part; invisibility is.",
-    "p1.figtop":"The invisible entropy","p1.figsub":"Every transition replayable",
-    "p1.figcap":"FIG. 2 / CROSS-PROJECT OVERVIEW · SPEC VOLUME, TASK PROGRESS, AGENT WATER MARKS",
-    "p2.lbl":"02 · The mechanisms",
-    "p2.stmt":"Four mechanisms turn constraints into machine-enforced gates.",
-    "p2.lede":"No reliance on model self-discipline. Specs drive the flow, verification returns binary verdicts, quality gates block architecture violations before merge, and knowledge makes the framework understand your project better over time.",
-    "p2.m1k":"Mechanism 01","p2.m1t":"SPEC-driven","p2.m1d":"Vague verbal intent settles into structured SPECs (proposal / design / specs / tasks). Architectural intent no longer floats in chat logs; humans and AI anchor on the same reviewable contract.",
-    "p2.m2k":"Mechanism 02","p2.m2t":"Loop verification","p2.m2d":"A controlled loop of implement → independent verify → bounce-back fix, with budget and circuit-breaker bounds on rounds. Deviation is pulled back inside the loop instead of compounding across commits.",
-    "p2.m3k":"Mechanism 03","p2.m3t":"Quality gates","p2.m3d":"A zero-LLM verification engine executes assertions one by one (web / api / cli) with binary verdicts. It does not trust model self-discipline; it blocks architecture violations before merge.",
-    "p2.m4k":"Mechanism 04","p2.m4t":"Knowledge distillation","p2.m4d":"Acceptance assertions and architecture decisions from every SPEC settle back into repository knowledge. The rulebase strengthens with each iteration; expert experience is distilled from brains and chat logs into machine-executable constraints.",
-    "p2.termtitle":"FENIXD · /FENIX-NEW · LIVE SESSION",
-    "p2.u1":"Add email login to the user center, with password login disableable",
-    "p2.a1":"Intent clarified. Full SPEC generated: proposal, design, specs and tasks, all four present. Recommended mode <span class=\"hl\">full</span> (14 tasks, 6 acceptance scenarios).",
-    "p2.a2":"Review passed → daemon picked up → 14 tasks implemented in an isolated worktree → loop verification <span class=\"ok\">passed all 6 scenarios</span> (zero LLM).",
-    "p2.a3":"Status <span class=\"warn\">done</span>: one step left in automated delivery. Awaiting your <span class=\"hl\">/fenix-approve</span> push approval, the only human gate in the flow.",
-    "p2.waiting":"awaiting your approval","p2.prompt":"Tell fenixd your next requirement…",
-    "p2.termcap":"FIG. 3 / A REAL SESSION · FROM ONE SENTENCE TO PUSH APPROVAL",
-    "p3.lbl":"03 · The agents",
-    "p3.stmt":"Fourteen named roles, each anchored to a phase.",
-    "p3.lede":"From plan review to self-healing arbitration, each in place. Agents hand work off through files, not chat history; the roster keeps growing with the repository.",
-    "p3.a5d":"Issues verdicts with evidence: pass, bounce or escalate. It never trusts the implementer's self-report; saying \"done\" doesn't count, passing assertions does.",
-    "p3.note1":"Instances, success rates and today's activity of every role aggregate in Command Center","p3.note2":"Capabilities",
-    "p3.a1p":"Gate","p3.a1t":"Spec Review","p3.a1r":"spec-review","p3.a1d":"Read-only plan review of the SPEC docs (goal-fit / hole / regression); verdict approved, repaired or rejected.",
-    "p3.a2p":"Implement","p3.a2t":"Implementer","p3.a2r":"implementer","p3.a2d":"Writes code in an isolated worktree, implementing every task in the SPEC.",
-    "p3.a3p":"Implement","p3.a3t":"Fast-Track","p3.a3r":"fast-track","p3.a3d":"Fuses implement and verify into a single call; faster and cheaper for small changes.",
-    "p3.a4p":"Implement","p3.a4t":"Merge Rescue","p3.a4r":"repair","p3.a4d":"Targeted rescue of merge-back conflicts; fixes the merge and completes verification.",
-    "p3.a5p":"Implement","p3.a5t":"Code Fixer","p3.a5r":"code-fix","p3.a5d":"Batch-fixes open items from the code-review ledger; merges back only after full regression passes.",
-    "p3.a6p":"Verify","p3.a6t":"Verifier","p3.a6r":"verifier","p3.a6d":"Boots the instance under test, executes scenarios, produces the verification report.",
-    "p3.a7p":"Verify","p3.a7t":"Planner","p3.a7r":"planner-plan","p3.a7d":"Generates verification scenarios and the action plan from the SPEC.",
-    "p3.a8p":"Verify","p3.a8t":"Gate Judge","p3.a8r":"planner-judge","p3.a8d":"Decides whether verification passes: verified or bug-found.",
-    "p3.a9p":"Verify","p3.a9t":"Dispute Judge","p3.a9r":"dispute-judge","p3.a9d":"Read-only adjudication of claim disputes between implementer and verifier.",
-    "p3.a10p":"Self-heal","p3.a10t":"Administrator","p3.a10r":"administrator","p3.a10d":"Detects distress signals, diagnoses root causes, attempts automatic repair.",
-    "p3.a11p":"Self-heal","p3.a11t":"Arbiter","p3.a11r":"arbiter","p3.a11d":"Second-level global adjudication in the disposal chain; takes over when Admin quota is exhausted.",
-    "p3.a12p":"Ops","p3.a12t":"Self-Review","p3.a12r":"self-review","p3.a12d":"Daily automated review of implementation quality and configuration consistency.",
-    "p3.a13p":"Ops","p3.a13t":"Evolution","p3.a13r":"evolution","p3.a13d":"Distills requirements from self-review reports and batch-produces evo-* SPECs.",
-    "p3.a14p":"Ops","p3.a14t":"Code Review","p3.a14r":"code-review","p3.a14d":"Periodic repository-wide review; issues settle into a traceable ledger",
-    "p4.lbl":"04 · What it leaves behind",
-    "p4.stmt":"Decisions become files in your repository.",
-    "p4.lede":"Every artifact is plain text, version-controlled beside your code, reviewable in a pull request, and inheritable by whoever picks the work up next. There is no Fenixd-hosted storage of any kind, because there is nowhere else.",
-    "p4.c1k":"Kernel","p4.c1t":"A four-part SPEC","p4.c1d":"proposal / design / specs / tasks, derived from clarification, every task carrying an acceptance criterion. Planning artifacts add context; they never change the path.",
-    "p4.c2k":"Record","p4.c2t":"An 11-state machine","p4.c2d":".fenix/STATE.md is the single source of truth: file-locked, atomically written, legal transitions only, illegal ones rejected. At any moment it answers exactly where things are and where they are stuck.",
-    "p4.c3k":"Trail","p4.c3t":"A replayable ledger",
-    "p4.c3d":"Who read what, changed what, and decided why: structured, on disk, replayable. Acceptance assertions and capability rules settle into the knowledge domain, traceable both ways.",
-    "p4.f1t":"Project home","p4.f1s":"files are the state","p4.f1c":"FIG. 4 / PROJECT HOME · .fenix/ AND EVERY ARTIFACT LIVE IN THE REPO",
-    "p4.f2t":"Project knowledge","p4.f2s":"compounds by domain","p4.f2c":"FIG. 5 / KNOWLEDGE · DOMAIN-ORGANIZED, STRENGTHENING EACH ITERATION",
-    "p4.f3t":"Code review","p4.f3s":"resolved ledger","p4.f3c":"FIG. 6 / CODE REVIEW · RESOLVED ISSUE LEDGER, ALL CRITICAL ITEMS FIXED",
-    "p5.lbl":"05 · Governance and control",
-    "p5.creed":"No runtime service. No telemetry. No new data path.",
-    "p5.lede":"Fenixd installs markdown, configuration and skills into your repository; the harness you approved executes them. No Fenixd runtime ever sees your code, prompts, or data.",
-    "p5.c1k":"Data path","p5.c1t":"Nothing phones home","p5.c1d":"No telemetry, no analytics, no account, no runtime service. Outbound calls happen at install time only: version lookups, release resolution, and git against the remote you named.","p5.c1c":"NOTHING PHONES HOME",
-    "p5.c2k":"Residency","p5.c2t":"Files are the state","p5.c2d":"Artifacts, configuration and skills are all version-controlled alongside your code. Zero database, zero resident cluster; reading the files once rebuilds the whole scene and resumes from the last interruption.","p5.c2c":"NO HOSTED STORAGE",
-    "p5.c3k":"Control point","p5.c3t":"The one human gate","p5.c3d":"Before any push, a single gate: /fenix-approve. Verdicts list gaps with evidence and where each one lives: PASS · CONCERNS · FAIL, never \"looks fine\".",
-    "p5.c4k":"Auditability","p5.c4t":"Reviewable before it runs","p5.c4d":"Every skill is a markdown file in your repository. What an agent is going to do can be read, diffed and approved before anyone runs it. Verification is zero-LLM with deterministic rules.","p5.c4c":"PLAIN TEXT, IN YOUR VCS",
-    "p6.lbl":"06 · Visibility",
-    "p6.stmt":"A live dashboard, aggregated across projects.",
-    "p6.lede":"Code is delivered and loop-verified by the daemon; every SPEC transition and every agent action is visible in real time. Entropy is not the scary part; invisibility is.",
-    "p6.f1t":"SPEC flow","p6.f1s":"status at a glance","p6.f1c":"FIG. 7 / SPEC LIST · STATUS / VERIFY / DURATION",
-    "p6.f2t":"SPEC detail","p6.f2s":"docs and task list","p6.f2c":"FIG. 8 / SPEC DETAIL · STRUCTURED INFO, DOCS AND TASK LIST",
-    "p6.f3t":"Activity stream","p6.f3s":"why it decided, replayable","p6.f3c":"FIG. 9 / WHO READ WHAT, CHANGED WHAT, AND WHY",
-    "p7.lbl":"07 · Get started",
-    "p7.stmt":"Install into one repo, run your first SPEC.",
-    "p7.lede":"No database, no resident cluster; all state lives in ordinary files in the repository. Nothing to procure, nothing to provision, nothing to sign.",
-    "p7.s1k":"Install","p7.s1t":"Wire in Fenixd","p7.s1d":"Hand the install manual's URL to your harness (Claude Code / DeepSeek Harness); the agent reads it and assembles the framework and plugins.",
-    "p7.s2k":"Incept","p7.s2t":"One sentence to start","p7.s2d":"/fenix-new is a skill in the harness: type it in the chat (not the bash terminal) and state your idea to open a SPEC.",
-    "p7.s3k":"Deliver","p7.s3t":"Wait for delivery","p7.s3d":"daemon picks up → implements → verifies → done. You approve the push at the only human gate.","q.c2":"/fenix-new \"one-sentence requirement\"","q.c3":"→ /fenix-approve push approval",
-    "p7.docs":"Read the docs","p7.source":"View source",
-    "footer.brand":"Fenix Loop Engineering Framework: orchestrates software writing into a controlled loop of implement, independent verify and bounce-back fix, with quality guaranteed by loop convergence.",
-    "footer.product":"Product","footer.p1":"Why Fenixd","footer.p2":"Capabilities","footer.p3":"Changelog","footer.p4":"Roadmap",
-    "footer.docs":"Docs","footer.d1":"Quickstart","footer.d2":"Concepts & architecture","footer.d3":"CLI manual","footer.d4":"FAQ & troubleshooting",
-    "footer.community":"Community","footer.c1":"GitHub","footer.c2":"Discussions","footer.c3":"Issues","footer.c4":"Contributing",
-    "footer.about":"About","footer.a1":"Blog","footer.a2":"Contact",
-    "footer.legal":"© 2026 Fenixd · Fenix Loop Engineering Framework",
-    "footer.dogfood":"Fenixd is developed by Fenixd, including this site",
-    "fig.zoom":"Click to enlarge","fig.close":"Close ESC"
+    "a11y.skip": "Skip to main content",
+    "nav.home": "Home",
+    "nav.why": "Why Fenixd",
+    "nav.quick": "Quickstart",
+    "nav.capabilities": "Capabilities",
+    "nav.docs": "Docs",
+    "nav.community": "Community",
+    "hero.eyebrow": "FENIX LOOP ENGINEERING FRAMEWORK",
+    "hero.h1": "AI-native software development,<br>spec-driven, loop-verified, automated.",
+    "hero.lede": "Fenixd is a harness-neutral loop engineering framework for automated software development, running on Claude Code, DSH and other harnesses. It distills natural-language requirements into SPECs, then drives a controlled loop of implement → independent verify → bounce-back fix, delivering implemented, verified, deployable code with no human in the loop. The only human gate is the final push approval.",
+    "hero.tag": "RSI DEVELOPMENT · 500+ SPECS FULLY AUTOMATED",
+    "hero.cta1": "Get started",
+    "hero.cmdtext": "Install the Fenixd harness following https://dev.icyfenix.cn/install.md",
+    "hero.cmd": "https://dev.icyfenix.cn/install.md",
+    "hero.copy": "Copy",
+    "hero.copied": "Copied",
+    "fig1.top": "START ANYWHERE · SPEC-DRIVEN · CONVERGENT",
+    "fig1.live": "LIVE",
+    "fig1.kicker": "FENIX LOOP ENGINEERING FRAMEWORK",
+    "fig1.entry": "Intent",
+    "fig1.p1": "SPEC",
+    "fig1.p2": "Review",
+    "fig1.p3": "Implement",
+    "fig1.p4": "Verify",
+    "fig1.p5": "Push",
+    "fig1.p2s": "spec-review",
+    "fig1.p3s": "worktree",
+    "fig1.p4s": "0-LLM",
+    "fig1.fb": "BOUNCE-BACK",
+    "fig1.gate": "THE ONE HUMAN GATE",
+    "fig1.cap": "FIG. 1 / THE FENIX LOOP · FOUR AUTOMATED GATES + ONE HUMAN",
+    "stats.snapshot": "Repository-grounded numbers · from the fenixd repo itself (dogfooding, basis noted in SPEC)",
+    "stats.s1c": "SPECs fully automated",
+    "stats.s1s": "implement → verify → bounce → push",
+    "stats.s2c": "agent runtime roles",
+    "stats.s2s": "inception to self-healing",
+    "stats.s3c": "-state explicit machine",
+    "stats.s3s": "illegal transitions rejected",
+    "stats.s4c": "database dependency",
+    "stats.s4s": "files are the state",
+    "p1.lbl": "01 · The problem",
+    "p1.stmt": "Systemic entropy in the AI era",
+    "p1.p1": "AI assistants are effective at implementation. What they cannot do is notice the decision nobody made: the compliance constraint never written down, the non-goal that was assumed, the interface contract that lived in someone's head. They slip into the code and compound across commits as agent entropy.",
+    "p1.p2": "Fenixd makes those decisions explicit, reviewable SPECs before implementation starts, and preserves them as durable context in the repository for every work that follows. Entropy is not the scary part; invisibility is.",
+    "p1.figtop": "The invisible entropy",
+    "p1.figsub": "Every transition replayable",
+    "p1.figcap": "FIG. 2 / CROSS-PROJECT OVERVIEW · SPEC VOLUME, TASK PROGRESS, AGENT WATER MARKS",
+    "p2.lbl": "02 · The mechanisms",
+    "p2.stmt": "Four mechanisms that harden constraints into machine-verifiable gates",
+    "p2.lede": "No reliance on model self-discipline. Specs drive the flow, verification returns binary verdicts, quality gates block architecture violations before merge, and knowledge makes the framework understand your project better over time.",
+    "p2.m1k": "Mechanism 01",
+    "p2.m1t": "SPEC-driven",
+    "p2.m1d": "Vague verbal intent settles into structured SPECs (proposal / design / specs / tasks). Architectural intent no longer floats in chat logs; humans and AI anchor on the same reviewable contract.",
+    "p2.m2k": "Mechanism 02",
+    "p2.m2t": "Loop verification",
+    "p2.m2d": "A controlled loop of implement → independent verify → bounce-back fix, with budget and circuit-breaker bounds on rounds. Deviation is pulled back inside the loop instead of compounding across commits.",
+    "p2.m3k": "Mechanism 03",
+    "p2.m3t": "Quality gates",
+    "p2.m3d": "A zero-LLM verification engine executes assertions one by one (web / api / cli) with binary verdicts. It does not trust model self-discipline; it blocks architecture violations before merge.",
+    "p2.m4k": "Mechanism 04",
+    "p2.m4t": "Knowledge distillation",
+    "p2.m4d": "Acceptance assertions and architecture decisions from every SPEC settle back into repository knowledge. The rulebase strengthens with each iteration; expert experience is distilled from brains and chat logs into machine-executable constraints.",
+    "p2.termtitle": "FENIXD · /FENIX-NEW · LIVE SESSION",
+    "p2.u1": "Add email login to the user center, with password login disableable",
+    "p2.a1": "Intent clarified. Full SPEC generated: proposal, design, specs and tasks, all four present. Recommended mode <span class=\"hl\">full</span> (14 tasks, 6 acceptance scenarios).",
+    "p2.a2": "Review passed → daemon picked up → 14 tasks implemented in an isolated worktree → loop verification <span class=\"ok\">passed all 6 scenarios</span> (zero LLM).",
+    "p2.a3": "Status <span class=\"warn\">done</span>: one step left in automated delivery. Awaiting your <span class=\"hl\">/fenix-approve</span> push approval, the only human gate in the flow.",
+    "p2.waiting": "awaiting your approval",
+    "p2.prompt": "Tell fenixd your next requirement…",
+    "p2.termcap": "FIG. 3 / A REAL SESSION · FROM ONE SENTENCE TO PUSH APPROVAL",
+    "p3.lbl": "03 · The agents",
+    "p3.stmt": "Fourteen named roles, each anchored to a phase.",
+    "p3.lede": "From plan review to self-healing arbitration, each in place. Agents hand work off through files, not chat history; the roster keeps growing with the repository.",
+    "p3.a5d": "Batch-fixes open items from the code-review ledger; merges back only after full regression passes.",
+    "p3.note1": "Instances, success rates and today's activity of every role aggregate in Command Center",
+    "p3.note2": "Capabilities",
+    "p3.a1p": "Gate",
+    "p3.a1t": "Spec Review",
+    "p3.a1r": "spec-review",
+    "p3.a1d": "Read-only plan review of the SPEC docs (goal-fit / hole / regression); verdict approved, repaired or rejected.",
+    "p3.a2p": "Implement",
+    "p3.a2t": "Implementer",
+    "p3.a2r": "implementer",
+    "p3.a2d": "Writes code in an isolated worktree, implementing every task in the SPEC.",
+    "p3.a3p": "Implement",
+    "p3.a3t": "Fast-Track",
+    "p3.a3r": "fast-track",
+    "p3.a3d": "Fuses implement and verify into a single call; faster and cheaper for small changes.",
+    "p3.a4p": "Implement",
+    "p3.a4t": "Merge Rescue",
+    "p3.a4r": "repair",
+    "p3.a4d": "Targeted rescue of merge-back conflicts; fixes the merge and completes verification.",
+    "p3.a5p": "Implement",
+    "p3.a5t": "Code Fixer",
+    "p3.a5r": "code-fix",
+    "p3.a6p": "Verify",
+    "p3.a6t": "Verifier",
+    "p3.a6r": "verifier",
+    "p3.a6d": "Boots the instance under test, executes scenarios, produces the verification report.",
+    "p3.a7p": "Verify",
+    "p3.a7t": "Planner",
+    "p3.a7r": "planner-plan",
+    "p3.a7d": "Generates verification scenarios and the action plan from the SPEC.",
+    "p3.a8p": "Verify",
+    "p3.a8t": "Gate Judge",
+    "p3.a8r": "planner-judge",
+    "p3.a8d": "Decides whether verification passes: verified or bug-found.",
+    "p3.a9p": "Verify",
+    "p3.a9t": "Dispute Judge",
+    "p3.a9r": "dispute-judge",
+    "p3.a9d": "Read-only adjudication of claim disputes between implementer and verifier.",
+    "p3.a10p": "Self-heal",
+    "p3.a10t": "Administrator",
+    "p3.a10r": "administrator",
+    "p3.a10d": "Detects distress signals, diagnoses root causes, attempts automatic repair.",
+    "p3.a11p": "Self-heal",
+    "p3.a11t": "Arbiter",
+    "p3.a11r": "arbiter",
+    "p3.a11d": "Second-level global adjudication in the disposal chain; takes over when Admin quota is exhausted.",
+    "p3.a12p": "Ops",
+    "p3.a12t": "Self-Review",
+    "p3.a12r": "self-review",
+    "p3.a12d": "Daily automated review of implementation quality and configuration consistency.",
+    "p3.a13p": "Ops",
+    "p3.a13t": "Evolution",
+    "p3.a13r": "evolution",
+    "p3.a13d": "Distills requirements from self-review reports and batch-produces evo-* SPECs.",
+    "p3.a14p": "Ops",
+    "p3.a14t": "Code Review",
+    "p3.a14r": "code-review",
+    "p3.a14d": "Periodic repository-wide review; issues settle into a traceable ledger",
+    "p4.lbl": "04 · What it leaves behind",
+    "p4.stmt": "Decisions as code: turn tacit knowledge into files in your repository",
+    "p4.lede": "Every artifact is plain text, version-controlled beside your code, reviewable in a pull request, and inheritable by whoever picks the work up next. There is no Fenixd-hosted storage of any kind, because there is nowhere else.",
+    "p4.c1k": "Kernel",
+    "p4.c1t": "A four-part SPEC",
+    "p4.c1d": "proposal / design / specs / tasks, derived from clarification, every task carrying an acceptance criterion. Planning artifacts add context; they never change the path.",
+    "p4.c2k": "Record",
+    "p4.c2t": "An 11-state machine",
+    "p4.c2d": ".fenix/STATE.md is the single source of truth: file-locked, atomically written, legal transitions only, illegal ones rejected. At any moment it answers exactly where things are and where they are stuck.",
+    "p4.c3k": "Trail",
+    "p4.c3t": "A replayable ledger",
+    "p4.c3d": "Who read what, changed what, and decided why: structured, on disk, replayable. Acceptance assertions and capability rules settle into the knowledge domain, traceable both ways.",
+    "p4.f1t": "Project home",
+    "p4.f1s": "files are the state",
+    "p4.f1c": "FIG. 4 / PROJECT HOME · .fenix/ AND EVERY ARTIFACT LIVE IN THE REPO",
+    "p4.f2t": "Project knowledge",
+    "p4.f2s": "compounds by domain",
+    "p4.f2c": "FIG. 5 / KNOWLEDGE · DOMAIN-ORGANIZED, STRENGTHENING EACH ITERATION",
+    "p4.f3t": "Code review",
+    "p4.f3s": "resolved ledger",
+    "p4.f3c": "FIG. 6 / CODE REVIEW · RESOLVED ISSUE LEDGER, ALL CRITICAL ITEMS FIXED",
+    "p5.lbl": "05 · Governance and control",
+    "p5.creed": "No runtime service needed. No telemetry. No new data path.",
+    "p5.lede": "Fenixd installs markdown, configuration and skills into your repository; the harness you approved executes them. No Fenixd runtime ever sees your code, prompts, or data.",
+    "p5.c1k": "Data path",
+    "p5.c1t": "Nothing phones home",
+    "p5.c1d": "No telemetry, no analytics, no account, no runtime service. Outbound calls happen at install time only: version lookups, release resolution, and git against the remote you named.",
+    "p5.c1c": "NOTHING PHONES HOME",
+    "p5.c2k": "Residency",
+    "p5.c2t": "Files are the state",
+    "p5.c2d": "Artifacts, configuration and skills are all version-controlled alongside your code. Zero database, zero resident cluster; reading the files once rebuilds the whole scene and resumes from the last interruption.",
+    "p5.c2c": "NO HOSTED STORAGE",
+    "p5.c3k": "Control point",
+    "p5.c3t": "The one human gate",
+    "p5.c3d": "Before any push, a single gate: /fenix-approve. Verdicts list gaps with evidence and where each one lives: PASS · CONCERNS · FAIL, never \"looks fine\".",
+    "p5.c4k": "Auditability",
+    "p5.c4t": "Reviewable before it runs",
+    "p5.c4d": "Every skill is a markdown file in your repository. What an agent is going to do can be read, diffed and approved before anyone runs it. Verification is zero-LLM with deterministic rules.",
+    "p5.c4c": "PLAIN TEXT, IN YOUR VCS",
+    "p6.lbl": "06 · Visibility",
+    "p6.stmt": "A live dashboard for cross-project quality",
+    "p6.lede": "Code is delivered and loop-verified by the daemon; every SPEC transition and every agent action is visible in real time. Entropy is not the scary part; invisibility is.",
+    "p6.f1t": "SPEC flow",
+    "p6.f1s": "status at a glance",
+    "p6.f1c": "FIG. 7 / SPEC LIST · STATUS / VERIFY / DURATION",
+    "p6.f2t": "SPEC detail",
+    "p6.f2s": "docs and task list",
+    "p6.f2c": "FIG. 8 / SPEC DETAIL · STRUCTURED INFO, DOCS AND TASK LIST",
+    "p6.f3t": "Activity stream",
+    "p6.f3s": "why it decided, replayable",
+    "p6.f3c": "FIG. 9 / WHO READ WHAT, CHANGED WHAT, AND WHY",
+    "p7.lbl": "07 · Get started",
+    "p7.stmt": "Pick a repository and run your first auto-developed SPEC",
+    "p7.lede": "No database, no resident cluster; all state lives in ordinary files in the repository. Nothing to procure, nothing to provision, nothing to sign.",
+    "p7.s1k": "Install",
+    "p7.s1t": "Wire in Fenixd",
+    "p7.s1d": "Hand the install manual's URL to your harness (Claude Code / DeepSeek Harness); the agent reads it and assembles the framework and plugins.",
+    "p7.s2k": "Incept",
+    "p7.s2t": "One sentence to start",
+    "p7.s2d": "/fenix-new is a skill in the harness: type it in the chat (not the bash terminal) and state your idea to open a SPEC.",
+    "p7.s3k": "Deliver",
+    "p7.s3t": "Wait for delivery",
+    "p7.s3d": "daemon picks up → implements → verifies → done. You approve the push at the only human gate.",
+    "q.c2": "/fenix-new \"one-sentence requirement\"",
+    "q.c3": "→ /fenix-approve push approval",
+    "p7.docs": "Read the docs",
+    "p7.source": "View source",
+    "footer.brand": "Fenix Loop Engineering Framework: orchestrates software writing into a controlled loop of implement, independent verify and bounce-back fix, with quality guaranteed by loop convergence.",
+    "footer.product": "Product",
+    "footer.p1": "Why Fenixd",
+    "footer.p2": "Capabilities",
+    "footer.p3": "Changelog",
+    "footer.p4": "Roadmap",
+    "footer.docs": "Docs",
+    "footer.d1": "Quickstart",
+    "footer.d2": "Concepts & architecture",
+    "footer.d3": "CLI manual",
+    "footer.d4": "FAQ & troubleshooting",
+    "footer.community": "Community",
+    "footer.c1": "GitHub",
+    "footer.c2": "Discussions",
+    "footer.c3": "Issues",
+    "footer.c4": "Contributing",
+    "footer.about": "About",
+    "footer.a1": "Blog",
+    "footer.a2": "Contact",
+    "footer.legal": "© 2026 Fenixd · Fenix Loop Engineering Framework",
+    "footer.dogfood": "Fenixd is developed by Fenixd, including this site",
+    "fig.zoom": "Click to enlarge",
+    "fig.close": "Close ESC",
+    "title": "Fenixd · AI-Native Software Development · Spec-Driven · Loop-Verified · Automated",
+    "p1.link": "Read the full retrospective: The Software Entropy in the AI Era"
   }
 };
 (function(){
   var KEY='fenixd-proto-lang';
+    // 字典值内的 HTML 实体（&amp; 等）按文本解码：原站字典沿用 innerHTML 语义，
+    // 本原型以 textContent 写入，需显式解码避免字面量泄漏到界面。
+    var decodeEntities=(function(){var t=document.createElement('textarea');return function(s){t.innerHTML=s;return t.value}})();
+    function pickText(lang,k){
+      var dict=window.PROTO_I18N||{};
+      var src=(dict[lang]&&k in dict[lang])?dict[lang]:((dict[lang==='en'?'zh':'en']||{})&&k in (dict[lang==='en'?'zh':'en']||{})?dict[lang==='en'?'zh':'en']:null);
+      return src?decodeEntities(String(src[k])):null;
+    }
   function apply(lang){
     var d=(window.PROTO_I18N||{})[lang]||{};
     document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var k=el.getAttribute('data-i18n');
-      if(k in d) el.textContent=d[k];
-      else if((window.PROTO_I18N||{})[lang==='en'?'zh':'en'] && k in window.PROTO_I18N[lang==='en'?'zh':'en']) el.textContent=window.PROTO_I18N[lang==='en'?'zh':'en'][k];
+      var v=pickText(lang,el.getAttribute('data-i18n'));
+      if(v!==null) el.textContent=v;
     });
     document.querySelectorAll('[data-i18n-html]').forEach(function(el){
       var k=el.getAttribute('data-i18n-html');
       if(k in d) el.innerHTML=d[k];
     });
+    var titleKey=document.documentElement.getAttribute('data-title-key')||'title';
+    var tv=pickText(lang,titleKey);
+    if(tv!==null) document.title=tv;
     window.__lang=lang;document.documentElement.lang = lang==='en'?'en':'zh-CN';
     document.getElementById('lang-zh').classList.toggle('on',lang==='zh');
     document.getElementById('lang-en').classList.toggle('on',lang==='en');
