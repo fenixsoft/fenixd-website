@@ -54,7 +54,7 @@ PROMPT_CSS = '''
 .cell.agent{cursor:pointer;transition:border-color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease)}
 .cell.agent:hover,.cell.agent:focus-visible{border-color:var(--color-line-2);transform:translateY(-2px);box-shadow:0 6px 18px rgba(28,33,39,.08);outline:none}
 .cell.agent:focus-visible{box-shadow:0 0 0 2px var(--color-blue)}
-.cell.agent .agent-more{display:inline-flex;margin-top:.85rem;font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:.04em;color:var(--color-blue);border-bottom:1px solid transparent}
+.cell.agent .agent-more{display:inline-flex;margin-top:auto;padding-top:.85rem;font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:.04em;color:var(--color-blue);border-bottom:1px solid transparent}
 .cell.agent:hover .agent-more{border-color:var(--color-blue)}
 .apm{position:fixed;inset:0;z-index:320;display:none;align-items:center;justify-content:center;padding:clamp(.75rem,3vw,2.5rem);background:rgba(17,20,24,.72)}
 .apm.on{display:flex}
