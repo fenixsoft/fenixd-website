@@ -70,6 +70,8 @@ PROMPT_CSS = '''
 .apm-close:hover{border-color:var(--color-ink);color:var(--color-ink)}
 .apm-src{font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--color-muted-ink);border:1px solid var(--color-line);border-radius:var(--radius);padding:.4rem .7rem;background:#fff;text-decoration:none}
 .apm-src:hover{border-color:var(--color-blue);color:var(--color-blue)}
+.apm-body .apm-loading{color:var(--color-muted-ink);font-family:var(--font-mono);font-size:13px}
+.apm-body .apm-error{color:#b42318;font-family:var(--font-mono);font-size:13px}
 .apm-body{overflow:auto;padding:1.2rem 1.4rem 1.6rem;font-size:14px;line-height:1.7;color:var(--color-ink-2)}
 .apm-body pre{white-space:pre-wrap;word-break:break-word;font-family:var(--font-mono);font-size:12.5px;line-height:1.7;background:none;border:0;padding:0;margin:0;color:inherit}
 .apm-body h1,.apm-body h2,.apm-body h3,.apm-body h4{font-family:var(--font-sans);letter-spacing:0;color:var(--color-ink);margin:1.3em 0 .5em;line-height:1.35}
@@ -97,6 +99,7 @@ PROMPT_JS = r'''
   var AG; try{AG=JSON.parse(dataEl.textContent)}catch(e){return}
   var PH_ZH=%s, PH_EN=%s;
   var SRC=%s;
+  var PROMPTS_URL=%s;
   var modal=document.getElementById('apm');
   if(!modal) return;
   var box=modal.querySelector('.apm-box'), face=modal.querySelector('.apm-head .face'),
@@ -158,6 +161,22 @@ PROMPT_JS = r'''
       return s;
     }
   }
+  // 按需加载提示词：首次点击 fetch，之后内存缓存；失败在弹窗内提示，不静默。
+  var promptCache={},pending={};
+  function loadPrompt(slug){
+    if(promptCache[slug]!==undefined) return Promise.resolve(promptCache[slug]);
+    if(pending[slug]) return pending[slug];
+    pending[slug]=fetch(PROMPTS_URL,{credentials:'same-origin'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(all){
+        Object.keys(all).forEach(function(k){ promptCache[k]=all[k]; });  // 一次取回，后续零请求
+        pending[slug]=null;
+        if(promptCache[slug]===undefined) throw new Error('missing prompt: '+slug);
+        return promptCache[slug];
+      })
+      .catch(function(err){ pending[slug]=null; throw err; });
+    return pending[slug];
+  }
   function open(slug){
     var a=AG[slug]; if(!a) return;
     var lang=(window.__lang==='en')?'en':'zh';
@@ -167,21 +186,29 @@ PROMPT_JS = r'''
     // 标题下不再重复显示 slug（卡片与头部 meta 已有）；文件标题作为副题
     var roleEl=modal.querySelector('.apm-head .role');
     if(roleEl){roleEl.textContent=a.title}
-    body.innerHTML=md(a.prompt);
-    // 把 texturl 占位替换为真实 <a>（DOM API，不经字符串拼接）
-    (function(){
-      var walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),nodes=[],n;
-      while((n=walker.nextNode())) if(n.nodeValue.indexOf('\u0002')>-1) nodes.push(n);
-      nodes.forEach(function(node){
-        var frag=document.createDocumentFragment(),parts=node.nodeValue.split(/(\u0002[^\u0003]*\u0003[^\u0004]*\u0004)/);
-        parts.forEach(function(p){
-          var m=/^\u0002([^\u0003]*)\u0003([^\u0004]*)\u0004$/.exec(p);
-          if(m){var a=document.createElement('a');a.href=m[2];a.target='_blank';a.rel='noopener';a.textContent=m[1];frag.appendChild(a)}
-          else if(p){frag.appendChild(document.createTextNode(p))}
+    var langNow=(window.__lang==='en')?'en':'zh';
+    body.innerHTML='<p class="apm-loading">'+(langNow==='en'?'Loading prompt…':'正在加载提示词…')+'</p>';
+    loadPrompt(slug).then(function(text){
+      // 已关闭、或已切到别的 agent / 别的语言：丢弃这次结果
+      if(!modal.classList.contains('on')||title.textContent!==((window.__lang==='en')?a.name_en:a.name_zh)) return;
+      body.innerHTML=md(text);
+      // 把 texturl 占位替换为真实 <a>（DOM API，不经字符串拼接）
+      (function(){
+        var walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),nodes=[],n;
+        while((n=walker.nextNode())) if(n.nodeValue.indexOf('\u0002')>-1) nodes.push(n);
+        nodes.forEach(function(node){
+          var frag=document.createDocumentFragment(),parts=node.nodeValue.split(/(\u0002[^\u0003]*\u0003[^\u0004]*\u0004)/);
+          parts.forEach(function(p){
+            var m=/^\u0002([^\u0003]*)\u0003([^\u0004]*)\u0004$/.exec(p);
+            if(m){var a2=document.createElement('a');a2.href=m[2];a2.target='_blank';a2.rel='noopener';a2.textContent=m[1];frag.appendChild(a2)}
+            else if(p){frag.appendChild(document.createTextNode(p))}
+          });
+          node.parentNode.replaceChild(frag,node);
         });
-        node.parentNode.replaceChild(frag,node);
-      });
-    })();
+      })();
+    }).catch(function(err){
+      body.innerHTML='<p class="apm-error">'+((langNow==='en')?'Failed to load prompt: ':'提示词加载失败：')+String((err&&err.message)||err)+'</p>';
+    });
     src.href=SRC.replace('__SLUG__',slug);
     src.textContent=lang==='en'?'View source on GitHub':'在 GitHub 查看源文件';
     foot.textContent=(lang==='en'?'system prompt · ':'系统提示词 · ')+a.lines+(lang==='en'?' lines':' 行');
@@ -229,8 +256,11 @@ ICONS_JSON = json.dumps({
 
 
 def inject(html: str, agents: list[dict], source_base: str,
-           source_branch: str = "main") -> str:
-    """把 Agent 卡片 / 数据 / 弹窗注入首页 HTML（幂等）。"""
+           source_branch: str = "main", prompts_path=None) -> str:
+    """把 Agent 卡片 / 数据 / 弹窗注入首页 HTML（幂等）。
+
+    prompts_path: 提示词全文 JSON 的落盘路径（按需加载）；None 表示不落盘。
+    """
     # 1) cards
     if not AGENTS_GRID_RE.search(html):
         raise SystemExit("agents grid anchor not found")
@@ -239,11 +269,15 @@ def inject(html: str, agents: list[dict], source_base: str,
                   + render_cards(agents) + '\n      </div>', html, count=1)
 
     # 2) data + modal DOM
-    payload = {a["slug"]: {"slug": a["slug"], "phase": a["phase"], "name_zh": a["name_zh"], "name_en": a["name_en"],
-                           "desc_zh": a["desc_zh"], "desc_en": a["desc_en"], "title": a["title"],
-                           "lines": a["lines"], "prompt": a["prompt"]} for a in agents}
+    # 按需加载：卡片渲染只需轻量元数据（名称/阶段/描述，几 KB）；提示词全文
+    # （数百 KB）移到独立 JSON，首次点击卡片时才 fetch 并缓存。
+    meta_payload = {a["slug"]: {"slug": a["slug"], "phase": a["phase"],
+                                "name_zh": a["name_zh"], "name_en": a["name_en"],
+                                "desc_zh": a["desc_zh"], "desc_en": a["desc_en"],
+                                "title": a["title"], "lines": a["lines"]} for a in agents}
+    prompt_payload = {a["slug"]: a["prompt"] for a in agents}
     data_tag = ('<script type="application/json" id="agent-prompts">'
-                + json.dumps(payload, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+                + json.dumps(meta_payload, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     html = html.replace(MODAL_HTML, "")
     html = html.replace('<!-- lightbox -->', MODAL_HTML + '\n<!-- lightbox -->', 1)
     html = html.replace('data-proto-id="home-agents-grid">', 'data-proto-id="home-agents-grid" data-agent-count="%d">' % len(agents), 1)
@@ -263,6 +297,7 @@ def inject(html: str, agents: list[dict], source_base: str,
     js = PROMPT_JS % (json.dumps(PHASE_LABEL["zh"], ensure_ascii=False),
                       json.dumps(PHASE_LABEL["en"], ensure_ascii=False),
                       json.dumps(source_base + source_branch + "/agents/__SLUG__.md"),
+                      json.dumps("assets/agent-prompts.json"),
                       ICONS_JSON)
     html, _ = re.subn(r'<script>\s*/\* ============ agent prompt modal ============ \*/.*?\}\)\(\);\s*</script>\n?', '', html, flags=re.S)
     if html.count(PROMPT_JS.split('%s')[0].strip()[:40]) and 'apm-close' in html.split('<script>')[-1]:
@@ -271,6 +306,12 @@ def inject(html: str, agents: list[dict], source_base: str,
     if n_body != 1:
         raise SystemExit("inject_agents: expected exactly one </body>, found %d" % n_body)
     html = html.replace('</body>', '<script>' + js + '</script>\n</body>', 1)
+
+    # 提示词全文落独立 JSON（页面同级 assets/），不内嵌进 HTML
+    if prompts_path is not None:
+        prompts_path.parent.mkdir(parents=True, exist_ok=True)
+        prompts_path.write_text(
+            json.dumps(prompt_payload, ensure_ascii=False).replace("</", "<\\/"), encoding="utf-8")
 
     # integrity gates
     if html.count('id="apm"') != 1 or html.count('id="agent-prompts"') != 1:

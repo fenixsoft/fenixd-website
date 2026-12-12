@@ -595,7 +595,10 @@ def inject_agents(index_file: Path) -> int:
     if len(agents) < 10:
         raise BuildError("agents", f"上游 agents/ 仅 {len(agents)} 个（低于基线 10，疑似结构变更）")
     html = index_file.read_text(encoding="utf-8")
-    html = inject_agents_mod.inject(html, agents, GITHUB_AGENT_BASE)
+    # 提示词全文按需加载：写到产物 assets/agent-prompts.json，不内嵌进 HTML
+    html = inject_agents_mod.inject(
+        html, agents, GITHUB_AGENT_BASE,
+        prompts_path=index_file.parent / "assets" / "agent-prompts.json")
     html = inject_agents_mod.inject_i18n(html)
     index_file.write_text(html, encoding="utf-8")
     return len(agents)
@@ -656,6 +659,7 @@ def verify(dist: Path, n_help_expected: int) -> None:
     pages = sorted(dist.glob("*.html"))
     helps = sorted((dist / "help").glob("*.html"))
     problems: list[str] = []
+    index_has_agents = 'data-agent-slug=' in (dist / "index.html").read_text(encoding="utf-8")
     if len(pages) != len(PAGES):
         problems.append(f"一级页数量 {len(pages)}（预期 {len(PAGES)}）")
     if len(helps) != n_help_expected:
@@ -672,6 +676,10 @@ def verify(dist: Path, n_help_expected: int) -> None:
                 problems.append(f"{page.relative_to(dist)} -> {ref}")
     if (dist / "annotator.js").exists():
         problems.append("annotator.js 不应出现在产物中")
+    # 按需加载的提示词 JSON：页面 JS 会 fetch 它，缺失即点击卡片报错
+    prompts_json = dist / "assets" / "agent-prompts.json"
+    if index_has_agents and not prompts_json.is_file():
+        problems.append("assets/agent-prompts.json 缺失（首页 Agent 卡片按需加载依赖它）")
     if problems:
         raise BuildError("verify", "产物完整性校验失败:\n  " + "\n  ".join(problems[:30]))
 
