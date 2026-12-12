@@ -28,7 +28,7 @@ CSS = r"""
 --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Microsoft YaHei UI","Microsoft YaHei",monospace;
 --ink:#000;--ink-2:#1c2127;--paper:#f6f7f9;--paper-2:#edeff3;--line:#d3d8de;--line-2:#b6bdc7;
 --muted:#5f6b7c;--muted-2:#7c8797;--blue:#0f35e0;--dark:#111418;--dark-muted:#a2acb9;--dark-line:#2e353e;
---header-h:64px;--side-w:268px;--maxw:1280px}
+--header-h:64px;--side-w:268px;--rail-w:200px;--maxw:1280px}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 1rem)}
 body{font-family:var(--font-sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
@@ -53,8 +53,8 @@ nav.main a[aria-current]::after{content:"";position:absolute;left:0;right:0;bott
 .burger{display:none}
 
 /* ---------- 布局：左侧导航 + 正文 ---------- */
-.shell{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);
-  width:min(var(--maxw),100% - clamp(2.5rem,7vw,11rem));margin-inline:auto;padding:clamp(1.5rem,3vw,2.5rem) 0 clamp(3rem,6vw,5rem)}
+.shell{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--rail-w);gap:clamp(1.5rem,3vw,3rem);
+  width:min(var(--maxw),100% - clamp(2.5rem,7vw,11rem));margin-inline:auto;padding:clamp(1.5rem,3vw,2.5rem) 0 clamp(3rem,6vw,5rem);align-items:start}
 /* ---------- 左侧导航 ---------- */
 nav.side{position:sticky;top:calc(var(--header-h) + 1.25rem);align-self:start;max-height:calc(100vh - var(--header-h) - 2.5rem);overflow:auto;
   font-size:.875rem;padding-right:.5rem}
@@ -71,7 +71,7 @@ nav.side .top{display:block;font-family:var(--font-mono);font-size:12px;letter-s
 nav.side .top:hover{color:var(--blue)}
 
 /* ---------- 正文 ---------- */
-article{min-width:0;max-width:78ch}
+article{min-width:0}
 article h1{font-size:clamp(1.9rem,3.4vw,2.5rem);font-weight:600;letter-spacing:-.025em;line-height:1.15;margin:.2rem 0 .9rem}
 article h2{font-size:1.45rem;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin:2.4rem 0 .8rem;padding-top:1.6rem;border-top:1px solid var(--line)}
 article h2:first-of-type{border-top:0;padding-top:0}
@@ -97,13 +97,14 @@ article .meta{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);
 .updated{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-family:var(--font-mono);font-size:12px;color:var(--muted-2);margin-bottom:1.2rem}
 
 /* ---------- 页内目录（h2/h3） ---------- */
-.toc{border:1px solid var(--line);background:var(--paper);padding:.9rem 1.1rem;margin:0 0 2rem;font-size:.875rem}
-.toc b{display:block;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.4rem;font-weight:500}
+.toc{position:sticky;top:calc(var(--header-h) + 1.25rem);max-height:calc(100vh - var(--header-h) - 2.5rem);overflow:auto;
+  border-left:2px solid var(--line);padding:.2rem 0 .2rem 1rem;margin:0;font-size:.8125rem;line-height:1.5}
+.toc b{display:block;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.55rem;font-weight:500}
 .toc ul{list-style:none;margin:0}
-.toc li{margin:.12rem 0}
+.toc li{margin:.22rem 0}
 .toc li a{color:var(--muted);border:0}
 .toc li a:hover{color:var(--blue)}
-.toc li.l3{padding-left:1rem}
+.toc li.l3{padding-left:.85rem}
 .toc li.l3 a{color:var(--muted-2)}
 
 /* ---------- mermaid：对齐 dashboard，图不撑破版心 ---------- */
@@ -112,6 +113,10 @@ pre.mermaid svg{max-width:100%;height:auto;margin:0 auto}
 pre.mermaid.mm-err{background:var(--paper);border:1px solid var(--line);padding:12px;text-align:left;overflow:auto;font-family:var(--font-mono);font-size:12.5px;color:var(--muted);white-space:pre-wrap}
 
 /* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  .shell{grid-template-columns:var(--side-w) minmax(0,1fr)}
+  .toc{display:none}
+}
 @media (max-width:900px){
   nav.main{display:none}
   .burger{display:block;margin-left:auto}
@@ -252,8 +257,8 @@ def render_page(*, body_html: str, title: str, fname: str, lang: str,
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<title>' + _esc(title) + ' · Fenixd ' + help_word + '</title><style>' + CSS + '</style></head><body>'
         + header_html
-        + '<div class="shell">' + nav + '<article><h1>' + _esc(title) + '</h1>' + updated_html + toc + body_html
-        + '<p class="meta">' + foot + '</p></article></div>'
+        + '<div class="shell">' + nav + '<article><h1>' + _esc(title) + '</h1>' + updated_html + body_html
+        + '<p class="meta">' + foot + '</p></article>' + (toc or '<div class="toc-rail-spacer"></div>') + '</div>'
         + mm_script + page_js
         + '</body></html>'
     )
