@@ -45,6 +45,10 @@ TMP = SITE / ".tmp-build"
 CACHE = ROOT / ".site-cache" / "fenixd"
 SRC_REPO_URL = os.environ.get("FENIXD_SRC_URL", "https://github.com/fenixsoft/fenixd")
 GH_API_URL = "https://api.github.com/repos/fenixsoft/fenixd"
+# Agent 系统提示词来源：上游 fenixd 仓库 agents/*.md（首页 03 段卡片 + 点击弹窗）。
+# 渲染逻辑单源在 website 仓库的 agents_data / inject_agents 模块（见 AGENT_TOOLS_DIR）。
+AGENT_TOOLS_DIR = ROOT / "tools" / "agents"
+GITHUB_AGENT_BASE = "https://github.com/fenixsoft/fenixd/blob/"
 GITHUB_BLOB_BASE = "https://github.com/fenixsoft/fenixd/blob/main"
 
 PAGES = ["index.html", "why.html", "capabilities.html", "docs.html", "community.html"]
@@ -553,6 +557,33 @@ def render_docs(tmp: Path) -> list[dict]:
     return metas
 
 
+# ============================================================ 4b. inject_agents
+def inject_agents(index_file: Path) -> int:
+    """用上游 agents/*.md 重建首页 03 段的 Agent 卡片、提示词数据与弹窗。
+
+    与 docs 卡片同构：清单不硬编码，随上游 agents 目录自动增删；未登记的新 agent
+    归入 ops 阶段并以 slug 为名（不会因为上游新增角色而漏掉）。
+    """
+    agents_dir = CACHE / "agents"
+    if not agents_dir.is_dir():
+        raise BuildError("agents", f"源仓库缺少 agents/ 目录（{agents_dir}）")
+    if not (AGENT_TOOLS_DIR / "agents_data.py").is_file():
+        raise BuildError("agents", f"缺少渲染工具 {AGENT_TOOLS_DIR}/agents_data.py")
+    sys.path.insert(0, str(AGENT_TOOLS_DIR))
+    import importlib
+    agents_data = importlib.import_module("agents_data")
+    inject_agents_mod = importlib.import_module("inject_agents")
+    importlib.reload(agents_data); importlib.reload(inject_agents_mod)
+    agents = agents_data.load_agents(agents_dir)
+    if len(agents) < 10:
+        raise BuildError("agents", f"上游 agents/ 仅 {len(agents)} 个（低于基线 10，疑似结构变更）")
+    html = index_file.read_text(encoding="utf-8")
+    html = inject_agents_mod.inject(html, agents, GITHUB_AGENT_BASE)
+    html = inject_agents_mod.inject_i18n(html)
+    index_file.write_text(html, encoding="utf-8")
+    return len(agents)
+
+
 # ============================================================ 5. inject_gh_data
 def fmt_num(v: int) -> str:
     """原型口径：>=1000 显示 x.xk，其余原值。"""
@@ -698,6 +729,10 @@ def main() -> int:
     print("[build_site] 4/6 render_docs：同步 fenixd 源仓库并渲染帮助文档")
     metas = render_docs(TMP)
     print(f"[build_site]   渲染 help/{len(metas)} 篇，docs.html 卡片同步 {len(metas)} 篇真实文档")
+
+    print("[build_site] 4b. inject_agents：按上游 agents/*.md 重建首页 Agent 卡片与提示词")
+    n_agents = inject_agents(TMP / "index.html")
+    print(f"[build_site]   首页 Agent 卡片 {n_agents} 张（含系统提示词弹窗）")
 
     print("[build_site] 5/6 inject_gh_data：注入 GitHub 仓库真实数据")
     cfile = TMP / "community.html"
