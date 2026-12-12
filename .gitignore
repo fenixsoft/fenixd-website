@@ -22,13 +22,11 @@ __pycache__/
 !.fenix/todo.md
 !.fenix/verify.yaml
 
-# 站点构建产物与源仓库克隆缓存（build_site.py 运行时落盘，不入库；Pages 由 Actions 构建）
+# 站点构建产物与本地缓存（build_site.py 运行时落盘，不入库；Pages 由 Actions 构建）
+# site/.tmp-build/ 为构建期临时目录（建-删生命周期，admin 处置 maintree_untracked_stray_first_sight 2026-12-12 预防性 ignore）
 site/dist/
 .site-cache/
-
-# 站点构建产物与本地缓存（build_site.py 产出/复用，不入库）
-site/dist/
-.site-cache/
+site/.tmp-build/
 
 # CDN 刷新预热清单（workflow 运行时生成）
 warmup-urls.txt
