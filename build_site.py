@@ -47,6 +47,9 @@ CACHE = ROOT / ".site-cache" / "fenixd"
 # 上游内容副本（入 git）：docs/help + agents。构建期先尝试联网刷新，失败则回退副本。
 UPSTREAM = ROOT / "upstream"
 SYNC_TOOL = ROOT / "tools" / "sync_upstream.py"
+HELP_TEMPLATE_TOOL = ROOT / "tools" / "help_template.py"
+# 帮助页分组：按上游 docs/help 的一级目录名归组（与 dashboard HELP_DOC_GROUPS 同序）
+HELP_GROUP_ORDER = ["getting-started", "guides", "reference", "runbooks"]
 SRC_REPO_URL = os.environ.get("FENIXD_SRC_URL", "https://github.com/fenixsoft/fenixd")
 GH_API_URL = "https://api.github.com/repos/fenixsoft/fenixd"
 # Agent 系统提示词来源：上游 fenixd 仓库 agents/*.md（首页 03 段卡片 + 点击弹窗）。
@@ -170,6 +173,8 @@ def sanitize(html: str, page: str) -> str:
         raise BuildError("sanitize",
                          f"{page}: 配色 dock 移除异常（div={n_div}, js={n_js}，预期各 1）")
 
+    # 帮助页（render_docs 产物）若带预览批注器引用，同样剥离
+    html = re.sub(r'<script[^>]*annotator\.js[^>]*></script>\n?', "", html)
     # 断言：三标记零残留
     for marker in ("proto-banner", "annotator.js", "-palette-dock"):
         if marker in html:
@@ -311,8 +316,67 @@ def _md_inline(t: str, known_stems: frozenset[str]) -> str:
     return t
 
 
-def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset()) -> str:
-    """轻量 markdown→自包含 HTML（标题/段落/fenced 代码/表格/列表/引用/hr/行内样式）"""
+def _site_header() -> str:
+    """从首页真相源提取 <header> 片段（含 logo、导航、语言切换），供帮助页复用。
+
+    帮助页位于 help/ 子目录，站内相对链接需提升一级（index.html → ../index.html）。
+    首次调用后缓存，避免每篇文档重复解析。
+    """
+    global _SITE_HEADER
+    if _SITE_HEADER is not None:
+        return _SITE_HEADER
+    html = (PROTO / "index.html").read_text(encoding="utf-8")
+    a = html.find('<header class="site"')
+    b = html.find("</header>", a) + len("</header>")
+    if a < 0 or b <= a:
+        raise BuildError("render", "首页缺少 <header class=\"site\">，无法构建帮助页页头")
+    frag = html[a:b]
+    # 站内链接提升一级；hover/active 由 CSS 处理，保持原样
+    def _bump(m: "re.Match[str]") -> str:
+        attr, val = m.group(1), m.group(2)
+        if val.startswith(("#", "http", "mailto:", "data:")) or val == "":
+            return m.group(0)
+        return '%s="../%s"' % (attr, val)
+    # 帮助页在 help/ 子目录：站内 href 与相对 src（logo 图片）都需提升一级
+    frag = re.sub(r'\b(href|src)="([^"]*)"', _bump, frag)
+    # 去掉 data-proto-id（帮助页不参与原型批注锚体系）与 aria-current（由各页自行判定）
+    frag = re.sub(r'\s+data-proto-id="[^"]*"', "", frag)
+    frag = frag.replace(' aria-current="page"', "")
+    # 文档中心一项在帮助页恒为当前
+    frag = re.sub(r'(<a href="\.\./docs\.html"[^>]*?)>', r'\1 aria-current="page">', frag, count=1)
+    # 移动端菜单按钮 id 需与模板 JS 一致
+    frag = re.sub(r'id="nav-burger"', 'id="nav-burger"', frag)
+    _SITE_HEADER = frag
+    return frag
+
+
+_SITE_HEADER: str | None = None
+
+
+def _doc_group(rel: Path) -> str:
+    """由 markdown 相对路径推断所属分组（一级目录名；顶层文件归入附录）。"""
+    parts = rel.parts
+    return parts[0] if len(parts) > 1 else ""
+
+
+def _doc_frontmatter(src: Path) -> tuple[str, str]:
+    """读取文档头部元信息（最后更新 / 适用版本），用于页首小字。"""
+    text = src.read_text(encoding="utf-8")
+    upd = ver = ""
+    m = re.search(r"最后更新[：:]\s*([\d.-]+)", text[:1200])
+    if m:
+        upd = m.group(1)
+    # 原文形态：「适用版本：≥ v0.2.30）」——符号与版本号之间有空格，右全角括号收尾
+    m = re.search(r"适用版本[：:]\s*([^）)|\n]+?)\s*[）)|\n]", text[:1200])
+    if m:
+        ver = m.group(1).strip()
+    return upd, ver
+
+
+def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset(),
+               *, rel: Path | None = None, docs: list[dict] | None = None,
+               current_href: str = "", lang: str = "zh") -> str:
+    """markdown → 自包含帮助页（页头 + 左侧分组导航 + 页内目录 + mermaid）。"""
     out, i, lines = [], 0, src.read_text(encoding="utf-8").splitlines()
     while i < len(lines):
         t = lines[i].rstrip()
@@ -320,7 +384,7 @@ def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset())
             i += 1
             continue
         if t.startswith("```"):
-            lang = t[3:].strip().lower()
+            lang_ = t[3:].strip().lower()
             buf = []
             i += 1
             while i < len(lines) and not lines[i].startswith("```"):
@@ -328,8 +392,8 @@ def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset())
                 i += 1
             i += 1
             esc = (lambda x: x.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
-            if lang == "mermaid":
-                # 真图形渲染：保留原文，页尾 vendor mermaid.js 消费（同 dashboard help 页管线）
+            if lang_ == "mermaid":
+                # 保留原文，页尾 vendor mermaid.min.js 渲染；源码同时留作失败回退
                 out.append('<pre class="mermaid">' + esc("\n".join(buf)) + "</pre>")
             else:
                 out.append("<pre><code>" + esc("\n".join(buf)) + "</code></pre>")
@@ -337,7 +401,23 @@ def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset())
         m = re.match(r"^(#{1,4})\s+(.*)$", t)
         if m:
             lv = len(m.group(1))
-            out.append(f"<h{lv}>{_md_inline(m.group(2), known_stems)}</h{lv}>")
+            htext = _md_inline(m.group(2), known_stems)
+            hid = ""
+            em = re.search(r"\{#([\w-]+)\}\s*$", htext)
+            if em:
+                hid = em.group(1)
+                htext = htext[: em.start()]
+            else:
+                plain = re.sub(r"<[^>]+>", "", htext)
+                plain = re.sub(r"[^\w\u4e00-\u9fff\s-]", "", plain).strip().lower()
+                hid = re.sub(r"[\s_]+", "-", plain) or f"h-{lv}-{len(out)}"
+            if lv == 1:
+                # h1 作为页面标题，不重复出现在正文里（页首已渲染大标题）
+                pass
+            elif lv <= 3:
+                out.append(f'<h{lv} id="{hid}">{htext}</h{lv}>')
+            else:
+                out.append(f"<h{lv}>{htext}</h{lv}>")
             i += 1
             continue
         if re.match(r"^(---|\*\*\*)\s*$", t):
@@ -378,25 +458,25 @@ def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset())
             i += 1
         out.append("<p>" + _md_inline(" ".join(buf), known_stems) + "</p>")
     body_html = "".join(out)
-    title = re.search(r"<h1>(.*?)</h1>", body_html)
-    t = title.group(1) if title else fname
-    doc = (f'<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">'
-           f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} · Fenixd 帮助</title>'
-           f"<style>{_MD_CSS}</style></head><body>"
-           f'<a class="back" href="../docs.html">← 返回文档中心</a>'
-           + body_html +
-           f'<p class="meta">本页由 Fenixd 仓库 docs/help/{fname} 渲染生成。</p>')
-    if 'class="mermaid"' in body_html:
-        doc += ('<script src="../mermaid.min.js"></script><script>'
-                'mermaid.initialize({startOnLoad:false,theme:"neutral",securityLevel:"strict",'
-                'fontFamily:"system-ui,-apple-system,sans-serif",'
-                'fontSize:14,themeVariables:{fontSize:"14px"},'
-                'sequence:{actorFontSize:14,messageFontSize:14,noteFontSize:14}});'
-                'mermaid.run({querySelector:"pre.mermaid"}).catch(function(e){'
-                'document.querySelectorAll("pre.mermaid").forEach(function(p){'
-                'if(!p.querySelector("svg")){p.classList.add("mm-err");}});});'
-                "</script>")
-    return doc + "</body></html>"
+    title_m = re.search(r"<h1[^>]*>(.*?)</h1>", body_html) or re.match(r"^#\s+(.+)$", src.read_text(encoding="utf-8"), re.M)
+    title = re.sub(r"<[^>]+>", "", title_m.group(1)).strip() if title_m else fname
+    # 正文里不再重复 h1（模板渲染大标题）
+    body_html = re.sub(r"<h1[^>]*>.*?</h1>", "", body_html, count=1)
+    upd, ver = _doc_frontmatter(src)
+    # 页首的「最后更新 / 适用版本」引用块已由模板渲染为元信息条，正文里不再重复
+    if upd or ver:
+        body_html, n_meta = re.subn(
+            r"\s*<blockquote>[^<]*(?:最后更新|适用版本|Updated|Applies to)[^<]*</blockquote>", "", body_html, count=1)
+        if n_meta != 1:
+            raise BuildError("render", f"{fname}: 元信息引用块匹配 {n_meta} 处（预期 1）")
+    import importlib
+    sys.path.insert(0, str(HELP_TEMPLATE_TOOL.parent))
+    tpl = importlib.import_module("help_template")
+    importlib.reload(tpl)
+    return tpl.render_page(
+        body_html=body_html, title=title, fname=fname, lang=lang,
+        header_html=_site_header(), docs=docs or [], current_href=current_href,
+        updated=upd, version=ver)
 
 
 def help_meta(path: Path) -> tuple[str, str]:
@@ -552,9 +632,21 @@ def render_docs(tmp: Path) -> list[dict]:
     mds = discover_help_mds(help_src)
     metas = build_doc_metas(mds)
     known_stems = frozenset(m["href"][:-5] for m in metas)  # help 集内 stem（.html 去后缀）
+    # 左侧导航清单：每篇带所属分组（上游一级目录名），顺序沿用 metas（已按编号排序）
+    by_href = {m["href"]: m for m in metas}
+    nav_docs = []
     for md in mds:
-        (tmp / "help" / (md.stem + ".html")).write_text(
-            md_to_html(md, md.name, known_stems), encoding="utf-8")
+        m = by_href.get(md.stem + ".html")
+        if m:
+            nav_docs.append({"href": m["href"], "title": m["title"],
+                             "group": _doc_group(md.relative_to(help_src))})
+    nav_docs.sort(key=lambda d: (HELP_GROUP_ORDER.index(d["group"]) if d["group"] in HELP_GROUP_ORDER
+                                 else len(HELP_GROUP_ORDER), d["href"]))
+    for md in mds:
+        href = md.stem + ".html"
+        (tmp / "help" / href).write_text(
+            md_to_html(md, md.name, known_stems, rel=md.relative_to(help_src),
+                       docs=nav_docs, current_href=href), encoding="utf-8")
     # 上游随文资源：images/ 截图 + agent 可读索引 llms.txt（CHANGELOG 等文内链接引用）
     for extra in sorted(help_src.glob("*.txt")):
         shutil.copyfile(extra, tmp / "help" / extra.name)
