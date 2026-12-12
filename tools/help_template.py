@@ -180,17 +180,23 @@ JS = r"""
       if(location.hash){ var el=document.querySelector(location.hash); if(el) el.scrollIntoView(); }
     });
   }
-  // 异步加载 + 重试：mermaid.min.js 约 3.5MB，CDN 边缘节点回源偶发中断；
-  // 同步 <script src> 会阻塞首屏直到下载完，改为不阻塞且失败可重试。
+  // 异步加载，不阻塞首屏。来源按序尝试：
+  //   1. jsdelivr（同版本，gzip 传输约 0.98MB，5s 内完成）
+  //   2. 本站 /mermaid.min.js 兜底（自托管，但本站 CDN 对 .js 不压缩，约 3.5MB）
+  // 实测本站 CDN 传输 3.5MB 原文时经常在 120s 内截断（357KB/685KB/1.8MB 不等），
+  // 故把压缩源放前面，自托管仅作不可达时的后备。
   if(window.mermaid){ renderAll(); return; }
-  var tries=0, MAX=3;
+  var SOURCES=[
+    'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js',
+    '../mermaid.min.js'
+  ];
+  var idx=0;
   (function load(){
-    tries++;
+    if(idx>=SOURCES.length){ failAll(); return; }
     var sc=document.createElement('script');
-    sc.src='../mermaid.min.js'+(tries>1?'?retry='+tries:'');
-    sc.async=true;
-    sc.onload=function(){ if(window.mermaid) renderAll(); else if(tries<MAX) load(); else failAll(); };
-    sc.onerror=function(){ if(tries<MAX) load(); else failAll(); };
+    sc.src=SOURCES[idx]; sc.async=true;
+    sc.onload=function(){ if(window.mermaid) renderAll(); else { idx++; load(); } };
+    sc.onerror=function(){ idx++; load(); };
     document.head.appendChild(sc);
   })();
 })();
