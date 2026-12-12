@@ -58,7 +58,7 @@ PROMPT_CSS = '''
 .cell.agent:hover .agent-more{border-color:var(--color-blue)}
 .apm{position:fixed;inset:0;z-index:320;display:none;align-items:center;justify-content:center;padding:clamp(.75rem,3vw,2.5rem);background:rgba(17,20,24,.72)}
 .apm.on{display:flex}
-.apm-box{display:flex;flex-direction:column;width:min(1040px,100%);max-height:calc(100vh - 2*clamp(.75rem,3vw,2.5rem));background:#fff;border:1px solid var(--color-line-2);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.28)}
+.apm-box{display:flex;flex-direction:column;width:80vw;height:90vh;max-height:90vh;background:#fff;border:1px solid var(--color-line-2);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.28)}
 .apm-head{display:flex;align-items:flex-start;gap:1rem;padding:1.1rem 1.3rem;border-bottom:1px solid var(--color-line);background:var(--color-paper)}
 .apm-head .face{width:2.6rem;height:2.6rem;border:1.25px solid var(--color-ink);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--color-ink);flex:none;background:#fff}
 .apm-head .face svg{width:19px;height:19px}
