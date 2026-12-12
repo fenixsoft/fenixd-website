@@ -29,6 +29,8 @@ jobs:
         with:
           python-version: "3.11"
 
+      # 构建期会先尝试联网刷新 upstream/（docs/help + agents 上游副本）；
+      # 上游不可达时自动回退到仓库内副本并告警，不会阻塞部署。
       - name: Build site
         run: python3 build_site.py
 

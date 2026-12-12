@@ -10,7 +10,8 @@ build_site.py · fenixd-website 站点构建管线
     stage       复制五页 + 静态资源（排除原型脚手架文件 annotator.js）
     sanitize    净化三类原型脚手架：仿样横幅（proto-banner）、annotator.js 引用、
                 配色 dock（data-proto-id 以 -palette-dock 结尾的元素及其 localStorage 初始化脚本块）
-    render_docs 浅克隆 github.com/fenixsoft/fenixd（复用 .site-cache/fenixd），以原型自带的
+    render_docs 读取 upstream/ 副本（构建期自动联网刷新，失败回退副本；见
+                tools/sync_upstream.py），以原型自带的
                 渲染管线（md_to_html / help_meta 迁移版）生成 help/*.html，
                 docs.html 卡片标题/摘要/篇数同步真实文档
     inject_gh_data  经 GitHub 公共 API 取 fenixsoft/fenixd 真实 stars/forks/open_issues，
@@ -43,6 +44,9 @@ SITE = ROOT / "site"
 DIST = SITE / "dist"
 TMP = SITE / ".tmp-build"
 CACHE = ROOT / ".site-cache" / "fenixd"
+# 上游内容副本（入 git）：docs/help + agents。构建期先尝试联网刷新，失败则回退副本。
+UPSTREAM = ROOT / "upstream"
+SYNC_TOOL = ROOT / "tools" / "sync_upstream.py"
 SRC_REPO_URL = os.environ.get("FENIXD_SRC_URL", "https://github.com/fenixsoft/fenixd")
 GH_API_URL = "https://api.github.com/repos/fenixsoft/fenixd"
 # Agent 系统提示词来源：上游 fenixd 仓库 agents/*.md（首页 03 段卡片 + 点击弹窗）。
@@ -217,22 +221,35 @@ def set_default_lang(html: str, page: str) -> str:
 
 
 # ============================================================ 4. render_docs
-def _run_git(args: list[str]) -> None:
-    proc = subprocess.run(args, capture_output=True, text=True)
-    if proc.returncode != 0:
-        tail = (proc.stderr or proc.stdout or "").strip().splitlines()
-        detail = tail[-1][:300] if tail else f"exit={proc.returncode}"
-        raise BuildError("clone", f"git 命令失败（{' '.join(args[:3])}…）: {detail}")
+_UPSTREAM_CACHE: dict | None = None
 
 
-def sync_clone() -> None:
-    """浅克隆 fenixsoft/fenixd 至 .site-cache/fenixd；已存在则 fetch 刷新复用。"""
-    if (CACHE / ".git").exists():
-        _run_git(["git", "-C", str(CACHE), "fetch", "--depth", "1", "origin", "HEAD"])
-        _run_git(["git", "-C", str(CACHE), "reset", "--hard", "FETCH_HEAD"])
-    else:
-        CACHE.parent.mkdir(parents=True, exist_ok=True)
-        _run_git(["git", "clone", "--depth", "1", SRC_REPO_URL, str(CACHE)])
+def resolve_upstream() -> dict:
+    """确定本次构建使用的上游内容根目录（单次构建内只解析一次）。
+
+    优先级：联网刷新 upstream/ 副本 → 失败则用仓库内副本。
+    两条路都不可用（副本缺失/损坏）才判定构建失败——此时无法产出文档与 Agent 卡片，
+    不应静默发布残缺站点。构建只读 UPSTREAM，不再直接依赖网络克隆目录。
+    """
+    global _UPSTREAM_CACHE
+    if _UPSTREAM_CACHE is not None:
+        return _UPSTREAM_CACHE
+    if not SYNC_TOOL.is_file():
+        raise BuildError("clone", f"缺少同步工具 {SYNC_TOOL}")
+    sys.path.insert(0, str(SYNC_TOOL.parent))
+    import importlib
+    mod = importlib.import_module("sync_upstream")
+    importlib.reload(mod)
+    force_offline = os.environ.get("FENIXD_UPSTREAM_OFFLINE") == "1"
+    try:
+        root, meta, refreshed = mod.ensure(force_offline=force_offline)
+    except Exception as exc:
+        raise BuildError("clone", f"上游内容不可用：{exc}")
+    if refreshed:
+        print(f"[build_site]   上游已刷新：docs/help {meta.get('help_pages')} 文件、"
+              f"agents {meta.get('agents')} 文件（{meta.get('channel')}）")
+    _UPSTREAM_CACHE = {"help": root / "docs" / "help", "agents": root / "agents", "meta": meta}
+    return _UPSTREAM_CACHE
 
 
 # ---- 渲染管线（迁移自原型 generator/build_proto.py，行为不变；HELP_SRC 参数化为克隆路径） ----
@@ -528,10 +545,10 @@ def rebuild_doc_groups(html: str, metas: list[dict]) -> str:
 
 
 def render_docs(tmp: Path) -> list[dict]:
-    sync_clone()
-    help_src = CACHE / "docs" / "help"
+    up = resolve_upstream()
+    help_src = up["help"]
     if not help_src.is_dir():
-        raise BuildError("clone", f"源仓库缺少 docs/help/（{help_src}）")
+        raise BuildError("clone", f"上游副本缺少 docs/help/（{help_src}）")
     mds = discover_help_mds(help_src)
     metas = build_doc_metas(mds)
     known_stems = frozenset(m["href"][:-5] for m in metas)  # help 集内 stem（.html 去后缀）
@@ -564,7 +581,7 @@ def inject_agents(index_file: Path) -> int:
     与 docs 卡片同构：清单不硬编码，随上游 agents 目录自动增删；未登记的新 agent
     归入 ops 阶段并以 slug 为名（不会因为上游新增角色而漏掉）。
     """
-    agents_dir = CACHE / "agents"
+    agents_dir = resolve_upstream()["agents"]
     if not agents_dir.is_dir():
         raise BuildError("agents", f"源仓库缺少 agents/ 目录（{agents_dir}）")
     if not (AGENT_TOOLS_DIR / "agents_data.py").is_file():

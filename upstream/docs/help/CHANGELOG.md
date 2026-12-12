@@ -1,0 +1,16 @@
+# 帮助文档变更记录
+
+> 最后更新：2026-12-04 ｜ 适用版本：≥ v0.2.30
+
+本文件记录**影响帮助文档读者行为或口径的重大变更**：一篇文档新增/退役、阅读动线与目录结构变化、内容口径的实质性修订。一行式条目（日期 + 一句话变更 + 影响篇目），最新在上；日常小修（错别字、链接微调）不在此登记。帮助中心总目录见 [README](README.md)。
+
+## 2026-12-04
+
+- 新增 [Windows 工位（playgroup）使用指南](guides/21-playgroup-workstation.md)（可选 fenixd-playgroup 工位的探测语义、skill 消费方式、Dashboard 面板与软链注册）；[Dashboard 操作手册](guides/08-dashboard.md) 概览页增补条件面板小节，[API 参考](reference/18-api-reference.md) 登记工位只读 API 三端点；影响 README 目录表与阅读动线（HELP_DOC_ORDER 同步登记）。
+
+## 2026-12-03
+
+- 帮助文档体系完成三步改造总览收束：P0 止损（裂图断链修复 + 图片伺服端点）→ P1 结构重组（四组分组 IA + 元信息头 + 重叠内容单源）→ P2 覆盖与防劣化（本条收口）；影响全部篇目。
+- 新增四章补齐对标平台标配覆盖：[安全与隐私](guides/17-safety-privacy.md)、[API 参考](reference/18-api-reference.md)、[升级与迁移](runbooks/19-upgrade-migration.md)（吸收部署手册 §12 与 FAQ、更新排障中升级散点）、[最佳实践](guides/20-best-practices.md)；影响 17/18/19/20 号新篇与 07/04/02/14/README/CHANGELOG 互链落点。
+- 新增 [变更记录](CHANGELOG.md)（本文件）与 agent 可读文档索引 [llms.txt](llms.txt)；阅读动线与帮助中心目录同步登记新篇。
+- 帮助中心体验升级：小节目录（TOC）、站内搜索、上下篇导航、文档反馈通道、导航界面双语；影响帮助中心页面交互方式，文档内容不变。

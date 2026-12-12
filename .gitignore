@@ -26,6 +26,8 @@ __pycache__/
 # site/.tmp-build/ 为构建期临时目录（建-删生命周期，admin 处置 maintree_untracked_stray_first_sight 2026-12-12 预防性 ignore）
 site/dist/
 .site-cache/
+# 上游同步的暂存目录（upstream/ 本身入 git，是离线兜底副本）
+.site-cache/fenixd-stage/
 site/.tmp-build/
 
 # CDN 刷新预热清单（workflow 运行时生成）

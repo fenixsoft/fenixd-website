@@ -20,7 +20,26 @@ python3 build_site.py                                 # 构建到 site/dist/（�
 python3 -m http.server 8000 --directory site/dist     # 人工预览 http://localhost:8000
 ```
 
-要求：Python 3.10+（仅标准库）、git、网络可达 github.com（clone 源仓库与 GitHub API）。源仓库缓存于 `.site-cache/`（已 gitignore），删除后自动全量重建；`site/dist/` 为构建产物（已 gitignore），每次构建原子替换。
+要求：Python 3.10+（仅标准库）。`site/dist/` 为构建产物（已 gitignore），每次构建原子替换。
+
+### 上游内容（docs/help 与 agents）
+
+网站消费 fenixd 仓库的两个子树，**不依赖任何 fenixd 服务地址**：
+
+| 内容 | 用途 | 来源 |
+|---|---|---|
+| `docs/help/**/*.md` | 文档中心 23 篇 + 图片 | `upstream/docs/help/` |
+| `agents/*.md` | 首页 16 张 Agent 卡片 + 提示词弹窗 | `upstream/agents/` |
+
+`upstream/` 是**入库的副本**（约 1.7MB），含 `.source.json` 记录来源 commit 与同步时间：
+
+```bash
+python3 tools/sync_upstream.py            # 联网刷新副本（git 优先，失败降级 tarball）
+python3 tools/sync_upstream.py --check    # 校验副本完整性
+FENIXD_UPSTREAM_OFFLINE=1 python3 build_site.py   # 离线构建，只用副本
+```
+
+构建时自动执行「联网刷新 → 失败回退副本并告警」，所以**上游不可达也能构建**；副本变更进入 `git diff`，可审查上游改了什么。`.site-cache/` 仅作为同步暂存（已 gitignore）。
 
 ## 部署（GitHub Pages）
 
