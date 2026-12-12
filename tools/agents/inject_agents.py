@@ -14,6 +14,37 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from agents_data import load_agents, render_cards, PHASE_LABEL  # noqa: E402
 
+_I18N_MARKER = "window.PROTO_I18N = "
+
+
+def _i18n_span(html: str):
+    """定位 PROTO_I18N 字典的精确跨度：锚定字面量标记，再做括号配对（跳过字符串字面量）。"""
+    i = html.find(_I18N_MARKER)
+    if i < 0:
+        raise SystemExit("inject_agents: PROTO_I18N marker not found")
+    s = html.find("{", i + len(_I18N_MARKER))
+    depth = 0
+    in_str = esc = False
+    for k in range(s, len(html)):
+        ch = html[k]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return s, k + 1
+    raise SystemExit("inject_agents: PROTO_I18N dict not closed")
+
 AGENTS_GRID_RE = re.compile(
     r'<div class="grid-cells rv grid-4" data-proto-id="home-agents-grid">.*?\n      </div>(?=\n      <p class="agents-note)',
     re.S)
@@ -258,11 +289,8 @@ _NUM_ZH = {13: "十三", 14: "十四", 15: "十五", 16: "十六", 17: "十七",
 
 def inject_i18n(html: str, n_agents: int | None = None) -> str:
     """补弹窗用到的 i18n 键（幂等）。角色数量由实际加载的清单决定，不硬编码。"""
-    sys.path.insert(0, "/tmp")
-    import i18nlib as L
-    s, e = L._span(html)
-    import json as _j
-    d = _j.loads(html[s:e])
+    s, e = _i18n_span(html)
+    d = json.loads(html[s:e])
     if n_agents is None:
         import re as _re
         m = _re.search(r'data-agent-count="(\d+)"', html)
