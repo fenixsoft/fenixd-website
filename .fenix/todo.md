@@ -212,4 +212,7 @@
 - （当日无）
 
 ### 可改进
-- （当日无）
+- **【跟踪项】主树散件 WIP 同文件第 2 度 commit_stray_wip（原型修订轮次直改主树不入分支）**
+  - 载体：本条目（admin 处置 run admin-fenixd-website-1797054883；铁律 10 evo-recurring-stray-remediation 根治二选一中选「挂显式跟踪项」）。复查时机：下次同文件集（specs/website-home-primary-pages/prototype/ 五页 + tools/agents/inject_agents.py）再发 maintree_stray_wip_stale 时。
+  - 形态：原型修订工作流每轮直改主树后闲置，30 分钟宽限后升级告警，admin 只能逐轮提交收编——12-12 一日内已两度（d5ffc0f 第三轮 / 本轮第四轮）。改动为手写源文件（原型=UI 真相源），非构建生成物，untrack 反破坏仓库，故不适用 untrack_stray_wip。
+  - 系统性出路（供人工裁决）：原型修订轮收尾应由该车道轮末自行提交，而非依赖 admin 滞后收编；若同文件集第 3 度触发，建议固化「原型修订轮末自动 commit」约定于该车道编排。
