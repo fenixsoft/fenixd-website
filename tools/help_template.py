@@ -157,29 +157,42 @@ JS = r"""
 })();
 (function(){
   // mermaid：配置与 fenixd dashboard 帮助页同构（字号/字体双层设置，规避 sequence 级联覆写）
-  if(!window.mermaid) return;
   var blocks=document.querySelectorAll('pre.mermaid');
   if(!blocks.length) return;
   // 渲染前锁定源码：mermaid 11 会把 <style> 注入 pre，事后再读 textContent 得到的是 CSS
   var sources=[...blocks].map(function(p){ return p.textContent; });
-  mermaid.initialize({startOnLoad:false,theme:'neutral',securityLevel:'strict',
-    fontFamily:getComputedStyle(document.body).fontFamily,fontSize:14,
-    themeVariables:{fontSize:'14px'},
-    sequence:{actorFontSize:14,messageFontSize:14,noteFontSize:14}});
-  var pending=[];
-  blocks.forEach(function(pre,i){
-    // 用隔离容器渲染，再把 svg 放回 pre，避免 pre 语义被改写导致重复渲染
-    var holder=document.createElement('div'); holder.style.position='absolute'; holder.style.left='-99999px'; document.body.appendChild(holder);
-    pending.push(mermaid.render('mm-'+i, sources[i]).then(function(r){
-      pre.innerHTML=r.svg; pre.setAttribute('data-processed','true');
-    }).catch(function(){
-      pre.classList.add('mm-err'); pre.textContent=sources[i];
-    }).then(function(){ document.body.removeChild(holder); }));
-  });
-  Promise.all(pending).then(function(){
-    // 锚点跳转等布局敏感逻辑需等图全部落位（与 dashboard waitForMermaidRenders 同理）
-    if(location.hash){ var el=document.querySelector(location.hash); if(el) el.scrollIntoView(); }
-  });
+
+  function failAll(){
+    blocks.forEach(function(pre,i){ pre.classList.add('mm-err'); pre.textContent=sources[i]; });
+  }
+  function renderAll(){
+    mermaid.initialize({startOnLoad:false,theme:'neutral',securityLevel:'strict',
+      fontFamily:getComputedStyle(document.body).fontFamily,fontSize:14,
+      themeVariables:{fontSize:'14px'},
+      sequence:{actorFontSize:14,messageFontSize:14,noteFontSize:14}});
+    var pending=[];
+    blocks.forEach(function(pre,i){
+      pending.push(mermaid.render('mm-'+i, sources[i]).then(function(r){
+        pre.innerHTML=r.svg; pre.setAttribute('data-processed','true');
+      }).catch(function(){ pre.classList.add('mm-err'); pre.textContent=sources[i]; }));
+    });
+    Promise.all(pending).then(function(){
+      if(location.hash){ var el=document.querySelector(location.hash); if(el) el.scrollIntoView(); }
+    });
+  }
+  // 异步加载 + 重试：mermaid.min.js 约 3.5MB，CDN 边缘节点回源偶发中断；
+  // 同步 <script src> 会阻塞首屏直到下载完，改为不阻塞且失败可重试。
+  if(window.mermaid){ renderAll(); return; }
+  var tries=0, MAX=3;
+  (function load(){
+    tries++;
+    var sc=document.createElement('script');
+    sc.src='../mermaid.min.js'+(tries>1?'?retry='+tries:'');
+    sc.async=true;
+    sc.onload=function(){ if(window.mermaid) renderAll(); else if(tries<MAX) load(); else failAll(); };
+    sc.onerror=function(){ if(tries<MAX) load(); else failAll(); };
+    document.head.appendChild(sc);
+  })();
 })();
 """
 
@@ -249,7 +262,8 @@ def render_page(*, body_html: str, title: str, fname: str, lang: str,
     has_mm = 'class="mermaid"' in body_html
     lang_attr = "zh-CN" if lang == "zh" else "en"
     help_word = "帮助" if lang == "zh" else "Help"
-    mm_script = '<script src="../mermaid.min.js"></script>' if has_mm else ""
+    # mermaid.min.js 由页面 JS 异步加载（带重试），不再放阻塞式 <script src>
+    mm_script = ""
     page_js = "<script>" + JS + "</script>" if (has_mm or toc) else ""
     # 用拼接而非 % 格式化：CSS/JS 里含大量 % 与花括号，会被 pyformat 误读
     return (
